@@ -12,7 +12,7 @@ Twitch embeds need an http(s) address. Opening `index.html` as a file does not w
 
 ## Use
 
-- **Roster**: paste Twitch channel names, one per line. `name, Label` adds a display name.
+- **Roster**: starts with the CFB 27 Dynasty channels (`DEFAULT_ROSTER` in `index.html`). To change it, paste Twitch channel names, one per line. `name, Label` adds a display name.
 - Live games go on screen on their own. Offline channels wait in the bottom strip.
 - **Grid** shows equal tiles. **Focus** shows one big tile with the rest beside it.
 - **Whip-around** rotates the big tile through every live game.

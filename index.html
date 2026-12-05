@@ -267,9 +267,17 @@ const store = {
   set(k, v) { try { localStorage.setItem('dmv.' + k, JSON.stringify(v)); } catch { /* storage off */ } },
 };
 
+// Shown until the viewer saves their own roster or opens a shared link.
+const DEFAULT_LEAGUE = 'CFB 27 Dynasty';
+const DEFAULT_ROSTER = [
+  'fmccabe', 'blazerandconfused', 'xzocutioner69', 'backflipranch', 'heavycactus', 'bugsme23',
+  'uncookedink', 'bige0', '541wyatt', 'calmitch4', 'wp3rry', 'erob_x', 'lordgrease_fmmg',
+  'realrinser1', 'wazianmax13', 'colemc134',
+].map((login) => ({ login, label: '' }));
+
 const state = {
-  league: store.get('league', ''),
-  roster: store.get('roster', []),      // [{login, label}]
+  league: store.get('league', DEFAULT_LEAGUE),
+  roster: store.get('roster', DEFAULT_ROSTER),      // [{login, label}]
   status: new Map(),                    // login -> 'live' | 'off'
   hold: new Map(),                      // login -> ms; ignore the poll until then (the player knows better)
   onScreen: [],                         // logins, in tile order
