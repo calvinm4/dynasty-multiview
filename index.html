@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynasty Multiview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e15'/%3E%3Crect x='2' y='3' width='5' height='4' fill='%23ffc933'/%3E%3Crect x='9' y='3' width='5' height='4' fill='%23e9edf4'/%3E%3Crect x='2' y='9' width='5' height='4' fill='%23e9edf4'/%3E%3Crect x='9' y='9' width='5' height='4' fill='%23e9edf4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: control bar on top, a stage of absolutely placed 16:9 tiles,
+     a bench strip below, an optional chat rail on the right. One dark theme. */
+  --field: #0a0e15;
+  --panel: #131924;
+  --raised: #1c2433;
+  --line: #2a344b;
+  --text: #e9edf4;
+  --muted: #8792a8;
+  --flag: #ffc933;   /* penalty-flag yellow: audio and selection */
+  --live: #ff4545;   /* on-air red: status only */
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--field);
+  color: var(--text);
+  font: 400 14px/1.4 var(--body);
+  display: grid;
+  grid-template-rows: auto 2px minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--flag); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- control bar ---------- */
+.bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 7px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.mark {
+  font: 700 21px/1 var(--display);
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+}
+.mark b { color: var(--flag); font-weight: 700; }
+.league {
+  font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; max-width: 22ch; overflow: hidden; text-overflow: ellipsis;
+}
+.count {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.on { background: var(--live); box-shadow: 0 0 0 3px rgba(255, 69, 69, .2); }
+.ticker {
+  flex: 1 1 120px; min-width: 0;
+  font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--flag); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transition: opacity .3s;
+}
+.ticker.show { opacity: 1; }
+.controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn, .seg button, .bar select {
+  height: 30px; padding: 0 10px;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 6px;
+  font-weight: 500; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.btn:hover, .seg button:hover, .bar select:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn[aria-pressed="true"], .seg button[aria-pressed="true"] {
+  border-color: var(--flag); color: var(--flag);
+}
+.btn.primary { background: var(--flag); border-color: var(--flag); color: #14100a; font-weight: 600; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button[aria-pressed="true"] { position: relative; z-index: 1; }
+.field { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+
+/* whip-around countdown */
+.whipbar { background: var(--field); overflow: hidden; }
+.whipbar i { display: block; height: 100%; width: 100%; background: var(--flag); transform: scaleX(0); transform-origin: left; }
+.whipbar.run i { animation: whip linear forwards; }
+@keyframes whip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- stage ---------- */
+main { display: flex; min-height: 0; min-width: 0; }
+.stage { position: relative; flex: 1 1 auto; min-width: 0; margin: 6px; }
+.tile {
+  position: absolute; display: flex; flex-direction: column;
+  background: #000; border-radius: 4px; overflow: hidden;
+  outline: 1px solid var(--line);
+  transition: left .25s, top .25s, width .25s, height .25s;
+}
+.tile.is-audio { outline: 2px solid var(--flag); }
+.tile.kick { animation: kick 2.4s ease-out; }
+@keyframes kick { 0%, 60% { box-shadow: 0 0 0 4px var(--live); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.video { flex: 1 1 auto; min-height: 0; background: #000; }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.cap {
+  flex: none; height: 30px; display: flex; align-items: center; gap: 7px;
+  padding: 0 4px 0 6px; background: var(--panel); min-width: 0;
+}
+.num {
+  flex: none; width: 18px; height: 18px; border-radius: 3px;
+  display: grid; place-items: center;
+  background: var(--raised); color: var(--muted);
+  font: 700 13px/1 var(--display); font-variant-numeric: tabular-nums;
+}
+.is-audio .num { background: var(--flag); color: #14100a; }
+.who { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who strong { font: 600 16px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.who span { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.tag { flex: none; font: 600 12px/1 var(--display); letter-spacing: .08em; color: var(--muted); }
+.ico {
+  flex: none; width: 26px; height: 24px; padding: 0; display: grid; place-items: center;
+  background: transparent; border: 1px solid transparent; border-radius: 4px; color: var(--muted); cursor: pointer;
+}
+.ico:hover { color: var(--text); border-color: var(--line); background: var(--raised); }
+.ico[aria-pressed="true"] { color: var(--flag); }
+.ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ico svg .solid { fill: currentColor; stroke: none; }
+
+.empty {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+  gap: 10px; text-align: center; padding: 24px;
+}
+.empty h2 { margin: 0; font: 700 34px/1.05 var(--display); letter-spacing: .03em; text-transform: uppercase; text-wrap: balance; }
+.empty p { margin: 0; color: var(--muted); max-width: 52ch; }
+.empty code { background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font-size: 13px; }
+
+/* ---------- chat rail ---------- */
+.chat { flex: none; width: 340px; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--panel); }
+.chat header { flex: none; padding: 8px 12px; font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.chat header b { color: var(--text); }
+.chat iframe { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: var(--field); }
+
+/* ---------- bench ---------- */
+.bench {
+  display: flex; align-items: center; gap: 14px;
+  padding: 6px 12px; min-height: 46px;
+  background: var(--panel); border-top: 1px solid var(--line);
+  overflow-x: auto; white-space: nowrap;
+}
+.bench h3 { margin: 0; flex: none; font: 600 13px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; gap: 6px; flex: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 9px 0 3px;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 5px; cursor: pointer; font-size: 13px;
+}
+.chip:hover { border-color: var(--muted); }
+.chip img { width: 46px; height: 26px; border-radius: 3px; object-fit: cover; background: #000; display: block; }
+.chip.off { padding-left: 9px; color: var(--muted); background: transparent; }
+.chip .dot { width: 6px; height: 6px; }
+.keys { margin-left: auto; flex: none; color: var(--muted); font-size: 12px; }
+.keys kbd { font: 600 11px/1 var(--body); background: var(--raised); border: 1px solid var(--line); border-radius: 3px; padding: 1px 4px; color: var(--text); }
+
+/* ---------- roster drawer ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(4, 6, 10, .6); z-index: 10; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 11;
+  display: flex; flex-direction: column; gap: 12px; padding: 18px;
+  background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto;
+}
+.drawer h2 { margin: 0; font: 700 26px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+.drawer label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+.drawer input, .drawer textarea {
+  width: 100%; padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 6px; color: var(--text);
+}
+.drawer textarea { flex: 1 1 220px; min-height: 220px; resize: vertical; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+.drawer .hint { margin: 0; font-size: 13px; color: var(--muted); }
+.drawer .err { margin: 0; font-size: 13px; color: var(--live); white-space: pre-line; }
+.drawer .row { display: flex; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .ticker { transition: none; }
+  .tile.kick { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="mark">Dynasty <b>Multiview</b></div>
+  <div class="league" id="league"></div>
+  <div class="count"><span class="dot" id="liveDot"></span><span id="count">0 live</span></div>
+  <div class="ticker" id="ticker" role="status" aria-live="polite"></div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" id="layGrid" title="Equal tiles (G)">Grid</button>
+      <button type="button" id="layFocus" title="One big tile, the rest on the side (F)">Focus</button>
+    </div>
+    <label class="field" for="maxTiles">Tiles
+      <select id="maxTiles" title="Most streams on screen at once">
+        <option>1</option><option>2</option><option>4</option><option>6</option><option>8</option><option>9</option><option>12</option><option>16</option>
+      </select>
+    </label>
+    <button type="button" class="btn" id="whipBtn" title="Rotate the big tile through every live game (W)">Whip-around</button>
+    <select id="whipSec" title="Seconds on each game" aria-label="Seconds on each game">
+      <option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option><option value="120">2 min</option>
+    </select>
+    <button type="button" class="btn" id="muteBtn" title="Mute every stream (M)">Mute all</button>
+    <button type="button" class="btn" id="chatBtn" title="Show chat for the stream with audio (C)">Chat</button>
+    <button type="button" class="btn" id="rosterBtn" title="Edit the league's channels (R)">Roster</button>
+    <button type="button" class="btn" id="shareBtn" title="Copy a link that opens this roster">Copy link</button>
+    <button type="button" class="btn" id="fsBtn" title="Full screen">Full screen</button>
+  </div>
+</div>
+<div class="whipbar" id="whipbar"><i></i></div>
+
+<main>
+  <section class="stage" id="stage" aria-label="Streams">
+    <div class="empty" id="empty"></div>
+  </section>
+  <aside class="chat" id="chat" hidden>
+    <header>Chat <b id="chatWho"></b></header>
+    <iframe id="chatFrame" title="Twitch chat" src="about:blank"></iframe>
+  </aside>
+</main>
+
+<footer class="bench" id="bench">
+  <h3 id="benchH" hidden>Live on the bench</h3>
+  <div class="chips" id="benchLive"></div>
+  <h3 id="offH" hidden>Off air</h3>
+  <div class="chips" id="benchOff"></div>
+  <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> pick a game · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>M</kbd> mute · <kbd>G</kbd> grid · <kbd>F</kbd> focus · <kbd>W</kbd> whip-around · <kbd>C</kbd> chat · <kbd>R</kbd> roster</div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Roster">
+  <h2>League roster</h2>
+  <label for="leagueIn">League name
+    <input id="leagueIn" type="text" maxlength="40" placeholder="CFB 27 Dynasty" autocomplete="off">
+  </label>
+  <label for="rosterIn">Twitch channels, one per line. Add a comma and a label to show a name or team.</label>
+  <textarea id="rosterIn" spellcheck="false" placeholder="coach_calvin, Calvin · Michigan&#10;twitch.tv/big_mike, Mike · Texas&#10;someguy42"></textarea>
+  <p class="hint">Channels higher in the list get a tile first when more games are live than fit on screen. Live status is checked every minute.</p>
+  <p class="err" id="rosterErr" hidden></p>
+  <div class="row">
+    <button type="button" class="btn primary" id="saveBtn">Save roster</button>
+    <button type="button" class="btn" id="cancelBtn">Cancel</button>
+  </div>
+</aside>
+
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script>
+(() => {
+'use strict';
+
+const $ = (s) => document.querySelector(s);
+const HOST = location.hostname;
+const GAP = 6, CAP = 30, POLL_MS = 60000;
+const PREVIEW = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_';
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dmv.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('dmv.' + k, JSON.stringify(v)); } catch { /* storage off */ } },
+};
+
+const state = {
+  league: store.get('league', ''),
+  roster: store.get('roster', []),      // [{login, label}]
+  status: new Map(),                    // login -> 'live' | 'off'
+  hold: new Map(),                      // login -> ms; ignore the poll until then (the player knows better)
+  onScreen: [],                         // logins, in tile order
+  benched: new Set(),                   // live, but the viewer took it off screen
+  forced: new Set(),                    // off air, but the viewer put it on screen
+  featured: null,
+  audio: null,
+  layout: store.get('layout', 'grid'),
+  max: store.get('max', 8),
+  whip: false,
+  whipSec: store.get('whipSec', 45),
+  chat: store.get('chat', false),
+  polled: false,
+};
+const tiles = new Map();                // login -> {el, player, offTimer}
+const stage = $('#stage');
+
+/* ---------- roster text, share link ---------- */
+function cleanLogin(s) {
+  s = String(s || '').trim().toLowerCase()
+    .replace(/^https?:\/\//, '').replace(/^(www\.|m\.)?twitch\.tv\//, '').replace(/^@/, '')
+    .split(/[/?#]/)[0];
+  return /^[a-z0-9_]{2,25}$/.test(s) ? s : '';
+}
+function cleanLabel(s) { return String(s || '').replace(/[,~]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function nameOf(login) { const r = state.roster.find((x) => x.login === login); return (r && r.label) || login; }
+
+function parseRoster(text) {
+  const roster = [], bad = [], seen = new Set();
+  text.split('\n').forEach((line, i) => {
+    if (!line.trim()) return;
+    const cut = line.search(/[,|\t]/);
+    const login = cleanLogin(cut < 0 ? line : line.slice(0, cut));
+    if (!login) { bad.push(`Line ${i + 1}: "${line.trim().slice(0, 40)}" is not a Twitch channel name.`); return; }
+    if (seen.has(login)) return;
+    seen.add(login);
+    roster.push({ login, label: cut < 0 ? '' : cleanLabel(line.slice(cut + 1)) });
+  });
+  return { roster, bad };
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const c = p.get('c');
+  if (!c) return null;
+  const seen = new Set(), roster = [];
+  c.split(',').forEach((part) => {
+    const [l, ...rest] = part.split('~');
+    const login = cleanLogin(l);
+    if (login && !seen.has(login)) { seen.add(login); roster.push({ login, label: cleanLabel(rest.join(' ')) }); }
+  });
+  return roster.length ? { league: cleanLabel(p.get('n')), roster } : null;
+}
+function writeHash() {
+  if (!state.roster.length) { history.replaceState(null, '', location.pathname); return; }
+  const p = new URLSearchParams();
+  if (state.league) p.set('n', state.league);
+  p.set('c', state.roster.map((r) => (r.label ? r.login + '~' + r.label : r.login)).join(','));
+  history.replaceState(null, '', '#' + p.toString());
+}
+function setRoster(league, roster) {
+  state.league = league; state.roster = roster;
+  store.set('league', league); store.set('roster', roster);
+  const keep = new Set(roster.map((r) => r.login));
+  for (const m of [state.status, state.hold]) for (const k of [...m.keys()]) if (!keep.has(k)) m.delete(k);
+  for (const s of [state.benched, state.forced]) for (const k of [...s]) if (!keep.has(k)) s.delete(k);
+  writeHash();
+  reconcile();
+  poll();
+}
+
+/* ---------- live status ---------- */
+const isLive = (l) => state.status.get(l) === 'live';
+let pollN = 0;
+
+// Twitch serves a preview image for a live channel and redirects to a placeholder
+// for an offline one. The CDN caches that answer for 15 minutes per image size, so
+// the size rotates through 15 values: each poll then reads a fresh answer.
+async function checkLive(login) {
+  const w = 80 + 2 * (pollN % 15);
+  try {
+    const res = await fetch(`${PREVIEW}${login}-${w}x45.jpg`, { cache: 'no-store' });
+    return res.ok && !res.url.includes('404_preview');
+  } catch { return null; }
+}
+async function poll() {
+  const logins = state.roster.map((r) => r.login);
+  if (!logins.length) { state.polled = true; render(); return; }
+  const results = await Promise.all(logins.map(checkLive));
+  pollN++;
+  const now = Date.now(), wentLive = [];
+  logins.forEach((l, i) => {
+    if (results[i] === null || (state.hold.get(l) || 0) > now) return;
+    const next = results[i] ? 'live' : 'off';
+    if (state.status.get(l) === next) return;
+    state.status.set(l, next);
+    if (next === 'live') { state.benched.delete(l); state.forced.delete(l); if (state.polled) wentLive.push(l); }
+  });
+  state.polled = true;
+  reconcile();
+  wentLive.forEach((l) => {
+    say(`Kickoff · ${nameOf(l)} is live`);
+    const t = tiles.get(l);
+    if (t) { t.el.classList.remove('kick'); void t.el.offsetWidth; t.el.classList.add('kick'); }
+  });
+}
+
+/* ---------- what is on screen ---------- */
+function reconcile() {
+  const inRoster = new Set(state.roster.map((r) => r.login));
+  state.onScreen = state.onScreen.filter((l) => inRoster.has(l) && (isLive(l) || state.forced.has(l)));
+  if (state.onScreen.length > state.max) {
+    state.onScreen.splice(state.max).forEach((l) => state.forced.delete(l));
+  }
+  for (const r of state.roster) {
+    if (state.onScreen.length >= state.max) break;
+    if (!state.onScreen.includes(r.login) && isLive(r.login) && !state.benched.has(r.login)) state.onScreen.push(r.login);
+  }
+  if (!state.onScreen.includes(state.featured)) state.featured = state.onScreen[0] || null;
+  if (state.audio && !state.onScreen.includes(state.audio)) state.audio = null;
+  syncTiles();
+  render();
+}
+function putOnScreen(login) {
+  if (state.onScreen.includes(login)) return;
+  state.benched.delete(login);
+  if (!isLive(login)) state.forced.add(login);
+  if (state.onScreen.length >= state.max) {
+    // Make room: drop the last tile that has neither the audio nor the big slot.
+    const victim = [...state.onScreen].reverse().find((l) => l !== state.audio && l !== state.featured) || state.onScreen[state.onScreen.length - 1];
+    state.onScreen = state.onScreen.filter((l) => l !== victim);
+    state.forced.delete(victim);
+    if (isLive(victim)) state.benched.add(victim);
+  }
+  state.onScreen.push(login);
+  reconcile();
+}
+function takeOffScreen(login) {
+  state.forced.delete(login);
+  if (isLive(login)) state.benched.add(login);
+  state.onScreen = state.onScreen.filter((l) => l !== login);
+  reconcile();
+}
+
+/* ---------- players ---------- */
+function syncTiles() {
+  for (const [login, t] of tiles) {
+    if (!state.onScreen.includes(login)) { clearTimeout(t.offTimer); t.el.remove(); tiles.delete(login); }
+  }
+  for (const login of state.onScreen) if (!tiles.has(login)) makeTile(login);
+}
+function makeTile(login) {
+  const el = document.createElement('div');
+  el.className = 'tile';
+  el.dataset.login = login;
+  el.innerHTML = `<div class="video" id="v-${login}"></div><div class="cap"></div>`;
+  stage.appendChild(el);
+  const t = { el, login, player: null, offTimer: null };
+  tiles.set(login, t);
+  if (!window.Twitch || !Twitch.Player || !HOST) return;
+  const p = new Twitch.Player('v-' + login, { channel: login, parent: [HOST], width: '100%', height: '100%', muted: true, autoplay: true });
+  t.player = p;
+  const onAir = () => {
+    clearTimeout(t.offTimer); t.offTimer = null;
+    if (!isLive(login)) { state.status.set(login, 'live'); state.forced.delete(login); render(); }
+    state.hold.set(login, Date.now() + 3 * 60000);
+  };
+  p.addEventListener(Twitch.Player.READY, () => applyAudio(t));
+  p.addEventListener(Twitch.Player.PLAYING, () => { onAir(); applyAudio(t); });
+  p.addEventListener(Twitch.Player.ONLINE, onAir);
+  p.addEventListener(Twitch.Player.OFFLINE, () => {
+    // Wait before believing it: a stream can drop for a few seconds and come back.
+    clearTimeout(t.offTimer);
+    t.offTimer = setTimeout(() => {
+      state.status.set(login, 'off');
+      state.hold.set(login, Date.now() + 6 * 60000);
+      reconcile();
+    }, 20000);
+  });
+}
+function applyAudio(t) {
+  if (!t.player) return;
+  try { t.player.setMuted(state.audio !== t.login); } catch { /* player not ready */ }
+}
+function setAudio(login) {
+  state.audio = login;
+  tiles.forEach(applyAudio);
+  render();
+}
+function setFeatured(login) {
+  if (!state.onScreen.includes(login)) return;
+  state.featured = login;
+  if (state.audio) state.audio = login;       // audio follows the big tile once it is on
+  tiles.forEach(applyAudio);
+  render();
+  restartWhip();
+}
+function pick(login) {                          // number keys: the big slot and the audio together
+  state.featured = login; state.audio = login;
+  tiles.forEach(applyAudio);
+  render();
+  restartWhip();
+}
+function step(d) {
+  const l = state.onScreen;
+  if (l.length < 2) return;
+  const cur = state.layout === 'focus' ? state.featured : (state.audio || state.featured);
+  const next = l[(l.indexOf(cur) + d + l.length) % l.length];
+  if (state.layout === 'focus') setFeatured(next); else pick(next);
+}
+
+/* ---------- layout ---------- */
+function setLayout(v) {
+  state.layout = v; store.set('layout', v);
+  if (v !== 'focus' && state.whip) { state.whip = false; restartWhip(); }
+  render();
+}
+function place() {
+  const W = stage.clientWidth, H = stage.clientHeight, list = state.onScreen, n = list.length;
+  if (!n || W < 50 || H < 50) return;
+  const rects = new Map();
+  if (state.layout === 'focus' && n > 1) {
+    const others = list.filter((l) => l !== state.featured), m = others.length;
+    // Try the small tiles beside the big one (1 to 3 columns) and below it (1 or 2 rows).
+    // Keep the arrangement that shows the most video.
+    let best = null;
+    const consider = (c) => {
+      if (c.w < 96 || c.fw < c.w) return;
+      c.area = c.fw * c.fw + m * c.w * c.w;
+      if (!best || c.area > best.area) best = c;
+    };
+    for (let k = 1; k <= 3; k++) {
+      const rows = Math.ceil(m / k);
+      const w = Math.floor(Math.min(((H - GAP * (rows - 1)) / rows - CAP) * 16 / 9, (W * 0.36 - GAP * (k - 1)) / k));
+      const fw = Math.floor(Math.min(W - (k * w + GAP * (k - 1)) - GAP, (H - CAP) * 16 / 9));
+      consider({ side: true, cols: k, rows, w, fw });
+    }
+    for (let rows = 1; rows <= 2; rows++) {
+      const cols = Math.ceil(m / rows);
+      const w = Math.floor(Math.min((W - GAP * (cols - 1)) / cols, ((H * 0.36 - GAP * (rows - 1)) / rows - CAP) * 16 / 9));
+      const stripH = rows * (Math.round(w * 9 / 16) + CAP) + GAP * (rows - 1);
+      const fw = Math.floor(Math.min(W, (H - stripH - GAP - CAP) * 16 / 9));
+      consider({ side: false, cols, rows, w, fw });
+    }
+    if (!best) best = { side: true, cols: 1, rows: m, w: 96, fw: Math.max(96, W - 96 - GAP) };
+    const { cols, rows, w, fw } = best, h = Math.round(w * 9 / 16) + CAP, fh = Math.round(fw * 9 / 16) + CAP;
+    const blockW = cols * w + GAP * (cols - 1), blockH = rows * h + GAP * (rows - 1);
+    if (best.side) {
+      const x0 = Math.floor((W - (fw + GAP + blockW)) / 2), sy = Math.floor((H - blockH) / 2);
+      rects.set(state.featured, { x: x0, y: Math.floor((H - fh) / 2), w: fw, h: fh });
+      others.forEach((l, i) => rects.set(l, { x: x0 + fw + GAP + (i % cols) * (w + GAP), y: sy + Math.floor(i / cols) * (h + GAP), w, h }));
+    } else {
+      const y0 = Math.floor((H - (fh + GAP + blockH)) / 2);
+      rects.set(state.featured, { x: Math.floor((W - fw) / 2), y: y0, w: fw, h: fh });
+      others.forEach((l, i) => {
+        const r = Math.floor(i / cols), inRow = r === rows - 1 ? m - r * cols : cols;
+        const rowW = inRow * w + GAP * (inRow - 1);
+        rects.set(l, { x: Math.floor((W - rowW) / 2) + (i % cols) * (w + GAP), y: y0 + fh + GAP + r * (h + GAP), w, h });
+      });
+    }
+  } else {
+    let best = null;
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const w = Math.floor(Math.min((W - GAP * (cols - 1)) / cols, ((H - GAP * (rows - 1)) / rows - CAP) * 16 / 9));
+      if (!best || w > best.w) best = { cols, rows, w };
+    }
+    const { cols, rows, w } = best, h = Math.round(w * 9 / 16) + CAP;
+    const y0 = Math.floor((H - (rows * h + GAP * (rows - 1))) / 2);
+    list.forEach((l, i) => {
+      const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols;
+      const rowW = inRow * w + GAP * (inRow - 1);
+      rects.set(l, { x: Math.floor((W - rowW) / 2) + (i % cols) * (w + GAP), y: y0 + r * (h + GAP), w, h });
+    });
+  }
+  for (const [login, r] of rects) {
+    const t = tiles.get(login);
+    if (t) Object.assign(t.el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+  }
+}
+
+/* ---------- drawing ---------- */
+const ICON = {
+  on: '<svg viewBox="0 0 16 16"><path class="solid" d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11.2 5.6a3.4 3.4 0 0 1 0 4.8M13 3.6a6.2 6.2 0 0 1 0 8.8"/></svg>',
+  off: '<svg viewBox="0 0 16 16"><path class="solid" d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11.5 6l3 4M14.5 6l-3 4"/></svg>',
+  big: '<svg viewBox="0 0 16 16"><path d="M2.5 6.5v-4h4M13.5 9.5v4h-4M2.5 2.5l4.5 4.5M13.5 13.5L9 9"/></svg>',
+  x: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+};
+function render() {
+  const n = state.onScreen.length, total = state.roster.length;
+  const live = state.roster.filter((r) => isLive(r.login)).length;
+
+  $('#league').textContent = state.league;
+  $('#liveDot').classList.toggle('on', live > 0);
+  $('#count').textContent = total ? `${live} live · ${total} in league` : 'No roster yet';
+  $('#layGrid').setAttribute('aria-pressed', state.layout === 'grid');
+  $('#layFocus').setAttribute('aria-pressed', state.layout === 'focus');
+  $('#whipBtn').setAttribute('aria-pressed', state.whip);
+  $('#chatBtn').setAttribute('aria-pressed', state.chat);
+  $('#muteBtn').disabled = !state.audio;
+
+  state.onScreen.forEach((login, i) => {
+    const t = tiles.get(login);
+    if (!t) return;
+    const r = state.roster.find((x) => x.login === login) || { login, label: '' };
+    const hasAudio = state.audio === login;
+    const isBig = state.layout === 'focus' && state.featured === login && n > 1;
+    t.el.classList.toggle('is-audio', hasAudio);
+    t.el.querySelector('.cap').innerHTML =
+      `<span class="num">${i + 1}</span>` +
+      `<span class="who"><strong>${esc(r.label || login)}</strong>${r.label ? `<span>${esc(login)}</span>` : ''}</span>` +
+      (isLive(login) ? '' : '<span class="tag">OFF AIR</span>') +
+      `<button type="button" class="ico" data-act="audio" aria-pressed="${hasAudio}" title="${hasAudio ? 'Mute' : 'Listen to this game'}" aria-label="${hasAudio ? 'Mute' : 'Listen to'} ${esc(r.label || login)}">${hasAudio ? ICON.on : ICON.off}</button>` +
+      (isBig ? '' : `<button type="button" class="ico" data-act="big" title="Make this the big tile" aria-label="Make ${esc(r.label || login)} the big tile">${ICON.big}</button>`) +
+      `<button type="button" class="ico" data-act="bench" title="Take off screen" aria-label="Take ${esc(r.label || login)} off screen">${ICON.x}</button>`;
+  });
+
+  const empty = $('#empty');
+  empty.hidden = n > 0;
+  if (!n) {
+    if (location.protocol === 'file:' || !HOST) {
+      empty.innerHTML = '<h2>Open this page from a web address</h2><p>Twitch only plays inside a page served over http. In the project folder run <code>./start.command</code>, or <code>python3 -m http.server 8765</code> and open <code>http://localhost:8765</code>.</p>';
+    } else if (!window.Twitch) {
+      empty.innerHTML = '<h2>The Twitch player did not load</h2><p>Check the connection, or turn off the ad blocker for this page, then reload.</p>';
+    } else if (!total) {
+      empty.innerHTML = '<h2>Add your league\'s Twitch channels</h2><p>Paste the channel names once. Every game that is live then shows up here on its own.</p><button type="button" class="btn primary" data-act="roster">Set up the roster</button>';
+    } else if (!state.polled) {
+      empty.innerHTML = '<h2>Checking who is live</h2>';
+    } else if (live) {
+      empty.innerHTML = '<h2>Every live game is on the bench</h2><p>Pick one from the strip below to put it back on screen.</p>';
+    } else {
+      empty.innerHTML = `<h2>Nobody is live right now</h2><p>None of the ${total} channels in the league is streaming. This page checks every minute and puts a game on screen as soon as one starts.</p>`;
+    }
+  }
+
+  const benchLive = state.roster.filter((r) => isLive(r.login) && !state.onScreen.includes(r.login));
+  const benchOff = state.roster.filter((r) => !isLive(r.login) && !state.onScreen.includes(r.login));
+  $('#benchH').hidden = !benchLive.length;
+  $('#offH').hidden = !benchOff.length;
+  $('#benchLive').innerHTML = benchLive.map((r) =>
+    `<button type="button" class="chip" data-login="${r.login}" title="Put on screen"><img alt="" src="${PREVIEW}${r.login}-160x90.jpg?p=${pollN}"><span class="dot on"></span>${esc(r.label || r.login)}</button>`).join('');
+  $('#benchOff').innerHTML = benchOff.map((r) =>
+    `<button type="button" class="chip off" data-login="${r.login}" title="Put on screen anyway. It starts when the stream does.">${esc(r.label || r.login)}</button>`).join('');
+
+  renderChat();
+  place();
+}
+
+let chatLogin = null;
+function renderChat() {
+  $('#chat').hidden = !state.chat;
+  const target = state.chat ? (state.audio || (state.layout === 'focus' ? state.featured : null) || state.onScreen[0] || null) : null;
+  if (target !== chatLogin) {
+    chatLogin = target;
+    $('#chatFrame').src = target && HOST ? `https://www.twitch.tv/embed/${target}/chat?parent=${encodeURIComponent(HOST)}&darkpopout` : 'about:blank';
+  }
+  $('#chatWho').textContent = target ? nameOf(target) : '';
+}
+
+let sayTimer = null;
+function say(text) {
+  const el = $('#ticker');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => el.classList.remove('show'), 8000);
+}
+
+/* ---------- whip-around ---------- */
+let whipTimer = null;
+function restartWhip() {
+  const bar = $('#whipbar');
+  clearInterval(whipTimer);
+  bar.classList.remove('run');
+  if (!state.whip) return;
+  void bar.offsetWidth;
+  bar.firstElementChild.style.animationDuration = state.whipSec + 's';
+  bar.classList.add('run');
+  whipTimer = setInterval(() => step(1), state.whipSec * 1000);
+}
+function toggleWhip() {
+  state.whip = !state.whip;
+  if (state.whip && state.layout !== 'focus') { state.layout = 'focus'; store.set('layout', 'focus'); }
+  render();
+  restartWhip();
+}
+
+/* ---------- roster drawer ---------- */
+function openDrawer() {
+  $('#leagueIn').value = state.league;
+  $('#rosterIn').value = state.roster.map((r) => (r.label ? `${r.login}, ${r.label}` : r.login)).join('\n');
+  $('#rosterErr').hidden = true;
+  $('#drawer').hidden = false; $('#scrim').hidden = false;
+  $('#rosterIn').focus();
+}
+function closeDrawer() { $('#drawer').hidden = true; $('#scrim').hidden = true; }
+function saveDrawer() {
+  const { roster, bad } = parseRoster($('#rosterIn').value);
+  if (bad.length) {
+    const err = $('#rosterErr');
+    err.textContent = bad.join('\n') + '\nUse the name from the channel address: twitch.tv/name.';
+    err.hidden = false;
+    return;
+  }
+  closeDrawer();
+  setRoster(cleanLabel($('#leagueIn').value), roster);
+}
+
+/* ---------- wiring ---------- */
+function toggleChat() { state.chat = !state.chat; store.set('chat', state.chat); render(); }
+
+stage.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'roster') { openDrawer(); return; }
+  const login = b.closest('.tile').dataset.login;
+  if (b.dataset.act === 'audio') setAudio(state.audio === login ? null : login);
+  else if (b.dataset.act === 'bench') takeOffScreen(login);
+  else if (b.dataset.act === 'big') {
+    if (state.layout !== 'focus') { state.layout = 'focus'; store.set('layout', 'focus'); }
+    setFeatured(login);
+  }
+});
+$('#bench').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip');
+  if (b) putOnScreen(b.dataset.login);
+});
+$('#layGrid').addEventListener('click', () => setLayout('grid'));
+$('#layFocus').addEventListener('click', () => setLayout('focus'));
+$('#maxTiles').value = String(state.max);
+$('#maxTiles').addEventListener('change', (e) => { state.max = +e.target.value; store.set('max', state.max); reconcile(); });
+$('#whipSec').value = String(state.whipSec);
+$('#whipSec').addEventListener('change', (e) => { state.whipSec = +e.target.value; store.set('whipSec', state.whipSec); restartWhip(); });
+$('#whipBtn').addEventListener('click', toggleWhip);
+$('#muteBtn').addEventListener('click', () => setAudio(null));
+$('#chatBtn').addEventListener('click', toggleChat);
+$('#rosterBtn').addEventListener('click', openDrawer);
+$('#saveBtn').addEventListener('click', saveDrawer);
+$('#cancelBtn').addEventListener('click', closeDrawer);
+$('#scrim').addEventListener('click', closeDrawer);
+$('#fsBtn').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => say('Full screen is blocked in this browser'));
+});
+$('#shareBtn').addEventListener('click', () => {
+  if (!state.roster.length) { say('Add channels first'); return; }
+  writeHash();
+  navigator.clipboard.writeText(location.href).then(
+    () => say(HOST === 'localhost' || HOST === '127.0.0.1' ? 'Link copied · it only works on this computer until the page is hosted' : 'Link copied'),
+    () => say('Copy the address from the address bar'));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { closeDrawer(); return; }
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k >= '1' && k <= '9') { const l = state.onScreen[+k - 1]; if (l) pick(l); }
+  else if (k === 'm' || k === '0') setAudio(null);
+  else if (k === 'g') setLayout('grid');
+  else if (k === 'f') setLayout('focus');
+  else if (k === 'w') toggleWhip();
+  else if (k === 'c') toggleChat();
+  else if (k === 'r') openDrawer();
+  else if (k === 'arrowright') step(1);
+  else if (k === 'arrowleft') step(-1);
+  else return;
+  e.preventDefault();
+});
+// A click inside a player moves keyboard focus into Twitch's frame. Take it back
+// so the shortcuts keep working. Chat keeps focus: people type there.
+window.addEventListener('blur', () => {
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (a && a.tagName === 'IFRAME' && a.id !== 'chatFrame') { a.blur(); window.focus(); }
+  }, 150);
+});
+
+new ResizeObserver(place).observe(stage);
+window.addEventListener('hashchange', () => { const h = readHash(); if (h) setRoster(h.league, h.roster); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+setInterval(poll, POLL_MS);
+
+const fromLink = readHash();
+if (fromLink) setRoster(fromLink.league, fromLink.roster);
+else { writeHash(); reconcile(); poll(); }
+})();
+</script>
+</body>
+</html>
