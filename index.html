@@ -182,6 +182,9 @@ main { display: flex; min-height: 0; min-width: 0; }
 .drawer .err { margin: 0; font-size: 13px; color: var(--live); white-space: pre-line; }
 .drawer .row { display: flex; gap: 8px; }
 
+/* Keeps the control bar on one line on a 1440 px wide screen. */
+@media (max-width: 1500px) { .bar .btn, .bar .seg button, .bar select { padding: 0 7px; } }
+
 /* ---------- schedule drawer ---------- */
 .sched { width: min(500px, 100%); }
 .sched .wk { display: flex; align-items: center; gap: 8px; }
@@ -207,6 +210,27 @@ main { display: flex; min-height: 0; min-width: 0; }
 }
 .watch:hover { border-color: var(--muted); color: var(--text); }
 .watch .dot { width: 6px; height: 6px; }
+.sched .top { display: flex; align-items: center; gap: 10px; }
+.sched .top .end { margin-left: auto; }
+.poll { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.poll li {
+  display: grid; grid-template-columns: 3ch 5ch minmax(0, 1fr) auto 5ch; gap: 10px; align-items: center;
+  padding: 3px 10px 3px 8px; border: 1px solid var(--line); border-left: 3px solid transparent; border-radius: 6px; color: var(--muted);
+}
+.poll li.user { background: var(--raised); border-left-color: var(--flag); color: var(--text); }
+.poll .rank { font: 700 18px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.poll .chg { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.poll .chg.up { color: #4cc38a; }
+.poll .chg.down { color: #ff7b72; }
+.poll .chg.new { color: var(--flag); font-weight: 600; }
+.poll .who { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.poll .who .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.poll li.user .nm { font-weight: 600; }
+.poll .tag { flex: none; padding: 1px 5px; border-radius: 3px; background: var(--flag); color: #14100a; font: 700 10px/1.4 var(--body); letter-spacing: .06em; }
+.poll .rec, .poll .pts { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.poll li.cols { padding-top: 0; padding-bottom: 0; border-color: transparent; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.poll li.cols span { text-align: right; }
+.poll li.cols span:nth-child(3) { text-align: left; }
 
 @media (prefers-reduced-motion: reduce) {
   .tile, .ticker { transition: none; }
@@ -237,6 +261,7 @@ main { display: flex; min-height: 0; min-width: 0; }
     </select>
     <button type="button" class="btn" id="muteBtn" title="Mute every stream (M)">Mute all</button>
     <button type="button" class="btn" id="schedBtn" hidden title="User games by week (S)">Schedule</button>
+    <button type="button" class="btn" id="pollBtn" hidden title="Top 25 with user teams marked (T)">Top 25</button>
     <button type="button" class="btn" id="chatBtn" title="Show chat for the stream with audio (C)">Chat</button>
     <button type="button" class="btn" id="rosterBtn" title="Edit the league's channels (R)">Roster</button>
     <button type="button" class="btn" id="shareBtn" title="Copy a link that opens this roster">Copy link</button>
@@ -260,7 +285,7 @@ main { display: flex; min-height: 0; min-width: 0; }
   <div class="chips" id="benchLive"></div>
   <h3 id="offH" hidden>Off air</h3>
   <div class="chips" id="benchOff"></div>
-  <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> pick a game · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>M</kbd> mute · <kbd>G</kbd> grid · <kbd>F</kbd> focus · <kbd>W</kbd> whip-around · <kbd>C</kbd> chat · <kbd>R</kbd> roster<span id="schedKey" hidden> · <kbd>S</kbd> schedule</span></div>
+  <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> pick a game · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>M</kbd> mute · <kbd>G</kbd> grid · <kbd>F</kbd> focus · <kbd>W</kbd> whip-around · <kbd>C</kbd> chat · <kbd>R</kbd> roster<span id="schedKey" hidden> · <kbd>S</kbd> schedule</span><span id="pollKey" hidden> · <kbd>T</kbd> top 25</span></div>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -280,13 +305,19 @@ main { display: flex; min-height: 0; min-width: 0; }
 </aside>
 
 <aside class="drawer sched" id="sched" hidden aria-label="Schedule">
-  <h2>User games</h2>
-  <div class="wk">
+  <div class="top">
+    <h2 id="schedTitle">User games</h2>
+    <div class="seg end" role="group" aria-label="View">
+      <button type="button" id="tabGames">Games</button>
+      <button type="button" id="tabPoll">Top 25</button>
+    </div>
+    <button type="button" class="btn" id="schedClose">Close</button>
+  </div>
+  <div class="wk" id="wkRow">
     <button type="button" class="btn" id="wkPrev" aria-label="Previous week">‹</button>
     <b id="wkName"></b>
     <button type="button" class="btn" id="wkNext" aria-label="Next week">›</button>
     <i id="wkNow"></i>
-    <button type="button" class="btn end" id="schedClose">Close</button>
   </div>
   <div id="schedBody"></div>
   <p class="hint" id="schedNote"></p>
@@ -730,7 +761,7 @@ function saveDrawer() {
 
 /* ---------- schedule ---------- */
 // schedule.json is read from the game's Scores / Schedules screen (see schedule/ in the repo).
-const sched = { weeks: null, i: 0, current: null, note: '' };
+const sched = { weeks: null, i: 0, current: null, note: '', poll: null, tab: 'games' };
 
 async function loadSchedule() {
   try {
@@ -744,13 +775,16 @@ async function loadSchedule() {
     const day = d.captured ? new Date(d.captured * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
     sched.note = `${d.year ? d.year + ' season. ' : ''}Game dates and times are the ones in the dynasty (ET).${day ? ' Read from the game on ' + day + '.' : ''}`;
     $('#schedBtn').hidden = false; $('#schedKey').hidden = false;
+    if (d.top25 && Array.isArray(d.top25.teams) && d.top25.teams.length) {
+      sched.poll = d.top25;
+      $('#pollBtn').hidden = false; $('#pollKey').hidden = false;
+    }
+    $('#tabPoll').hidden = !sched.poll;
   } catch { /* no schedule published with this page */ }
 }
 
 function schedTeam(g, side) {
-  const login = cleanLogin(g[side + '_twitch']);
-  const watch = login && state.roster.some((r) => r.login === login)
-    ? `<button type="button" class="watch" data-login="${login}" title="Put this stream on screen">${isLive(login) ? '<span class="dot on"></span>' : ''}${login}</button>` : '';
+  const watch = watchBtn(g[side + '_twitch']);
   return `<div class="t${(g.users || []).includes(side) ? ' user' : ''}"><span class="rk">${+g[side + '_rank'] || ''}</span><span class="nm">${side === 'home' ? 'at ' : ''}${esc(g[side])}</span>${watch}</div>`;
 }
 function schedGame(g) {
@@ -761,7 +795,39 @@ function schedGame(g) {
   }
   return `<li class="game">${schedTeam(g, 'away')}<span class="when">${esc(g.date || '')}<br>${esc(g.time || '')}</span>${schedTeam(g, 'home')}</li>`;
 }
+function watchBtn(twitch) {
+  const login = cleanLogin(twitch);
+  return login && state.roster.some((r) => r.login === login)
+    ? `<button type="button" class="watch" data-login="${login}" title="Put this stream on screen">${isLive(login) ? '<span class="dot on"></span>' : ''}${login}</button>` : '';
+}
+// Change from last week's rank. The game gives no last-week rank in the preseason poll.
+function pollChange(t, hasLast) {
+  if (!hasLast) return '<span class="chg">–</span>';
+  if (!t.lw) return '<span class="chg new">NEW</span>';
+  const d = t.lw - t.rank;
+  if (!d) return '<span class="chg" title="Same rank as last week">–</span>';
+  return `<span class="chg ${d > 0 ? 'up' : 'down'}" title="Was ${+t.lw} last week">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}</span>`;
+}
+function renderPoll() {
+  const p = sched.poll, hasLast = p.teams.some((t) => t.lw);
+  const users = p.teams.filter((t) => t.user).length;
+  const rows = p.teams.map((t) =>
+    `<li class="${t.user ? 'user' : ''}"><span class="rank">${+t.rank}</span>${pollChange(t, hasLast)}` +
+    `<span class="who"><span class="nm">${esc(t.team)}</span>${t.user ? '<span class="tag">USER</span>' + watchBtn(t.twitch) : ''}</span>` +
+    `<span class="rec">${esc(t.record || '')}</span><span class="pts">${t.pts != null ? (+t.pts).toLocaleString() : ''}</span></li>`).join('');
+  const dropped = (p.dropped || []).length ? `<h3>Dropped out · ${p.dropped.length}</h3><p class="hint">${esc(p.dropped.join(', '))}</p>` : '';
+  $('#schedBody').innerHTML =
+    `<h3>${esc(p.poll || '')} poll · week ${+p.week} · ${users} user team${users === 1 ? '' : 's'}</h3>` +
+    `<ul class="poll"><li class="cols"><span>#</span><span>Move</span><span>Team</span><span>W-L</span><span>Pts</span></li>${rows}</ul>${dropped}`;
+  const day = p.captured ? new Date(p.captured * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+  $('#schedNote').textContent = (hasLast ? 'Move is the change from last week\'s rank.' : 'Preseason poll: no change from last week yet.') + (day ? ` Read from the game on ${day}.` : '');
+}
 function renderSched() {
+  const poll = sched.tab === 'poll' && sched.poll;
+  $('#schedTitle').textContent = poll ? 'Top 25' : 'User games';
+  $('#tabGames').setAttribute('aria-pressed', !poll); $('#tabPoll').setAttribute('aria-pressed', !!poll);
+  $('#wkRow').hidden = !!poll;
+  if (poll) { renderPoll(); return; }
   const w = sched.weeks[sched.i];
   const both = w.games.filter((g) => (g.users || []).length > 1), one = w.games.filter((g) => (g.users || []).length < 2);
   const list = (title, games) => (games.length ? `<h3>${title} · ${games.length}</h3><ul class="games">${games.map(schedGame).join('')}</ul>` : '');
@@ -775,16 +841,18 @@ function renderSched() {
 }
 function stepWeek(d) {
   const i = sched.i + d;
-  if (i >= 0 && i < sched.weeks.length) { sched.i = i; renderSched(); }
+  if (sched.tab === 'games' && i >= 0 && i < sched.weeks.length) { sched.i = i; renderSched(); }
 }
 function schedOpen() { return !$('#sched').hidden; }
-function toggleSched() {
-  if (!sched.weeks) return;
-  if (schedOpen()) { closeDrawer(); return; }
+function toggleSched(tab) {
+  if (!sched.weeks || (tab === 'poll' && !sched.poll)) return;
+  if (schedOpen() && sched.tab === tab) { closeDrawer(); return; }
   closeDrawer();
+  sched.tab = tab;
   renderSched();
   $('#sched').hidden = false; $('#scrim').hidden = false;
 }
+function setSchedTab(tab) { sched.tab = tab; renderSched(); }
 
 /* ---------- wiring ---------- */
 function toggleChat() { state.chat = !state.chat; store.set('chat', state.chat); render(); }
@@ -815,7 +883,10 @@ $('#whipBtn').addEventListener('click', toggleWhip);
 $('#muteBtn').addEventListener('click', () => setAudio(null));
 $('#chatBtn').addEventListener('click', toggleChat);
 $('#rosterBtn').addEventListener('click', openDrawer);
-$('#schedBtn').addEventListener('click', toggleSched);
+$('#schedBtn').addEventListener('click', () => toggleSched('games'));
+$('#pollBtn').addEventListener('click', () => toggleSched('poll'));
+$('#tabGames').addEventListener('click', () => setSchedTab('games'));
+$('#tabPoll').addEventListener('click', () => setSchedTab('poll'));
 $('#schedClose').addEventListener('click', closeDrawer);
 $('#wkPrev').addEventListener('click', () => stepWeek(-1));
 $('#wkNext').addEventListener('click', () => stepWeek(1));
@@ -850,7 +921,8 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'w') toggleWhip();
   else if (k === 'c') toggleChat();
   else if (k === 'r') openDrawer();
-  else if (k === 's') toggleSched();
+  else if (k === 's') toggleSched('games');
+  else if (k === 't') toggleSched('poll');
   else if (k === 'arrowright') { if (schedOpen()) stepWeek(1); else step(1); }
   else if (k === 'arrowleft') { if (schedOpen()) stepWeek(-1); else step(-1); }
   else return;

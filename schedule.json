@@ -1,6 +1,6 @@
 {
  "v": 1,
- "captured": 1796527154,
+ "captured": 1796527962,
  "year": 2028,
  "current": 0,
  "weeks": [
@@ -23,6 +23,7 @@
      "away": "Michigan",
      "home": "East Carolina",
      "away_rank": 23,
+     "home_rank": 3,
      "date": "Sat, Aug 26",
      "final": {
       "away": 17,
@@ -2185,5 +2186,177 @@
    "team": "Florida Atlantic",
    "twitch": "wazianmax13"
   }
- ]
+ ],
+ "top25": {
+  "poll": "Media",
+  "week": 0,
+  "captured": 1796527894,
+  "teams": [
+   {
+    "rank": 1,
+    "team": "Tennessee",
+    "record": "0-0",
+    "pts": 1605,
+    "votes": 45
+   },
+   {
+    "rank": 2,
+    "team": "LSU",
+    "record": "0-1",
+    "pts": 1600,
+    "votes": 20
+   },
+   {
+    "rank": 3,
+    "team": "East Carolina",
+    "record": "1-0",
+    "pts": 1406,
+    "user": true,
+    "twitch": "fmccabe"
+   },
+   {
+    "rank": 4,
+    "team": "Alabama",
+    "record": "0-0",
+    "pts": 1390
+   },
+   {
+    "rank": 5,
+    "team": "Oregon",
+    "record": "0-0",
+    "pts": 1390
+   },
+   {
+    "rank": 6,
+    "team": "Nebraska",
+    "record": "0-0",
+    "pts": 1365
+   },
+   {
+    "rank": 7,
+    "team": "BYU",
+    "record": "0-0",
+    "pts": 1218
+   },
+   {
+    "rank": 8,
+    "team": "Ohio State",
+    "record": "0-0",
+    "pts": 1158
+   },
+   {
+    "rank": 9,
+    "team": "Miami",
+    "record": "0-0",
+    "pts": 1011
+   },
+   {
+    "rank": 10,
+    "team": "Florida State",
+    "record": "0-0",
+    "pts": 999
+   },
+   {
+    "rank": 11,
+    "team": "Louisiana Tech",
+    "record": "1-0",
+    "pts": 911,
+    "user": true
+   },
+   {
+    "rank": 12,
+    "team": "Oklahoma",
+    "record": "0-0",
+    "pts": 789
+   },
+   {
+    "rank": 13,
+    "team": "Hawaii",
+    "record": "1-0",
+    "pts": 781,
+    "user": true
+   },
+   {
+    "rank": 14,
+    "team": "Tulsa",
+    "record": "1-0",
+    "pts": 647,
+    "user": true,
+    "twitch": "xzocutioner69"
+   },
+   {
+    "rank": 15,
+    "team": "Texas State",
+    "record": "0-0",
+    "pts": 578,
+    "user": true
+   },
+   {
+    "rank": 16,
+    "team": "South Carolina",
+    "record": "0-0",
+    "pts": 546
+   },
+   {
+    "rank": 17,
+    "team": "Texas Tech",
+    "record": "0-0",
+    "pts": 514
+   },
+   {
+    "rank": 18,
+    "team": "Notre Dame",
+    "record": "0-0",
+    "pts": 444
+   },
+   {
+    "rank": 19,
+    "team": "Washington State",
+    "record": "1-0",
+    "pts": 437,
+    "user": true,
+    "twitch": "heavycactus"
+   },
+   {
+    "rank": 20,
+    "team": "USF",
+    "record": "1-0",
+    "pts": 309,
+    "user": true,
+    "twitch": "calmitch4"
+   },
+   {
+    "rank": 21,
+    "team": "Missouri",
+    "record": "0-0",
+    "pts": 297
+   },
+   {
+    "rank": 22,
+    "team": "Fresno State",
+    "record": "0-0",
+    "pts": 297,
+    "user": true
+   },
+   {
+    "rank": 23,
+    "team": "Michigan",
+    "record": "0-1",
+    "pts": 292
+   },
+   {
+    "rank": 24,
+    "team": "San Jose State",
+    "record": "0-0",
+    "pts": 279,
+    "user": true
+   },
+   {
+    "rank": 25,
+    "team": "Penn State",
+    "record": "0-0",
+    "pts": 251
+   }
+  ]
+ }
 }

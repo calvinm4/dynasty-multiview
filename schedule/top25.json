@@ -1,0 +1,179 @@
+{
+ "captured": 1796527894,
+ "poll": "MEDIA",
+ "teams": [
+  {
+   "rank": 1,
+   "team": "Tennessee",
+   "votes": 45,
+   "record": "0-0",
+   "pts": 1605,
+   "next": "FCS Southeast"
+  },
+  {
+   "rank": 2,
+   "team": "LSU",
+   "votes": 20,
+   "record": "0-1",
+   "pts": 1600,
+   "next": "at 11 Louisiana Tech"
+  },
+  {
+   "rank": 3,
+   "team": "East Carolina",
+   "record": "1-0",
+   "pts": 1406,
+   "next": "23 Michigan"
+  },
+  {
+   "rank": 4,
+   "team": "Alabama",
+   "record": "0-0",
+   "pts": 1390,
+   "next": "Stanford"
+  },
+  {
+   "rank": 5,
+   "team": "Oregon",
+   "record": "0-0",
+   "pts": 1390,
+   "next": "at Oklahoma State"
+  },
+  {
+   "rank": 6,
+   "team": "Nebraska",
+   "record": "0-0",
+   "pts": 1365,
+   "next": "Toledo"
+  },
+  {
+   "rank": 7,
+   "team": "BYU",
+   "record": "0-0",
+   "pts": 1218,
+   "next": "Missouri State"
+  },
+  {
+   "rank": 8,
+   "team": "Ohio State",
+   "record": "0-0",
+   "pts": 1158,
+   "next": "San Diego State"
+  },
+  {
+   "rank": 9,
+   "team": "Miami",
+   "record": "0-0",
+   "pts": 1011,
+   "next": "Army"
+  },
+  {
+   "rank": 10,
+   "team": "Florida State",
+   "record": "0-0",
+   "pts": 999
+  },
+  {
+   "rank": 11,
+   "team": "Louisiana Tech",
+   "record": "1-0",
+   "pts": 911,
+   "next": "2 LSU"
+  },
+  {
+   "rank": 12,
+   "team": "Oklahoma",
+   "record": "0-0",
+   "pts": 789
+  },
+  {
+   "rank": 13,
+   "team": "Hawaii",
+   "record": "1-0",
+   "pts": 781,
+   "next": "UNLY"
+  },
+  {
+   "rank": 14,
+   "team": "Tulsa",
+   "record": "1-0",
+   "pts": 647,
+   "next": "at Houston"
+  },
+  {
+   "rank": 15,
+   "team": "Texas State",
+   "record": "0-0",
+   "pts": 578,
+   "next": "at Georgia Tech"
+  },
+  {
+   "rank": 16,
+   "team": "South Carolina",
+   "record": "0-0",
+   "pts": 546,
+   "next": "at Northern Illinois"
+  },
+  {
+   "rank": 17,
+   "team": "Texas Tech",
+   "record": "0-0",
+   "pts": 514
+  },
+  {
+   "rank": 18,
+   "team": "Notre Dame",
+   "record": "0-0",
+   "pts": 444,
+   "next": "Boston College"
+  },
+  {
+   "rank": 19,
+   "team": "Washington State",
+   "record": "1-0",
+   "pts": 437,
+   "next": "Colorado"
+  },
+  {
+   "rank": 20,
+   "team": "USF",
+   "record": "1-0",
+   "pts": 309,
+   "next": "Florida"
+  },
+  {
+   "rank": 21,
+   "team": "Missouri",
+   "record": "0-0",
+   "pts": 297,
+   "next": "at Florida Atlantic"
+  },
+  {
+   "rank": 22,
+   "team": "Fresno State",
+   "record": "0-0",
+   "pts": 297,
+   "next": "Boise State"
+  },
+  {
+   "rank": 23,
+   "team": "Michigan",
+   "record": "0-1",
+   "pts": 292,
+   "next": "at 3 East Carolina"
+  },
+  {
+   "rank": 24,
+   "team": "San Jose State",
+   "record": "0-0",
+   "pts": 279
+  },
+  {
+   "rank": 25,
+   "team": "Penn State",
+   "record": "0-0",
+   "pts": 251,
+   "next": "at North Texas"
+  }
+ ]
+}

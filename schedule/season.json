@@ -1,5 +1,5 @@
 {
- "captured": 1796527154,
+ "captured": 1796527962,
  "weeks": [
   {
    "week": "WEEK 0",
@@ -97,7 +97,7 @@
      }
     },
     {
-     "away": "UNEV",
+     "away": "UNLV",
      "home": "Hawaii",
      "home_rank": 13,
      "date": "Sat, Aug 26",
@@ -180,6 +180,7 @@
      "away": "Michigan",
      "home": "East Carolina",
      "away_rank": 23,
+     "home_rank": 3,
      "date": "Sat, Aug 26",
      "final": {
       "away": 17,

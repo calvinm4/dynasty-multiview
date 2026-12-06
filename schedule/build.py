@@ -44,12 +44,54 @@ def canonical_names(weeks: list[dict], min_count: int = 4) -> dict[str, str]:
     return fix
 
 
+def match_name(name: str, known: list[str]) -> str:
+    """The known team name for a name read from another screen."""
+    k = key(fix_reading(name))
+    by_key = {key(n): n for n in known}
+    if k in by_key:
+        return by_key[k]
+    tails = [n for n in known if k.endswith(key(n)) and len(key(n)) >= 3]
+    if tails:
+        return max(tails, key=lambda n: len(key(n)))
+    close = difflib.get_close_matches(k, list(by_key), n=1, cutoff=0.75)
+    return by_key[close[0]] if close else fix_reading(name)
+
+
+def build_poll(raw: dict, known: list[str], user: dict, week: int, old: dict | None) -> dict:
+    """The Top 25 for the page. `old` is the poll in the previous schedule.json, if any."""
+    teams = []
+    for t in raw["teams"]:
+        name = match_name(t["team"], known)
+        u = user.get(key(name))
+        row = {"rank": t["rank"], "team": u["team"] if u else name}
+        for f in ("lw", "record", "pts", "votes"):
+            if f in t:
+                row[f] = t[f]
+        if u:
+            row["user"] = True
+            if u.get("twitch"):
+                row["twitch"] = u["twitch"]
+        teams.append(row)
+    poll = {"poll": raw.get("poll", "").title(), "week": week, "captured": raw["captured"], "teams": teams}
+    # Teams that left the poll: in last week's poll, not in this one.
+    now = {t["team"] for t in teams}
+    if old and old.get("week") == week:
+        prev = old.get("prev", [])
+    else:
+        prev = [t["team"] for t in old["teams"]] if old else []
+    if prev:
+        poll["prev"] = prev
+        poll["dropped"] = [n for n in prev if n not in now]
+    return poll
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--season", required=True, help="output of week.py --season")
     ap.add_argument("--update", nargs="*", default=[],
                     help="newer week.py outputs; their weeks replace the same weeks in --season, which is rewritten")
     ap.add_argument("--teams", required=True, help="JSON list of user teams: team, aliases, twitch")
+    ap.add_argument("--top25", help="output of top25.py; kept from the old --out file when not given")
     ap.add_argument("--out", required=True)
     ap.add_argument("--year", type=int)
     args = ap.parse_args()
@@ -108,6 +150,15 @@ def main() -> None:
     weeks_out = [w for w in weeks_out if w["games"]]
     out = {"v": 1, "captured": raw["captured"], "year": args.year, "current": current, "weeks": weeks_out,
            "teams": [{"team": t["team"], **({"twitch": t["twitch"]} if t.get("twitch") else {})} for t in teams]}
+    old_poll = None
+    if Path(args.out).exists():
+        old_poll = json.loads(Path(args.out).read_text()).get("top25")
+    if args.top25:
+        known = sorted(set(fix.values()))
+        out["top25"] = build_poll(json.loads(Path(args.top25).read_text()), known, user, current, old_poll)
+        print(f"top 25: {len(out['top25']['teams'])} teams, {sum(1 for t in out['top25']['teams'] if t.get('user'))} user teams")
+    elif old_poll:
+        out["top25"] = old_poll
     Path(args.out).write_text(json.dumps(out, indent=1))
     print(f"names fixed: {len(changed)} | unresolved rare names: {unresolved} | problems: {problems or 'none'}")
     for a, b in sorted(changed.items()):
