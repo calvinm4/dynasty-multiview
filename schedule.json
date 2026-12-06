@@ -1,0 +1,2189 @@
+{
+ "v": 1,
+ "captured": 1796527154,
+ "year": 2028,
+ "current": 0,
+ "weeks": [
+  {
+   "week": 0,
+   "games": [
+    {
+     "away": "Akron",
+     "home": "Baylor",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 29,
+      "home": 28
+     },
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Michigan",
+     "home": "East Carolina",
+     "away_rank": 23,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 17,
+      "home": 105
+     },
+     "users": [
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Missouri",
+     "home": "Florida Atlantic",
+     "away_rank": 21,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "Boise State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Texas State",
+     "home": "Georgia Tech",
+     "away_rank": 15,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "UNLV",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 35,
+      "home": 77
+     },
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Tulsa",
+     "home": "Houston",
+     "away_rank": 14,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 28,
+      "home": 23
+     },
+     "users": [
+      "away"
+     ],
+     "away_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Kansas",
+     "home": "Kansas State",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 21,
+      "home": 27
+     },
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "LSU",
+     "home": "Louisiana Tech",
+     "away_rank": 2,
+     "home_rank": 11,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 38,
+      "home": 45
+     },
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Penn State",
+     "home": "North Texas",
+     "away_rank": 25,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "South Carolina",
+     "home": "Northern Illinois",
+     "away_rank": 16,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "uncookedink"
+    },
+    {
+     "away": "Arizona",
+     "home": "Ohio",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 21,
+      "home": 24
+     },
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "Purdue",
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "backflipranch"
+    },
+    {
+     "away": "Florida",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 27,
+      "home": 34
+     },
+     "users": [
+      "home"
+     ],
+     "home_twitch": "calmitch4"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "UTSA",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 38,
+      "home": 26
+     },
+     "users": [
+      "home"
+     ],
+     "home_twitch": "bige0"
+    },
+    {
+     "away": "Colorado",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 24,
+      "home": 46
+     },
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    }
+   ],
+   "byes": [
+    "North Dakota State",
+    "San Jose State"
+   ]
+  },
+  {
+   "week": 1,
+   "games": [
+    {
+     "away": "Northern Illinois",
+     "home": "Baylor",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "uncookedink"
+    },
+    {
+     "away": "North Texas",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Hawaii",
+     "away_rank": 14,
+     "home_rank": 13,
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Purdue",
+     "home": "Ohio",
+     "date": "Sat, Sep 2",
+     "time": "1:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "backflipranch",
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Texas State",
+     "away_rank": 24,
+     "home_rank": 15,
+     "date": "Sat, Sep 2",
+     "time": "6:45 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Washington State",
+     "home": "USF",
+     "away_rank": 19,
+     "home_rank": 20,
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "heavycactus",
+     "home_twitch": "calmitch4"
+    },
+    {
+     "away": "East Carolina",
+     "home": "UTSA",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "fmccabe",
+     "home_twitch": "bige0"
+    },
+    {
+     "away": "Kansas",
+     "home": "Louisville",
+     "date": "Fri, Sep 1",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Stanford",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Houston",
+     "date": "Sat, Sep 2",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Texas",
+     "away_rank": 11,
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ]
+    }
+   ],
+   "byes": []
+  },
+  {
+   "week": 2,
+   "games": [
+    {
+     "away": "Louisiana Tech",
+     "home": "Fresno State",
+     "away_rank": 11,
+     "home_rank": 22,
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Purdue",
+     "home": "Kansas",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "Texas State",
+     "home": "Tulsa",
+     "away_rank": 15,
+     "home_rank": 14,
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "fmccabe",
+     "home_twitch": "heavycactus"
+    },
+    {
+     "away": "Baylor",
+     "home": "Arkansas",
+     "date": "Sat, Sep 9",
+     "time": "4:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Louisiana",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Ohio",
+     "home": "Marshall",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "UTSA",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "bige0"
+    },
+    {
+     "away": "California",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Sep 9",
+     "time": "9:00 PM",
+     "users": [
+      "home"
+     ]
+    }
+   ],
+   "byes": [
+    "Florida Atlantic",
+    "Hawaii",
+    "North Texas",
+    "Northern Illinois",
+    "USF"
+   ]
+  },
+  {
+   "week": 3,
+   "games": [
+    {
+     "away": "Fresno State",
+     "home": "Baylor",
+     "away_rank": 22,
+     "date": "Sat, Sep 16",
+     "time": "5:00 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Kansas",
+     "date": "Sat, Sep 16",
+     "time": "2:15 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "uncookedink"
+    },
+    {
+     "away": "USF",
+     "home": "North Texas",
+     "away_rank": 20,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Texas State",
+     "away_rank": 13,
+     "home_rank": 15,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "San Jose State",
+     "home": "Tulsa",
+     "away_rank": 24,
+     "home_rank": 14,
+     "date": "Sat, Sep 16",
+     "time": "2:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Penn State",
+     "home": "East Carolina",
+     "away_rank": 25,
+     "date": "Fri, Sep 15",
+     "time": "8:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Florida International",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "New Mexico",
+     "home": "North Dakota State",
+     "date": "Sat, Sep 16",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "James Madison",
+     "home": "Ohio",
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Washington",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    }
+   ],
+   "byes": [
+    "Louisiana Tech",
+    "Purdue",
+    "UTSA"
+   ]
+  },
+  {
+   "week": 4,
+   "games": [
+    {
+     "away": "Texas State",
+     "home": "East Carolina",
+     "away_rank": 15,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Fresno State",
+     "away_rank": 13,
+     "home_rank": 22,
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Washington State",
+     "home": "Louisiana Tech",
+     "away_rank": 19,
+     "home_rank": 11,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "heavycactus"
+    },
+    {
+     "away": "UTSA",
+     "home": "North Texas",
+     "date": "Sat, Sep 23",
+     "time": "12:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "bige0"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Ohio",
+     "date": "Sat, Sep 23",
+     "time": "5:45 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "uncookedink",
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Purdue",
+     "date": "Sat, Sep 23",
+     "time": "5:45 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "wazianmax13",
+     "home_twitch": "backflipranch"
+    },
+    {
+     "away": "Baylor",
+     "home": "Colorado",
+     "date": "Sat, Sep 23",
+     "time": "1:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "San Jose State",
+     "home": "Florida State",
+     "away_rank": 24,
+     "home_rank": 10,
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "UCF",
+     "home": "Kansas",
+     "date": "Sat, Sep 23",
+     "time": "1:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "North Dakota State",
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Akron",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Sep 23",
+     "time": "3:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "calmitch4"
+    }
+   ],
+   "byes": []
+  },
+  {
+   "week": 5,
+   "games": [
+    {
+     "away": "UTSA",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "bige0",
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "USF",
+     "home": "Louisiana Tech",
+     "away_rank": 20,
+     "home_rank": 11,
+     "date": "Sat, Sep 30",
+     "time": "6:45 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "Hawaii",
+     "home": "San Jose State",
+     "away_rank": 13,
+     "home_rank": 24,
+     "date": "Sat, Sep 30",
+     "time": "5:00 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Arizona",
+     "home": "Baylor",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Florida",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Kansas",
+     "home": "Georgia Tech",
+     "date": "Sat, Sep 30",
+     "time": "7:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Purdue",
+     "home": "Illinois",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Michigan",
+     "away_rank": 22,
+     "home_rank": 23,
+     "date": "Sat, Sep 30",
+     "time": "3:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "North Texas",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Tulsa",
+     "home": "Penn State",
+     "away_rank": 14,
+     "home_rank": 25,
+     "date": "Sat, Sep 30",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "xzocutioner69"
+    },
+    {
+     "away": "TCU",
+     "home": "Texas State",
+     "home_rank": 15,
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Ball State",
+     "home": "Northern Illinois",
+     "date": "Wed, Sep 27",
+     "time": "8:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "uncookedink"
+    }
+   ],
+   "byes": [
+    "East Carolina",
+    "Ohio",
+    "Washington State"
+   ]
+  },
+  {
+   "week": 6,
+   "games": [
+    {
+     "away": "Baylor",
+     "home": "North Dakota State",
+     "date": "Sat, Oct 7",
+     "time": "2:15 PM",
+     "users": [
+      "away",
+      "home"
+     ]
+    },
+    {
+     "away": "Ball State",
+     "home": "Ohio",
+     "date": "Sat, Dct 7",
+     "time": "1:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Dct 7",
+     "time": "2:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "fmccabe"
+    },
+    {
+     "away": "Oklahoma",
+     "home": "Texas State",
+     "away_rank": 12,
+     "home_rank": 15,
+     "date": "Sat, Dct 7",
+     "time": "9:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "North Texas",
+     "home": "Appalachian State",
+     "date": "Sat, Oct 7",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Cincinnati",
+     "date": "Sat, Oct 7",
+     "time": "7:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "wazianmax13"
+    },
+    {
+     "away": "Florida",
+     "home": "Kansas",
+     "date": "Sat, Oct 7",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Purdue",
+     "home": "Kennesaw State",
+     "date": "Sat, Oct 7",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "USF",
+     "home": "Memphis",
+     "away_rank": 20,
+     "date": "Sat, Oct 7",
+     "time": "5:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Michigan State",
+     "away_rank": 14,
+     "date": "Sat, Oct 7",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "xzocutioner69"
+    },
+    {
+     "away": "LSU",
+     "home": "San Jose State",
+     "away_rank": 2,
+     "home_rank": 24,
+     "date": "Sat, Oct 7",
+     "time": "10:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Fresno State",
+     "home": "Texas",
+     "away_rank": 22,
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "NC State",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 7",
+     "time": "2:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    }
+   ],
+   "byes": [
+    "Hawaii",
+    "Louisiana Tech",
+    "Northern Illinois",
+    "UTSA"
+   ]
+  },
+  {
+   "week": 7,
+   "games": [
+    {
+     "away": "Northern Illinois",
+     "home": "Army",
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "uncookedink"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Bowling Green",
+     "away_rank": 11,
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Georgia",
+     "home": "East Carolina",
+     "date": "Sat, Oct 14",
+     "time": "3:15 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Texas A&M",
+     "home": "Florida Atlantic",
+     "date": "Sat, Oct 14",
+     "time": "7:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "Ohio",
+     "home": "Georgia Southern",
+     "date": "Sat, Oct 14",
+     "time": "4:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Air Force",
+     "home": "Kansas",
+     "date": "Sat, Oct 14",
+     "time": "2:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "USF",
+     "home": "LSU",
+     "away_rank": 20,
+     "home_rank": 2,
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Maryland",
+     "away_rank": 24,
+     "date": "Sat, Oct 14",
+     "time": "1:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Tulsa",
+     "home": "Miami University",
+     "away_rank": 14,
+     "date": "Sat, Oct 14",
+     "time": "3:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Rutgers",
+     "home": "North Dakota State",
+     "date": "Sat, Oct 14",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "UL Monroe",
+     "home": "North Texas",
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "UTSA",
+     "home": "SMU",
+     "date": "Sat, Oct 14",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "bige0"
+    },
+    {
+     "away": "Baylor",
+     "home": "UCLA",
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Hawaii",
+     "home": "Virginia",
+     "away_rank": 13,
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Washington State",
+     "home": "Virginia Tech",
+     "away_rank": 19,
+     "date": "Sat, Oct 14",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "heavycactus"
+    }
+   ],
+   "byes": [
+    "Fresno State",
+    "Purdue",
+    "Texas State"
+   ]
+  },
+  {
+   "week": 8,
+   "games": [
+    {
+     "away": "UTSA",
+     "home": "Northern Illinois",
+     "date": "Sat, Oct 21",
+     "time": "12:00 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "bige0",
+     "home_twitch": "uncookedink"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Purdue",
+     "date": "Sat, Dct 21",
+     "time": "7:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "backflipranch"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Arkansas",
+     "away_rank": 3,
+     "date": "Sat, Oct 21",
+     "time": "5:45 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "fmccabe"
+    },
+    {
+     "away": "UCF",
+     "home": "Baylor",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Texas State",
+     "home": "Cincinnati",
+     "away_rank": 15,
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Oregon State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Louisville",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Oct 21",
+     "time": "10:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Iowa State",
+     "date": "Sat, Oct 21",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "wazianmax13"
+    },
+    {
+     "away": "Washington",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Oct 21",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Georgia State",
+     "home": "Ohio",
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "North Texas",
+     "home": "South Alabama",
+     "date": "Sat, Oct 21",
+     "time": "9:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Oct 21",
+     "time": "8:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "UNLV",
+     "date": "Sat, Oct 21",
+     "time": "10:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Auburn",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Oct 21",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "calmitch4"
+    },
+    {
+     "away": "Virginia",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 21",
+     "time": "11:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    },
+    {
+     "away": "Kansas",
+     "home": "Boise State",
+     "date": "Thu, Oct 19",
+     "time": "9:00 PM",
+     "users": [
+      "away"
+     ]
+    }
+   ],
+   "byes": [
+    "San Jose State"
+   ]
+  },
+  {
+   "week": 9,
+   "games": [
+    {
+     "away": "USF",
+     "home": "Alabama",
+     "away_rank": 20,
+     "home_rank": 4,
+     "date": "Sat, Oct 28",
+     "time": "5:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "Ohio",
+     "home": "Appalachian State",
+     "date": "Sat, Oct 28",
+     "time": "2:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Kentucky",
+     "home": "East Carolina",
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Oklahoma State",
+     "home": "Florida Atlantic",
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "Buffalo",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Oct 28",
+     "time": "2:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "San Jose State",
+     "home": "Minnesota",
+     "away_rank": 24,
+     "date": "Sat, Oct 28",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Central Michigan",
+     "home": "North Texas",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Charlotte",
+     "home": "Northern Illinois",
+     "date": "Sat, Oct 28",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "uncookedink"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Purdue",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "backflipranch"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Rice",
+     "away_rank": 22,
+     "date": "Sat, Oct 28",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Michigan",
+     "home": "Tulsa",
+     "away_rank": 23,
+     "home_rank": 14,
+     "date": "Sat, Oct 28",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "UCLA",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Louisiana",
+     "home": "UTSA",
+     "date": "Sat, Oct 28",
+     "time": "6:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "bige0"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 28",
+     "time": "6:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Kent State",
+     "away_rank": 13,
+     "date": "Thu, Oct 26",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    }
+   ],
+   "byes": [
+    "Baylor",
+    "Kansas",
+    "Texas State"
+   ]
+  },
+  {
+   "week": 10,
+   "games": [
+    {
+     "away": "Hawaii",
+     "home": "Clemson",
+     "away_rank": 13,
+     "date": "Sat, Nov 4",
+     "time": "12:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Maryland",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Nov 4",
+     "time": "10:15 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Texas State",
+     "home": "Houston",
+     "away_rank": 15,
+     "date": "Sat, Nov 4",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Washington State",
+     "home": "Indiana",
+     "away_rank": 19,
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "heavycactus"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Kansas State",
+     "date": "Sat, Nov 4",
+     "time": "7:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "wazianmax13"
+    },
+    {
+     "away": "East Carolina",
+     "home": "LSU",
+     "home_rank": 2,
+     "date": "Sat, Nov 4",
+     "time": "7:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "fmccabe"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Nov 4",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "UCF",
+     "home": "North Dakota State",
+     "date": "Sat, Nov 4",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Coastal Carolina",
+     "home": "Ohio",
+     "date": "Sat, Nov 4",
+     "time": "2:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Ole Miss",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "uncookedink"
+    },
+    {
+     "away": "Purdue",
+     "home": "Sam Houston",
+     "date": "Sat, Nov 4",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "Ohio State",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Nov 4",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "xzocutioner69"
+    },
+    {
+     "away": "Baylor",
+     "home": "UNLV",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "San Jose State",
+     "home": "USC",
+     "away_rank": 24,
+     "date": "Sat, Nov 4",
+     "time": "3:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Toledo",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "calmitch4"
+    },
+    {
+     "away": "Boston College",
+     "home": "UTSA",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "bige0"
+    }
+   ],
+   "byes": [
+    "Kansas",
+    "North Texas"
+   ]
+  },
+  {
+   "week": 11,
+   "games": [
+    {
+     "away": "TCU",
+     "home": "Baylor",
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Washington State",
+     "home": "Duke",
+     "away_rank": 19,
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "heavycactus"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "Florida Atlantic",
+     "away_rank": 17,
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "wazianmax13"
+    },
+    {
+     "away": "Florida State",
+     "home": "Hawaii",
+     "away_rank": 10,
+     "home_rank": 13,
+     "date": "Sat, Nov 11",
+     "time": "5:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Iowa",
+     "away_rank": 11,
+     "date": "Sat, Nov 11",
+     "time": "12:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "USF",
+     "home": "Missouri",
+     "away_rank": 20,
+     "home_rank": 21,
+     "date": "Sat, Nov 11",
+     "time": "12:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "calmitch4"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "North Texas",
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Memphis",
+     "home": "Northern Illinois",
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "uncookedink"
+    },
+    {
+     "away": "UTSA",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Nov 11",
+     "time": "12:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "bige0"
+    },
+    {
+     "away": "Army",
+     "home": "Ohio",
+     "date": "Sat, Nov 11",
+     "time": "2:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "Rutgers",
+     "home": "Purdue",
+     "date": "Sat, Nov 11",
+     "time": "5:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "backflipranch"
+    },
+    {
+     "away": "San Diego State",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Kansas",
+     "home": "Wake Forest",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Texas State",
+     "home": "West Virginia",
+     "away_rank": 15,
+     "date": "Sat, Nov 11",
+     "time": "2:15 PM",
+     "users": [
+      "away"
+     ]
+    }
+   ],
+   "byes": [
+    "East Carolina",
+    "Fresno State",
+    "North Dakota State",
+    "Tulsa"
+   ]
+  },
+  {
+   "week": 12,
+   "games": [
+    {
+     "away": "Arkansas State",
+     "home": "Baylor",
+     "date": "Sat, Nov 18",
+     "time": "5:45 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Purdue",
+     "home": "Colorado State",
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "South Carolina",
+     "home": "East Carolina",
+     "away_rank": 16,
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "fmccabe"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "NC State",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Nov 18",
+     "time": "10:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Colorado",
+     "home": "Kansas",
+     "date": "Sat, Nov 18",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Navy",
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "uncookedink"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Nebraska",
+     "away_rank": 11,
+     "home_rank": 6,
+     "date": "Sat, Nov 18",
+     "time": "9:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Arizona",
+     "home": "North Dakota State",
+     "date": "Sat, Nov 18",
+     "time": "7:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "TCU",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "wazianmax13"
+    },
+    {
+     "away": "UAB",
+     "home": "Texas State",
+     "home_rank": 15,
+     "date": "Sat, Nov 18",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Mississippi State",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Nov 18",
+     "time": "1:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "calmitch4"
+    },
+    {
+     "away": "Tulane",
+     "home": "UTSA",
+     "date": "Sat, Nov 18",
+     "time": "12:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "bige0"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Utah",
+     "away_rank": 24,
+     "date": "Sat, Nov 18",
+     "time": "9:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "North Carolina",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Nov 18",
+     "time": "11:00 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "heavycactus"
+    },
+    {
+     "away": "North Texas",
+     "home": "Ball State",
+     "date": "Tue, Nov 14",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Tulsa",
+     "home": "Oklahoma",
+     "away_rank": 14,
+     "home_rank": 12,
+     "date": "Tue, Nov 14",
+     "time": "8:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "xzocutioner69"
+    }
+   ],
+   "byes": [
+    "Ohio"
+   ]
+  },
+  {
+   "week": 13,
+   "games": [
+    {
+     "away": "Ohio",
+     "home": "Kansas",
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM",
+     "users": [
+      "away",
+      "home"
+     ],
+     "away_twitch": "lordgrease_fmmg"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Akron",
+     "away_rank": 3,
+     "date": "Sat, Nov 25",
+     "time": "7:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "fmccabe"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Arkansas State",
+     "date": "Sat, Nov 25",
+     "time": "7:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Purdue",
+     "home": "Indiana",
+     "date": "Sat, Nov 25",
+     "time": "8:30 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "backflipranch"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Miami",
+     "away_rank": 13,
+     "home_rank": 9,
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Temple",
+     "home": "Northern Illinois",
+     "date": "Sat, Nov 25",
+     "time": "7:30 PM",
+     "users": [
+      "home"
+     ],
+     "home_twitch": "uncookedink"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Oregon",
+     "away_rank": 11,
+     "home_rank": 5,
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "Stanford",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "Fresno State",
+     "home": "Syracuse",
+     "away_rank": 22,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "BYU",
+     "home": "Texas State",
+     "away_rank": 7,
+     "home_rank": 15,
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM",
+     "users": [
+      "home"
+     ]
+    },
+    {
+     "away": "North Texas",
+     "home": "Troy",
+     "date": "Sat, Nov 25",
+     "time": "2:15 PM",
+     "users": [
+      "away"
+     ]
+    },
+    {
+     "away": "UTSA",
+     "home": "Western Michigan",
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM",
+     "users": [
+      "away"
+     ],
+     "away_twitch": "bige0"
+    }
+   ],
+   "byes": [
+    "Baylor",
+    "Florida Atlantic",
+    "Tulsa",
+    "USF",
+    "Washington State"
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "team": "Hawaii"
+  },
+  {
+   "team": "East Carolina",
+   "twitch": "fmccabe"
+  },
+  {
+   "team": "UTSA",
+   "twitch": "bige0"
+  },
+  {
+   "team": "Baylor"
+  },
+  {
+   "team": "North Dakota State"
+  },
+  {
+   "team": "Fresno State"
+  },
+  {
+   "team": "Tulsa",
+   "twitch": "xzocutioner69"
+  },
+  {
+   "team": "Kansas"
+  },
+  {
+   "team": "Ohio",
+   "twitch": "lordgrease_fmmg"
+  },
+  {
+   "team": "Texas State"
+  },
+  {
+   "team": "San Jose State"
+  },
+  {
+   "team": "North Texas"
+  },
+  {
+   "team": "Louisiana Tech"
+  },
+  {
+   "team": "Purdue",
+   "twitch": "backflipranch"
+  },
+  {
+   "team": "Washington State",
+   "twitch": "heavycactus"
+  },
+  {
+   "team": "Northern Illinois",
+   "twitch": "uncookedink"
+  },
+  {
+   "team": "USF",
+   "twitch": "calmitch4"
+  },
+  {
+   "team": "Florida Atlantic",
+   "twitch": "wazianmax13"
+  }
+ ]
+}

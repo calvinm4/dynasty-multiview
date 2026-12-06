@@ -1,0 +1,7 @@
+pyremoteplay==0.7.6
+async_timeout
+av
+pyee==9.0.4
+aiohttp
+pillow
+ocrmac

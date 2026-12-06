@@ -1,2 +1,6 @@
 .claude/
 .DS_Store
+__pycache__/
+.venv*/
+# Left by the commentary branch
+producer/

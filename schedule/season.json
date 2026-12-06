@@ -1,0 +1,5804 @@
+{
+ "captured": 1796527154,
+ "weeks": [
+  {
+   "week": "WEEK 0",
+   "games": [
+    {
+     "away": "FCS Southeast",
+     "home": "Buffalo",
+     "date": "Sat, Aug 26",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Houston",
+     "away_rank": 14,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 28,
+      "home": 23
+     }
+    },
+    {
+     "away": "Duke",
+     "home": "UConn",
+     "date": "Sat, Aug 26",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "Wyoming",
+     "date": "Sat, Aug 26",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Toledo",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Aug 26",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Pittsburgh",
+     "date": "Sat, Aug 26",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "SMU",
+     "date": "Sat, Aug 26",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Sat, Aug 26",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "Georgia Tech",
+     "away_rank": 15,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "Purdue",
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "Ohio",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 21,
+      "home": 24
+     }
+    },
+    {
+     "away": "South Carolina",
+     "home": "Northern Illinois",
+     "away_rank": 16,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "Baylor",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 29,
+      "home": 28
+     }
+    },
+    {
+     "away": "UNEV",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 35,
+      "home": 77
+     }
+    },
+    {
+     "away": "Missouri",
+     "home": "Florida Atlantic",
+     "away_rank": 21,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "North Texas",
+     "away_rank": 25,
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Colorado",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 24,
+      "home": 46
+     }
+    },
+    {
+     "away": "LSU",
+     "home": "Louisiana Tech",
+     "away_rank": 2,
+     "home_rank": 11,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 38,
+      "home": 45
+     }
+    },
+    {
+     "away": "FCS East",
+     "home": "Virginia Tech",
+     "date": "Sat, Aug 26",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "Alabama",
+     "home_rank": 4,
+     "date": "Sat, Aug 26",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Utah State",
+     "home": "Western Michigan",
+     "date": "Sat, Aug 26",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "UTSA",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 38,
+      "home": 26
+     }
+    },
+    {
+     "away": "Michigan",
+     "home": "East Carolina",
+     "away_rank": 23,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 17,
+      "home": 105
+     }
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Aug 26",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Aug 26",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Oklahoma State",
+     "away_rank": 5,
+     "date": "Sat, Aug 26",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 27,
+      "home": 34
+     }
+    },
+    {
+     "away": "Army",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Aug 26",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Northwestern",
+     "date": "Sat, Aug 26",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "Coastal Carolina",
+     "date": "Sat, Aug 26",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Kansas",
+     "home": "Kansas State",
+     "date": "Sat, Aug 26",
+     "final": {
+      "away": 21,
+      "home": 27
+     }
+    },
+    {
+     "away": "Boston College",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Aug 26",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 1",
+   "games": [
+    {
+     "away": "Kansas",
+     "home": "Louisville",
+     "date": "Fri, Sep 1",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Missouri State",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "California",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Arkansas State",
+     "home": "Georgia Tech",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "Penn State",
+     "home_rank": 25,
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "UTSA",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UAB",
+     "home": "Jacksonville State",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Charlotte",
+     "date": "Sat, Sep 2",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "Eastern Michigan",
+     "date": "Sat, Sep 2",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "UL Monroe",
+     "date": "Sat, Sep 2",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "Vanderbilt",
+     "date": "Sat, Sep 2",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Ohio",
+     "date": "Sat, Sep 2",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Boston College",
+     "date": "Sat, Sep 2",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Duke",
+     "date": "Sat, Sep 2",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "NC State",
+     "home": "Alabama",
+     "home_rank": 4,
+     "date": "Sat, Sep 2",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Indiana",
+     "home": "Wake Forest",
+     "date": "Sat, Sep 2",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Maryland",
+     "home": "Florida International",
+     "date": "Sat, Sep 2",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 2",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Air Force",
+     "date": "Sat, Sep 2",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Utah State",
+     "date": "Sat, Sep 2",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Florida State",
+     "home_rank": 10,
+     "date": "Sat, Sep 2",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Sep 2",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "Sacramento State",
+     "date": "Sat, Sep 2",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Georgia State",
+     "date": "Sat, Sep 2",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Kent State",
+     "date": "Sat, Sep 2",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "lowa State",
+     "date": "Sat, Sep 2",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Kennesaw State",
+     "date": "Sat, Sep 2",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Towa",
+     "date": "Sat, Sep 2",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Washington State",
+     "home": "USF",
+     "away_rank": 19,
+     "home_rank": 20,
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Baylor",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Liberty",
+     "home": "Virginia Tech",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Hawaii",
+     "away_rank": 14,
+     "home_rank": 13,
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "Auburn",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Cincinnati",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "Wisconsin",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Northwestern",
+     "home": "New Mexico",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Virginia",
+     "date": "Sat, Sep 2",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Akron",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Ole Miss",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Old Dominion",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Louisiana",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "James Madison",
+     "date": "Sat, Sep 2",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "Minnesota",
+     "date": "Sat, Sep 2",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "Michigan",
+     "away_rank": 17,
+     "home_rank": 23,
+     "date": "Sat, Sep 2",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Bowling Green",
+     "date": "Sat, Sep 2",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Mississippi State",
+     "home": "Utah",
+     "date": "Sat, Sep 2",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "Arkansas",
+     "date": "Sat, Sep 2",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Illinois",
+     "date": "Sat, Sep 2",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Coastal Carolina",
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Texas",
+     "away_rank": 11,
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "BYU",
+     "home": "Oregon State",
+     "away_rank": 7,
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Syracuse",
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "Arizona",
+     "date": "Sat, Sep 2",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Texas State",
+     "away_rank": 24,
+     "home_rank": 15,
+     "date": "Sat, Sep 2",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "UMass",
+     "home": "Colorado",
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "North Carolina",
+     "home": "South Carolina",
+     "home_rank": 16,
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Toledo",
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "Michigan State",
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Rutgers",
+     "date": "Sat, Sep 2",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Miami",
+     "home": "Notre Dame",
+     "away_rank": 9,
+     "home_rank": 18,
+     "date": "Sat, Sep 2",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Memphis",
+     "date": "Sat, Sep 2",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Georgia",
+     "date": "Sat, Sep 2",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "UConn",
+     "date": "Sat, Sep 2",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Houston",
+     "date": "Sat, Sep 2",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "Clemson",
+     "date": "Sat, Sep 2",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "AIM Texas ASM",
+     "home": "Pittsburgh",
+     "date": "Sat, Sep 2",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "Washington",
+     "date": "Sat, Sep 2",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Southern Mississippi",
+     "date": "Sat, Sep 2",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "USC",
+     "date": "Sat, Sep 2",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Buffalo",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Sat, Sep 2",
+     "time": "10:30 PM"
+    },
+    {
+     "away": "SMU",
+     "home": "LSU",
+     "home_rank": 2,
+     "date": "Sat, Sep 2",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Oregon",
+     "home_rank": 5,
+     "date": "Sat, Sep 2",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "T Troy",
+     "home": "Clemson",
+     "date": "Sat, Sep 2",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Appalachian State",
+     "date": "Sun, Sep 3",
+     "time": "3:30 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 2",
+   "games": [
+    {
+     "away": "Kent State",
+     "home": "Kentucky",
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Clemson",
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Virginia Tech",
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "Duke",
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "Syracuse",
+     "away_rank": 25,
+     "date": "Sat, Sep 9",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Kansas",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Western Kentucky",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UAB",
+     "home": "Georgia",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Ohio",
+     "home": "Marshall",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Louisville",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Arkansas State",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Georgia Tech",
+     "date": "Sat, Sep 9",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "New Mexico State",
+     "date": "Sat, Sep 9",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Illinois",
+     "date": "Sat, Sep 9",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "LSU",
+     "home": "Michigan",
+     "away_rank": 2,
+     "home_rank": 23,
+     "date": "Sat, Sep 9",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "linois",
+     "date": "Sat, Sep 9",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Rutgers",
+     "date": "Sat, Sep 9",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "Tulane",
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "Sam Houston",
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Minnesota",
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "Temple",
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Washington",
+     "date": "Sat, Sep 9",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "NC State",
+     "date": "Sat, Sep 9",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Oklahoma State",
+     "date": "Sat, Sep 9",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Army",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Sep 9",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "UMass",
+     "home": "UConn",
+     "date": "Sat, Sep 9",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Central Michigan",
+     "date": "Sat, Sep 9",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "New Mexico",
+     "date": "Sat, Sep 9",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "UCLA",
+     "date": "Sat, Sep 9",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Oregon State",
+     "home": "South Alabama",
+     "date": "Sat, Sep 9",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Georgia Southern",
+     "date": "Sat, Sep 9",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Virginia",
+     "date": "Sat, Sep 9",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "Boston College",
+     "date": "Sat, Sep 9",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Texas",
+     "date": "Sat, Sep 9",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "Utah",
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "lowa",
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Fresno State",
+     "away_rank": 11,
+     "home_rank": 22,
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Toledo",
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Jacksonville State",
+     "home": "Charlotte",
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Old Dominion",
+     "home": "Florida International",
+     "date": "Sat, Sep 9",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Colorado",
+     "date": "Sat, Sep 9",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Baylor",
+     "home": "Arkansas",
+     "date": "Sat, Sep 9",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "Florida State",
+     "home_rank": 10,
+     "date": "Sat, Sep 9",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Coastal Carolina",
+     "home": "Wake Forest",
+     "date": "Sat, Sep 9",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Sep 9",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Buffalo",
+     "date": "Sat, Sep 9",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Georgia State",
+     "home": "Liberty",
+     "date": "Sat, Sep 9",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "Rice",
+     "date": "Sat, Sep 9",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "Wyoming",
+     "date": "Sat, Sep 9",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Houston",
+     "home": "UNLV",
+     "date": "Sat, Sep 9",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "SMU",
+     "date": "Sat, Sep 9",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Kennesaw State",
+     "home": "North Carolina",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "Tulsa",
+     "away_rank": 15,
+     "home_rank": 14,
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Louisiana",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Texas ASM",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Boise State",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "Northwestern",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Utah State",
+     "home": "UTEP",
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Ohio State",
+     "home": "Alabama",
+     "away_rank": 8,
+     "home_rank": 4,
+     "date": "Sat, Sep 9",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Cincinnati",
+     "date": "Sat, Sep 9",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "Indiana",
+     "date": "Sat, Sep 9",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "California",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Sep 9",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Stanford",
+     "date": "Sat, Sep 9",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "USC",
+     "date": "Sat, Sep 9",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "San Diego State",
+     "date": "Sat, Sep 9",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Vanderbilt",
+     "home": "Sacramento State",
+     "date": "Sat, Sep 9",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "Maryland",
+     "date": "Sat, Sep 9",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Memphis",
+     "home": "Oregon",
+     "home_rank": 5,
+     "date": "Mon, Sep 11",
+     "time": "10:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 3",
+   "games": [
+    {
+     "away": "FCS Midwest",
+     "home": "UCF",
+     "date": "Wed, Sep 13",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "East Carolina",
+     "away_rank": 25,
+     "date": "Fri, Sep 15",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "New Mexico State",
+     "date": "Fri, Sep 15",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Oregon State",
+     "away_rank": 5,
+     "date": "Fri, Sep 15",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "Boise State",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "lowa",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Florida International",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Mississippi State",
+     "home": "Memphis",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Kansas State",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "Western Kentucky",
+     "date": "Sat, Sep 16",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "North Dakota State",
+     "date": "Sat, Sep 16",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "South Carolina",
+     "home_rank": 16,
+     "date": "Sat, Sep 16",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Colorado State",
+     "date": "Sat, Sep 16",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Michigan",
+     "home_rank": 23,
+     "date": "Sat, Sep 16",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Florida State",
+     "home": "Georgia",
+     "away_rank": 10,
+     "date": "Sat, Sep 16",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Sacramento State",
+     "home": "Utah State",
+     "date": "Sat, Sep 16",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Kansas",
+     "date": "Sat, Sep 16",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "Navy",
+     "date": "Sat, Sep 16",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Tulsa",
+     "away_rank": 24,
+     "home_rank": 14,
+     "date": "Sat, Sep 16",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "Virginia",
+     "date": "Sat, Sep 16",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Georgia State",
+     "home": "UAB",
+     "date": "Sat, Sep 16",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Sam Houston",
+     "date": "Sat, Sep 16",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Kentucky",
+     "date": "Sat, Sep 16",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "North Carolina",
+     "date": "Sat, Sep 16",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Georgia Tech",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Sep 16",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "USF",
+     "home": "North Texas",
+     "away_rank": 20,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Washington",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Vanderbilt",
+     "home": "NC State",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "UConn",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "Cincinnati",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Texas State",
+     "away_rank": 13,
+     "home_rank": 15,
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "UMass",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Indiana",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "lowa State",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "Old Dominion",
+     "date": "Sat, Sep 16",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Air Force",
+     "date": "Sat, Sep 16",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Auburn",
+     "date": "Sat, Sep 16",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Ole Miss",
+     "home": "Nevada",
+     "date": "Sat, Sep 16",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Colorado",
+     "date": "Sat, Sep 16",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Baylor",
+     "away_rank": 22,
+     "date": "Sat, Sep 16",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Michigan State",
+     "date": "Sat, Sep 16",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "Akron",
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Minnesota",
+     "home": "California",
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "South Alabama",
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Appalachian State",
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Delaware",
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Sep 16",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Northwestern",
+     "date": "Sat, Sep 16",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "z Alabama",
+     "home": "SMU",
+     "date": "Sat, Sep 16",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Texas",
+     "date": "Sat, Sep 16",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Arkansas",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "Ohio",
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Utah",
+     "home": "Wisconsin",
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "Central Michigan",
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Boston College",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Jacksonville State",
+     "home": "Buffalo",
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Houston",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 16",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Missouri",
+     "home": "Illinois",
+     "away_rank": 21,
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "TCU",
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Marshall",
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Liberty",
+     "home": "Coastal Carolina",
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "UCLA",
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Toledo",
+     "date": "Sat, Sep 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Duke",
+     "home": "Temple",
+     "date": "Sat, Sep 16",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Texas ASM",
+     "home": "Kennesaw State",
+     "date": "Sat, Sep 16",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Kent State",
+     "home": "Rutgers",
+     "date": "Sat, Sep 16",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Sat, Sep 16",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "Arkansas State",
+     "date": "Sat, Sep 16",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Oklahoma State",
+     "date": "Sat, Sep 16",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Southern Mississippi",
+     "date": "Sat, Sep 16",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Virginia Tech",
+     "home": "Maryland",
+     "date": "Sat, Sep 16",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Army",
+     "date": "Mon, Sep 18",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FOS Fast",
+     "home": "Oklahoma State",
+     "date": "Sat, Sep 16",
+     "time": "9:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 4",
+   "games": [
+    {
+     "away": "FCS West",
+     "home": "Ole Miss",
+     "date": "Thu, Sep 21",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Kansas State",
+     "date": "Thu, Sep 21",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Minnesota",
+     "date": "Fri, Sep 22",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "lllinois",
+     "home": "NC State",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Oregon State",
+     "home": "New Mexico",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Maryland",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Ball State",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "SMU",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Appalachian State",
+     "home": "Duke",
+     "date": "Sat, Sep 23",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Houston",
+     "date": "Sat, Sep 23",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "North Texas",
+     "date": "Sat, Sep 23",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "lowa",
+     "home": "Kent State",
+     "date": "Sat, Sep 23",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "NC State",
+     "date": "Sat, Sep 23",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "Missouri State",
+     "date": "Sat, Sep 23",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Sat, Sep 23",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Western Michigan",
+     "date": "Sat, Sep 23",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "Kansas",
+     "date": "Sat, Sep 23",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Southern Mississippi",
+     "date": "Sat, Sep 23",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Old Dominion",
+     "home": "Vanderbilt",
+     "date": "Sat, Sep 23",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Baylor",
+     "home": "Colorado",
+     "date": "Sat, Sep 23",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Tulane",
+     "date": "Sat, Sep 23",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Sep 23",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "UMass",
+     "home": "Wyoming",
+     "date": "Sat, Sep 23",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Louisville",
+     "home": "Indiana",
+     "date": "Sat, Sep 23",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "North Dakota State",
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Jacksonville State",
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Virginia Tech",
+     "home": "Pittsburgh",
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "Liberty",
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Oregon",
+     "home_rank": 5,
+     "date": "Sat, Sep 23",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Virginia",
+     "home": "Rutgers",
+     "date": "Sat, Sep 23",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "West Virginia",
+     "date": "Sat, Sep 23",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Sep 23",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Arkansas",
+     "date": "Sat, Sep 23",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Florida International",
+     "date": "Sat, Sep 23",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "East Carolina",
+     "away_rank": 15,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Washington State",
+     "home": "Louisiana Tech",
+     "away_rank": 19,
+     "home_rank": 11,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Navy",
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Buffalo",
+     "home": "UConn",
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Sep 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Utah State",
+     "date": "Sat, Sep 23",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Sep 23",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Georgia Southern",
+     "date": "Sat, Sep 23",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Mississippi State",
+     "date": "Sat, Sep 23",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "UTEP",
+     "date": "Sat, Sep 23",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Purdue",
+     "date": "Sat, Sep 23",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Ohio",
+     "date": "Sat, Sep 23",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "South Carolina",
+     "home_rank": 16,
+     "date": "Sat, Sep 23",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "USC",
+     "date": "Sat, Sep 23",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Sep 23",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Sep 23",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Sacramento State",
+     "date": "Sat, Sep 23",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Middle Tennessee",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Florida State",
+     "away_rank": 24,
+     "home_rank": 10,
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "UAB",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Sam Houston",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Coastal Carolina",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Fresno State",
+     "away_rank": 13,
+     "home_rank": 22,
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "Toledo",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Stanford",
+     "date": "Sat, Sep 23",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Florida",
+     "date": "Sat, Sep 23",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Miami University",
+     "date": "Sat, Sep 23",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 23",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Penn State",
+     "home_rank": 25,
+     "date": "Sat, Sep 23",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Kennesaw State",
+     "home": "Georgia State",
+     "date": "Sat, Sep 23",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "Air Force",
+     "date": "Sat, Sep 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "TCU",
+     "date": "Sat, Sep 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "AF Air Force",
+     "date": "Sat, Sep 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "North Carolina",
+     "date": "Sat, Sep 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "San Diego State",
+     "date": "Sat, Sep 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Arkansas State",
+     "home": "Memphis",
+     "date": "Sat, Sep 23",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "Auburn",
+     "home": "Washington",
+     "date": "Sat, Sep 23",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Boston College",
+     "home": "Army",
+     "date": "Sat, Sep 23",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Utah",
+     "date": "Sat, Sep 23",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Arizona",
+     "date": "Sat, Sep 23",
+     "time": "10:30 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Arizona State",
+     "date": "Sat, Sep 23",
+     "time": "10:30 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "California",
+     "date": "Sat, Sep 23",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "Eastern Michigan",
+     "date": "Sat, Sep 23",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 5",
+   "games": [
+    {
+     "away": "Ball State",
+     "home": "Northern Illinois",
+     "date": "Wed, Sep 27",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "Colorado State",
+     "date": "Fri, Sep 29",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "James Madison",
+     "date": "Sat, Sep 30",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "LSU",
+     "home_rank": 2,
+     "date": "Sat, Sep 30",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Western Kentucky",
+     "date": "Sat, Sep 30",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Georgia",
+     "home": "Mississippi State",
+     "date": "Sat, Sep 30",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Old Dominion",
+     "home": "Eastern Michigan",
+     "date": "Sat, Sep 30",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "Minnesota",
+     "date": "Sat, Sep 30",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "New Mexico State",
+     "date": "Sat, Sep 30",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "UConn",
+     "date": "Sat, Sep 30",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "South Alabama",
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "Texas State",
+     "home_rank": 15,
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Wake Forest",
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Colorado",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Vanderbilt",
+     "date": "Sat, Sep 30",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Liberty",
+     "date": "Sat, Sep 30",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Tennessee",
+     "home": "Akron",
+     "away_rank": 1,
+     "date": "Sat, Sep 30",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Kennesaw State",
+     "date": "Sat, Sep 30",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "Utah State",
+     "date": "Sat, Sep 30",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Maryland",
+     "home": "lowa State",
+     "date": "Sat, Sep 30",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "California",
+     "home": "Syracuse",
+     "date": "Sat, Sep 30",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "UCF",
+     "date": "Sat, Sep 30",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "SMU",
+     "home": "Memphis",
+     "date": "Sat, Sep 30",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Troy",
+     "date": "Sat, Sep 30",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Rice",
+     "date": "Sat, Sep 30",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Florida International",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Sep 30",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Florida State",
+     "home": "Duke",
+     "away_rank": 10,
+     "date": "Sat, Sep 30",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Wisconsin",
+     "date": "Sat, Sep 30",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "UAB",
+     "date": "Sat, Sep 30",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Miami University",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "Baylor",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Georgia Southern",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Illinois",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Boston College",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Florida",
+     "date": "Sat, Sep 30",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Michigan",
+     "away_rank": 22,
+     "home_rank": 23,
+     "date": "Sat, Sep 30",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Ole Miss",
+     "date": "Sat, Sep 30",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "Louisville",
+     "date": "Sat, Sep 30",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "NC State",
+     "away_rank": 17,
+     "date": "Sat, Sep 30",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "Texas A&M",
+     "date": "Sat, Sep 30",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "San Jose State",
+     "away_rank": 13,
+     "home_rank": 24,
+     "date": "Sat, Sep 30",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Auburn",
+     "date": "Sat, Sep 30",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "Houston",
+     "date": "Sat, Sep 30",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Temple",
+     "date": "Sat, Sep 30",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Appalachian State",
+     "home": "Texas",
+     "date": "Sat, Sep 30",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Middle Tennessee",
+     "date": "Sat, Sep 30",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Penn State",
+     "away_rank": 14,
+     "home_rank": 25,
+     "date": "Sat, Sep 30",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Sacramento State",
+     "home": "UMass",
+     "date": "Sat, Sep 30",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Rutgers",
+     "home": "Jacksonville State",
+     "date": "Sat, Sep 30",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Notre Dame",
+     "home": "Charlotte",
+     "away_rank": 18,
+     "date": "Sat, Sep 30",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "FCS Northwest",
+     "home": "Pittsburgh",
+     "date": "Sat, Sep 30",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Washington",
+     "date": "Sat, Sep 30",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "USF",
+     "home": "Louisiana Tech",
+     "away_rank": 20,
+     "home_rank": 11,
+     "date": "Sat, Sep 30",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Air Force",
+     "home": "Alabama",
+     "home_rank": 4,
+     "date": "Sat, Sep 30",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Georgia State",
+     "date": "Sat, Sep 30",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Kansas",
+     "home": "Georgia Tech",
+     "date": "Sat, Sep 30",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "South Carolina",
+     "home": "Kentucky",
+     "away_rank": 16,
+     "date": "Sat, Sep 30",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Buffalo",
+     "away_rank": 5,
+     "date": "Sat, Sep 30",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "Northwestern",
+     "date": "Sat, Sep 30",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "FCS East",
+     "home": "Bowling Green",
+     "date": "Sat, Sep 30",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Miami",
+     "home": "Virginia Tech",
+     "away_rank": 9,
+     "date": "Sat, Sep 30",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Virginia",
+     "home": "Oklahoma State",
+     "date": "Sat, Sep 30",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Western Michigan",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "Florida Atlantic",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Southeast",
+     "home": "Arkansas State",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "North Carolina",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Indiana",
+     "date": "Sat, Sep 30",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "FCS West",
+     "home": "Oregon State",
+     "date": "Sat, Sep 30",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "USC",
+     "home": "Arizona State",
+     "date": "Sat, Sep 30",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 6",
+   "games": [
+    {
+     "away": "North Carolina",
+     "home": "Jacksonville State",
+     "date": "Tue, Oct 3",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "UL Monroe",
+     "date": "Thu, Oct 5",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "USC",
+     "date": "Thu, Oct 5",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "lowa",
+     "date": "Sat, Oct 7",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "UCF",
+     "date": "Sat, Oct 7",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Air Force",
+     "date": "Sat, Oct 7",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Northwestern",
+     "home": "Old Dominion",
+     "date": "Sat, Oct 7",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Toledo",
+     "date": "Sat, Oct 7",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Oklahoma State",
+     "home": "West Virginia",
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Texas",
+     "away_rank": 22,
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "UAB",
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "Virginia",
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "Ole Miss",
+     "date": "Sat, Oct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "Ohio",
+     "date": "Sat, Dct 7",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Middle Tennessee",
+     "date": "Sat, Oct 7",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "SMU",
+     "home": "Western Michigan",
+     "date": "Sat, Oct 7",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "Rutgers",
+     "date": "Sat, Oct 7",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "WF Wake Forest",
+     "date": "Sat, Oct 7",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "NC State",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 7",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Arkansas",
+     "date": "Sat, Oct 7",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Texas ASM",
+     "home": "Houston",
+     "date": "Sat, Oct 7",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Baylor",
+     "home": "North Dakota State",
+     "date": "Sat, Oct 7",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Dct 7",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Dct 7",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "California",
+     "date": "Sat, Oct 7",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Michigan State",
+     "away_rank": 14,
+     "date": "Sat, Oct 7",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "Oregon State",
+     "date": "Sat, Oct 7",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Kent State",
+     "home": "Clemson",
+     "date": "Sat, Oct 7",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Louisville",
+     "home": "Florida State",
+     "home_rank": 10,
+     "date": "Sat, Oct 7",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Washington",
+     "home": "Michigan",
+     "home_rank": 23,
+     "date": "Sat, Oct 7",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Utah",
+     "date": "Sat, Det 7",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "New Mexico",
+     "date": "Sat, Oct 7",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Utah State",
+     "home": "UMass",
+     "date": "Sat, Dct 7",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "USF",
+     "home": "Memphis",
+     "away_rank": 20,
+     "date": "Sat, Oct 7",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Notre Dame",
+     "home": "Tulane",
+     "away_rank": 18,
+     "date": "Sat, Oct 7",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Missouri",
+     "home": "Mississippi State",
+     "away_rank": 21,
+     "date": "Sat, Oct 7",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "UNLV",
+     "date": "Sat, Oct 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "FCS Midwest",
+     "home": "Boston College",
+     "date": "Sat, Oct 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Nebraska",
+     "home": "Buffalo",
+     "away_rank": 6,
+     "date": "Sat, Oct 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Arkansas State",
+     "home": "Arizona",
+     "date": "Sat, Oct 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Duke",
+     "home": "Virginia Tech",
+     "date": "Sat, Det 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "South Carolina",
+     "home": "Auburn",
+     "away_rank": 16,
+     "date": "Sat, Oct 7",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Georgia State",
+     "date": "Sat, Oct 7",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Kennesaw State",
+     "date": "Sat, Oct 7",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "UConn",
+     "home": "Wyoming",
+     "date": "Sat, Oct 7",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "James Madison",
+     "date": "Sat, Oct 7",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "Marshall",
+     "date": "Sat, Oct 7",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Kansas",
+     "date": "Sat, Oct 7",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "UTEP",
+     "date": "Sat, Oct 7",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Missouri State",
+     "date": "Sat, Oct 7",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Cincinnati",
+     "date": "Sat, Oct 7",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "Georgia",
+     "date": "Sat, Oct 7",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Vanderbilt",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Sat, Oct 7",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "BYU",
+     "away_rank": 17,
+     "home_rank": 7,
+     "date": "Sat, Oct 7",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "Florida International",
+     "date": "Sat, Oct 7",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "Appalachian State",
+     "date": "Sat, Oct 7",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Sacramento State",
+     "date": "Sat, Oct 7",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Oklahoma",
+     "home": "Texas State",
+     "away_rank": 12,
+     "home_rank": 15,
+     "date": "Sat, Dct 7",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "Arizona State",
+     "date": "Sat, Oct 7",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "LSU",
+     "home": "San Jose State",
+     "away_rank": 2,
+     "home_rank": 24,
+     "date": "Sat, Oct 7",
+     "time": "10:15 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 7",
+   "games": [
+    {
+     "away": "Old Dominion",
+     "home": "Utah State",
+     "date": "Wed, Oct 11",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Buffalo",
+     "date": "Thu, Oct 12",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "lowa",
+     "home": "Penn State",
+     "home_rank": 25,
+     "date": "Thu, Oct 12",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Texas",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Oct 14",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "Illinois",
+     "date": "Sat, Oct 14",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "Tulane",
+     "date": "Sat, Oct 14",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Jacksonville State",
+     "date": "Sat, Dct 14",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Arkansas",
+     "home": "Akron",
+     "date": "Sat, Oct 14",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "Louisville",
+     "date": "Sat, Dct 14",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Maryland",
+     "away_rank": 24,
+     "date": "Sat, Oct 14",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Houston",
+     "home": "West Virginia",
+     "date": "Sat, Oct 14",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Central Michigan",
+     "date": "Sat, Oct 14",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Missouri",
+     "home": "Alabama",
+     "away_rank": 21,
+     "home_rank": 4,
+     "date": "Sat, Oct 14",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "Florida State",
+     "home_rank": 10,
+     "date": "Sat, Oct 14",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "USF",
+     "home": "LSU",
+     "away_rank": 20,
+     "home_rank": 2,
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Baylor",
+     "home": "UCLA",
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Army",
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "Arkansas State",
+     "date": "Sat, Oct 14",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Air Force",
+     "home": "Kansas",
+     "date": "Sat, Oct 14",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "California",
+     "home": "Georgia Tech",
+     "date": "Sat, Oct 14",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "Rice",
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Bowling Green",
+     "away_rank": 11,
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Nebraska",
+     "home": "Washington",
+     "away_rank": 6,
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "North Texas",
+     "date": "Sat, Oct 14",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "Florida",
+     "date": "Sat, Oct 14",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Georgia",
+     "home": "East Carolina",
+     "date": "Sat, Oct 14",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Washington State",
+     "home": "Virginia Tech",
+     "away_rank": 19,
+     "date": "Sat, Oct 14",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Tulsa",
+     "home": "Miami University",
+     "away_rank": 14,
+     "date": "Sat, Oct 14",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Michigan State",
+     "away_rank": 5,
+     "date": "Sat, Oct 14",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Ohio",
+     "home": "Georgia Southern",
+     "date": "Sat, Oct 14",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Indiana",
+     "home": "Pittsburgh",
+     "date": "Sat, Oct 14",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "USC",
+     "home": "Minnesota",
+     "date": "Sat, Oct 14",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Mississippi State",
+     "home": "Auburn",
+     "date": "Sat, Oct 14",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "Kent State",
+     "date": "Sat, Oct 14",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Sacramento State",
+     "home": "Louisiana",
+     "date": "Sat, Oct 14",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Oklahoma State",
+     "home": "TCU",
+     "date": "Sat, Oct 14",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Liberty",
+     "home": "Kennesaw State",
+     "date": "Sat, Oct 14",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Utah",
+     "home": "San Diego State",
+     "date": "Sat, Oct 14",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Oregon State",
+     "date": "Sat, Dct 14",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "UConn",
+     "date": "Sat, Oct 14",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Rutgers",
+     "home": "North Dakota State",
+     "date": "Sat, Oct 14",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Delaware",
+     "date": "Sat, Oct 14",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "Boise State",
+     "date": "Sat, Oct 14",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "Appalachian State",
+     "date": "Sat, Oct 14",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Oct 14",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Texas A&M",
+     "home": "Florida Atlantic",
+     "date": "Sat, Oct 14",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Texas ASM",
+     "home": "Florida Atlantic",
+     "date": "Sat, Oct 14",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "Coastal Carolina",
+     "date": "Sat, Oct 14",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "Georgia State",
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Ole Miss",
+     "home": "Charlotte",
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Vanderbilt",
+     "home": "Northwestern",
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Virginia",
+     "away_rank": 13,
+     "date": "Sat, Oct 14",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "SMU",
+     "date": "Sat, Oct 14",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "Wyoming",
+     "date": "Sat, Oct 14",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "UMass",
+     "date": "Sat, Oct 14",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "Florida International",
+     "date": "Mon, Oct 16",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Troy",
+     "date": "Mon, Oct 16",
+     "time": "8:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 8",
+   "games": [
+    {
+     "away": "Vanderbilt",
+     "home": "UTEP",
+     "date": "Wed, Oct 18",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "VT Virginia Tech",
+     "home": "North Carolina",
+     "date": "Thu, Oct 19",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "LSU",
+     "home": "Mississippi State",
+     "away_rank": 2,
+     "date": "Thu, Oct 19",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Kansas",
+     "home": "Boise State",
+     "date": "Thu, Oct 19",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "Air Force",
+     "date": "Thu, Oct 19",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "Minnesota",
+     "home": "Stanford",
+     "date": "Thu, Oct 19",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "BYU",
+     "home": "Oklahoma",
+     "away_rank": 7,
+     "home_rank": 12,
+     "date": "Sat, Dct 21",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "Arkansas State",
+     "date": "Sat, Oct 21",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "Northern Illinois",
+     "date": "Sat, Oct 21",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Toledo",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Oct 21",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Auburn",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Oct 21",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "Kentucky",
+     "date": "Sat, Oct 21",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "AF Air Force",
+     "date": "Thu, Oct 19",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "Maryland",
+     "home": "Syracuse",
+     "date": "Sat, Oct 21",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Temple",
+     "date": "Sat, Oct 21",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Tennessee",
+     "home": "Alabama",
+     "away_rank": 1,
+     "home_rank": 4,
+     "date": "Sat, Oct 21",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Northwestern",
+     "home": "UConn",
+     "date": "Sat, Oct 21",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "lowa State",
+     "date": "Sat, Oct 21",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Colorado State",
+     "home": "Rutgers",
+     "date": "Sat, Oct 21",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "Kansas State",
+     "date": "Sat, Oct 21",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "UAB",
+     "home": "Houston",
+     "date": "Sat, Oct 21",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Nebraska",
+     "home": "Miami University",
+     "away_rank": 6,
+     "date": "Sat, Oct 21",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Kennesaw State",
+     "home": "Middle Tennessee",
+     "date": "Sat, Oct 21",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "UMass",
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "Cincinnati",
+     "away_rank": 15,
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Buffalo",
+     "home": "lowa",
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Georgia State",
+     "home": "Ohio",
+     "date": "Sat, Oct 21",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Wisconsin",
+     "away_rank": 5,
+     "date": "Sat, Oct 21",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Washington",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Oct 21",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Florida State",
+     "home": "NC State",
+     "away_rank": 10,
+     "date": "Sat, Oct 21",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Texas",
+     "home": "Arizona State",
+     "date": "Sat, Oct 21",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Utah",
+     "home": "Rice",
+     "date": "Sat, Oct 21",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "louisiana",
+     "date": "Sat, Oct 21",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "Ball State",
+     "date": "Sat, Oct 21",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "SMU",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Oct 21",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Colorado",
+     "home": "Georgia Tech",
+     "date": "Sat, Oct 21",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Arkansas",
+     "away_rank": 3,
+     "date": "Sat, Oct 21",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "Marshall",
+     "date": "Sat, Oct 21",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Memphis",
+     "date": "Sat, Oct 21",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "South Carolina",
+     "home": "Georgia",
+     "away_rank": 16,
+     "date": "Sat, Oct 21",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "UL Monroe",
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Oregon State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "Sam Houston",
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "New Mexico State",
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Army",
+     "home": "Ole Miss",
+     "date": "Sat, Dct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Kent State",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Oct 21",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "Old Dominion",
+     "date": "Sat, Oct 21",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Ohio State",
+     "home": "Michigan State",
+     "away_rank": 8,
+     "date": "Sat, Oct 21",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Duke",
+     "home": "Indiana",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "Michigan",
+     "away_rank": 25,
+     "home_rank": 23,
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "Baylor",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "Coastal Carolina",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "Missouri State",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Jacksonville State",
+     "home": "Liberty",
+     "date": "Sat, Oct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Purdue",
+     "date": "Sat, Dct 21",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Texas A&M",
+     "home": "Tulane",
+     "date": "Sat, Oct 21",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Appalachian State",
+     "home": "James Madison",
+     "date": "Sat, Oct 21",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Oct 21",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "Oklahoma State",
+     "away_rank": 17,
+     "date": "Sat, Oct 21",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "South Alabama",
+     "date": "Sat, Oct 21",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Louisville",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Oct 21",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "UNLV",
+     "date": "Sat, Oct 21",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "USC",
+     "date": "Sat, Oct 21",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "Virginia",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 21",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Sacramento State",
+     "home": "Nevada",
+     "date": "Sat, Oct 21",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 9",
+   "games": [
+    {
+     "away": "Arkansas State",
+     "home": "UCF",
+     "date": "Thu, Oct 26",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Arkansas",
+     "home": "South Carolina",
+     "home_rank": 16,
+     "date": "Thu, Dct 26",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Kent State",
+     "away_rank": 13,
+     "date": "Thu, Oct 26",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Southern Mississippi",
+     "date": "Fri, Oct 27",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Texas ASM",
+     "home": "TCU",
+     "date": "Sat, Oct 28",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Rutgers",
+     "home": "Western Kentucky",
+     "date": "Sat, Oct 28",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Memphis",
+     "home": "Army",
+     "date": "Sat, Oct 28",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Missouri",
+     "home": "LSU",
+     "away_rank": 21,
+     "home_rank": 2,
+     "date": "Sat, Oct 28",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Northern Illinois",
+     "date": "Sat, Oct 28",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Ohio State",
+     "home": "Miami University",
+     "away_rank": 8,
+     "date": "Sat, Dct 28",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "Navy",
+     "date": "Sat, Oct 28",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Western Michigan",
+     "home": "Boston College",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "Texas",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "USC",
+     "home": "Utah",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Purdue",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Air Force",
+     "home": "Colorado",
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Oklahoma",
+     "home": "UAB",
+     "away_rank": 12,
+     "date": "Sat, Oct 28",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Liberty",
+     "home": "Florida International",
+     "date": "Sat, Oct 28",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Minnesota",
+     "away_rank": 24,
+     "date": "Sat, Oct 28",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Buffalo",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Oct 28",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Illinois",
+     "date": "Sat, Oct 28",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Ball State",
+     "date": "Sat, Oct 28",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Ohio",
+     "home": "Appalachian State",
+     "date": "Sat, Oct 28",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "Northwestern",
+     "date": "Sat, Oct 28",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "West Virginia",
+     "date": "Sat, Oct 28",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Indiana",
+     "home": "North Carolina",
+     "date": "Sat, Oct 28",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Sacramento State",
+     "home": "Wyoming",
+     "date": "Sat, Oct 28",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Virginia",
+     "home": "Duke",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "North Texas",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Mississippi State",
+     "home": "Toledo",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Maryland",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "UCLA",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Delaware",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Ole Miss",
+     "home": "Temple",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "NC State",
+     "home": "Clemson",
+     "date": "Sat, Oct 28",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Michigan",
+     "home": "Tulsa",
+     "away_rank": 23,
+     "home_rank": 14,
+     "date": "Sat, Oct 28",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Wake Forest",
+     "date": "Sat, Oct 28",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "San Diego State",
+     "date": "Sat, Oct 28",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Auburn",
+     "home": "Utah State",
+     "date": "Sat, Dct 28",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "UMass",
+     "date": "Sat, Oct 28",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "USF",
+     "home": "Alabama",
+     "away_rank": 20,
+     "home_rank": 4,
+     "date": "Sat, Oct 28",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Miami",
+     "home": "Louisville",
+     "away_rank": 9,
+     "date": "Sat, Oct 28",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Virginia Tech",
+     "home": "California",
+     "date": "Sat, Oct 28",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "UTSA",
+     "date": "Sat, Oct 28",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Oct 28",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Oklahoma State",
+     "home": "Florida Atlantic",
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "Troy",
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "East Carolina",
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Oct 28",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "UConn",
+     "home": "Old Dominion",
+     "date": "Sat, Oct 28",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "Bowling Green",
+     "away_rank": 25,
+     "date": "Sat, Oct 28",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Georgia Tech",
+     "home": "Florida",
+     "date": "Sat, Oct 28",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "Kennesaw State",
+     "date": "Sat, Oct 28",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Houston",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "Georgia State",
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "Arizona",
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "Coastal Carolina",
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "Vanderbilt",
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Georgia",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Oct 28",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Washington",
+     "date": "Sat, Oct 28",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Rice",
+     "away_rank": 22,
+     "date": "Sat, Oct 28",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "lowa",
+     "home": "Oregon",
+     "home_rank": 5,
+     "date": "Sat, Oct 28",
+     "time": "9:15 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 10",
+   "games": [
+    {
+     "away": "Ball State",
+     "home": "South Alabama",
+     "date": "Thu, Nov 2",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Utah",
+     "home": "Stanford",
+     "date": "Thu, Nov 2",
+     "time": "11:00 PM"
+    },
+    {
+     "away": "Vanderbilt",
+     "home": "Eastern Michigan",
+     "date": "Sat, Nov 4",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Air Force",
+     "home": "Army",
+     "date": "Sat, Nov 4",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Alabama",
+     "home": "Mississippi State",
+     "away_rank": 4,
+     "date": "Sat, Nov 4",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Clemson",
+     "away_rank": 13,
+     "date": "Sat, Nov 4",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "Western Kentucky",
+     "date": "Sat, Nov 4",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Wisconsin",
+     "home": "Louisiana Tech",
+     "home_rank": 11,
+     "date": "Sat, Nov 4",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Auburn",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Nov 4",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "New Mexico",
+     "date": "Sat, Nov 4",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Rutgers",
+     "home": "New Mexico State",
+     "date": "Sat, Nov 4",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Tennessee",
+     "home": "South Carolina",
+     "away_rank": 1,
+     "home_rank": 16,
+     "date": "Sat, Nov 4",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Miami",
+     "home": "Florida State",
+     "away_rank": 9,
+     "home_rank": 10,
+     "date": "Sat, Nov 4",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "& Ohio State",
+     "home": "Tulsa",
+     "home_rank": 14,
+     "date": "Sat, Nov 4",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "North Dakota State",
+     "date": "Sat, Nov 4",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Georgia Tech",
+     "home": "Wake Forest",
+     "date": "Sat, Nov 4",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Minnesota",
+     "home": "Texas",
+     "date": "Sat, Nov 4",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "Liberty",
+     "date": "Sat, Nov 4",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Coastal Carolina",
+     "home": "Ohio",
+     "date": "Sat, Nov 4",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Washington State",
+     "home": "Indiana",
+     "away_rank": 19,
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "Bowling Green",
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "Louisiana",
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "North Carolina",
+     "home": "Virginia",
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Memphis",
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Charlotte",
+     "date": "Sat, Nov 4",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "USC",
+     "away_rank": 24,
+     "date": "Sat, Nov 4",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Notre Dame",
+     "home": "Western Michigan",
+     "away_rank": 18,
+     "date": "Sat, Nov 4",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Toledo",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Louisville",
+     "home": "NC State",
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Georgia",
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "Central Michigan",
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "Oklahoma State",
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "Texas ASM",
+     "away_rank": 17,
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "Colorado State",
+     "date": "Sat, Nov 4",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Oregon",
+     "home": "Nebraska",
+     "away_rank": 5,
+     "home_rank": 6,
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Utah State",
+     "home": "Nevada",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Jacksonville State",
+     "home": "Missouri State",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Kent State",
+     "home": "Pittsburgh",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "lowa State",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Boston College",
+     "home": "UTSA",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Florida International",
+     "home": "Middle Tennessee",
+     "date": "Sat, Nov 4",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Baylor",
+     "home": "UNLY",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Arkansas",
+     "home": "Kentucky",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Appalachian State",
+     "home": "Marshall",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "Oklahoma",
+     "home_rank": 12,
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Washington",
+     "home": "lowa",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Ole Miss",
+     "date": "Sat, Nov 4",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "UAB",
+     "home": "Cincinnati",
+     "date": "Sat, Nov 4",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "UMass",
+     "home": "Old Dominion",
+     "date": "Sat, Nov 4",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Sam Houston",
+     "date": "Sat, Nov 4",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "Houston",
+     "away_rank": 15,
+     "date": "Sat, Nov 4",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Oregon State",
+     "home": "Syracuse",
+     "date": "Sat, Nov 4",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Michigan",
+     "home": "Miami University",
+     "away_rank": 23,
+     "date": "Sat, Nov 4",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "LSU",
+     "home_rank": 2,
+     "date": "Sat, Nov 4",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "Kansas State",
+     "date": "Sat, Nov 4",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "California",
+     "home": "San Diego State",
+     "date": "Sat, Nov 4",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Arkansas State",
+     "date": "Sat, Nov 4",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "James Madison",
+     "date": "Sat, Nov 4",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Colorado",
+     "home": "Boise State",
+     "date": "Sat, Nov 4",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "Arizona State",
+     "date": "Sat, Nov 4",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Maryland",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Nov 4",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "Arizona",
+     "date": "Sat, Nov 4",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 11",
+   "games": [
+    {
+     "away": "Georgia State",
+     "home": "Appalachian State",
+     "date": "Wed, Nov 8",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Ohio State",
+     "home_rank": 8,
+     "date": "Thu, Nov 9",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Georgia",
+     "date": "Thu, Nov 9",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "Boston College",
+     "date": "Sat, Nov 11",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "USF",
+     "home": "Missouri",
+     "away_rank": 20,
+     "home_rank": 21,
+     "date": "Sat, Nov 11",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "lowa",
+     "away_rank": 11,
+     "date": "Sat, Nov 11",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "Notre Dame",
+     "home_rank": 18,
+     "date": "Sat, Nov 11",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Georgia Tech",
+     "home": "Air Force",
+     "date": "Sat, Nov 11",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Kennesaw State",
+     "home": "Delaware",
+     "date": "Sat, Nov 11",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "North Carolina",
+     "home": "Pittsburgh",
+     "date": "Sat, Nov 11",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Texas Tech",
+     "home": "Florida Atlantic",
+     "away_rank": 17,
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "Oklahoma State",
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Jacksonville State",
+     "home": "Florida International",
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Southern Mississippi",
+     "home": "North Texas",
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Missouri State",
+     "home": "Middle Tennessee",
+     "date": "Sat, Nov 11",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Nebraska",
+     "home": "Wisconsin",
+     "away_rank": 6,
+     "date": "Sat, Nov 11",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Texas State",
+     "home": "West Virginia",
+     "away_rank": 15,
+     "date": "Sat, Nov 11",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Texas ASM",
+     "home": "Kansas State",
+     "date": "Sat, Nov 11",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "Liberty",
+     "date": "Sat, Nov 11",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Indiana",
+     "home": "VT Virginia Tech",
+     "date": "Sat, Nov 11",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Army",
+     "home": "Ohio",
+     "date": "Sat, Nov 11",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Ole Miss",
+     "home": "Navy",
+     "date": "Sat, Nov 11",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "Troy",
+     "date": "Sat, Nov 11",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "BYU",
+     "home": "UAB",
+     "away_rank": 7,
+     "date": "Sat, Nov 11",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Akron",
+     "home": "South Carolina",
+     "home_rank": 16,
+     "date": "Sat, Nov 11",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "UMass",
+     "date": "Sat, Nov 11",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Georgia Southern",
+     "home": "Coastal Carolina",
+     "date": "Sat, Nov 11",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Oregon State",
+     "home": "Rice",
+     "date": "Sat, Nov 11",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Boise State",
+     "date": "Sat, Nov 11",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "Baylor",
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Kent State",
+     "home": "Louisville",
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Western Kentucky",
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "Michigan",
+     "home_rank": 23,
+     "date": "Sat, Nov 11",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "Mississippi State",
+     "date": "Sat, Nov 11",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Florida State",
+     "home": "Hawaii",
+     "away_rank": 10,
+     "home_rank": 13,
+     "date": "Sat, Nov 11",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Alabama",
+     "home": "LSU",
+     "away_rank": 4,
+     "home_rank": 2,
+     "date": "Sat, Nov 11",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Rutgers",
+     "home": "Purdue",
+     "date": "Sat, Nov 11",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Kansas",
+     "home": "Wake Forest",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Utah State",
+     "home": "Eastern Michigan",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Minnesota",
+     "home": "Utah",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Charlotte",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "SMU",
+     "date": "Sat, Nov 11",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Texas",
+     "home": "Maryland",
+     "date": "Sat, Nov 11",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Memphis",
+     "home": "Northern Illinois",
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Toledo",
+     "home": "Auburn",
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Washington State",
+     "home": "Duke",
+     "away_rank": 19,
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "UTEP",
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "Colorado",
+     "date": "Sat, Nov 11",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Miami",
+     "home": "NC State",
+     "away_rank": 9,
+     "date": "Sat, Nov 11",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "USC",
+     "home": "California",
+     "date": "Sat, Nov 11",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "South Alabama",
+     "home": "Central Michigan",
+     "date": "Sat, Nov 11",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "UNLV",
+     "home": "UCLA",
+     "date": "Sat, Nov 11",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "UCF",
+     "date": "Sat, Nov 11",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Tennessee",
+     "home": "Arkansas",
+     "away_rank": 1,
+     "date": "Sat, Nov 11",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Penn State",
+     "home_rank": 25,
+     "date": "Sat, Nov 11",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "UNLY",
+     "home": "UCLA",
+     "date": "Sat, Nov 11",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Buffalo",
+     "home": "Washington",
+     "date": "Sat, Nov 11",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "Arizona State",
+     "date": "Sat, Nov 11",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Colorado State",
+     "date": "Sat, Nov 11",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Northwestern",
+     "home": "Sacramento State",
+     "date": "Sat, Nov 11",
+     "time": "10:15 PM"
+    },
+    {
+     "away": "Old Dominion",
+     "home": "Nevada",
+     "date": "Sat, Nov 11",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 12",
+   "games": [
+    {
+     "away": "Tulsa",
+     "home": "Oklahoma",
+     "away_rank": 14,
+     "home_rank": 12,
+     "date": "Tue, Nov 14",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "Ball State",
+     "date": "Tue, Nov 14",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Notre Dame",
+     "home": "Louisiana",
+     "away_rank": 18,
+     "date": "Thu, Nov 16",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Oklahoma State",
+     "home": "Texas ASM",
+     "date": "Thu, Nov 16",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Michigan State",
+     "date": "Sat, Nov 18",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Pittsburgh",
+     "home": "Duke",
+     "date": "Sat, Nov 18",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Tulane",
+     "home": "UTSA",
+     "date": "Sat, Nov 18",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "UAB",
+     "home": "Texas State",
+     "home_rank": 15,
+     "date": "Sat, Nov 18",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Air Force",
+     "home": "Florida",
+     "date": "Sat, Nov 18",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "James Madison",
+     "home": "Akron",
+     "date": "Sat, Nov 18",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Colorado",
+     "home": "Kansas",
+     "date": "Sat, Nov 18",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Mississippi State",
+     "home": "USF",
+     "home_rank": 20,
+     "date": "Sat, Nov 18",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Northern Illinois",
+     "home": "Navy",
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Troy",
+     "home": "Southern Mississippi",
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Boston College",
+     "home": "SMU",
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Fresno State",
+     "home_rank": 22,
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Sam Houston",
+     "home": "Rutgers",
+     "date": "Sat, Nov 18",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "lowa",
+     "home": "Wisconsin",
+     "date": "Sat, Nov 18",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Army",
+     "home": "Temple",
+     "date": "Sat, Nov 18",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Tennessee",
+     "home_rank": 1,
+     "date": "Sat, Nov 18",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Florida State",
+     "home": "Kent State",
+     "away_rank": 10,
+     "date": "Sat, Nov 18",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "Virginia",
+     "home": "Indiana",
+     "date": "Sat, Nov 18",
+     "time": "2:30 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "BYU",
+     "home_rank": 7,
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "California",
+     "home": "Stanford",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Florida Atlantic",
+     "home": "TCU",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "USC",
+     "home": "UCLA",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "New Mexico",
+     "home": "Sacramento State",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "New Mexico State",
+     "date": "Sat, Nov 18",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Maryland",
+     "home": "Oregon State",
+     "date": "Sat, Nov 18",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Syracuse",
+     "home": "Old Dominion",
+     "date": "Sat, Nov 18",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Cincinnati",
+     "home": "Houston",
+     "date": "Sat, Nov 18",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Eastern Michigan",
+     "home": "Nevada",
+     "date": "Sat, Nov 18",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Louisville",
+     "home": "Buffalo",
+     "date": "Sat, Nov 18",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Delaware",
+     "home": "Jacksonville State",
+     "date": "Sat, Nov 18",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Penn State",
+     "home": "Ohio State",
+     "away_rank": 25,
+     "home_rank": 8,
+     "date": "Sat, Nov 18",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "UCF",
+     "home": "UNLV",
+     "date": "Sat, Nov 18",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Georgia State",
+     "home": "Georgia Southern",
+     "date": "Sat, Nov 18",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "Bowling Green",
+     "home": "Michigan",
+     "home_rank": 23,
+     "date": "Sat, Nov 18",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "San Diego State",
+     "home": "Minnesota",
+     "date": "Sat, Nov 18",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Arkansas State",
+     "home": "Baylor",
+     "date": "Sat, Nov 18",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Georgia Tech",
+     "date": "Sat, Nov 18",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Wyoming",
+     "home": "Vanderbilt",
+     "date": "Sat, Nov 18",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "LSU",
+     "home": "Auburn",
+     "away_rank": 2,
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Washington",
+     "home": "Oregon",
+     "home_rank": 5,
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Colorado State",
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Florida International",
+     "home": "Kennesaw State",
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Alabama",
+     "home": "Toledo",
+     "away_rank": 4,
+     "date": "Sat, Nov 18",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "Memphis",
+     "home": "Ole Miss",
+     "date": "Sat, Nov 18",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "UConn",
+     "home": "Utah State",
+     "date": "Sat, Nov 18",
+     "time": "6:45 PM"
+    },
+    {
+     "away": "Coastal Carolina",
+     "home": "Appalachian State",
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Marshall",
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Liberty",
+     "home": "Missouri State",
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "lowa State",
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "South Carolina",
+     "home": "East Carolina",
+     "away_rank": 16,
+     "date": "Sat, Nov 18",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "UTEP",
+     "home": "Northwestern",
+     "date": "Sat, Nov 18",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Clemson",
+     "home": "Miami",
+     "home_rank": 9,
+     "date": "Sat, Nov 18",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Georgia",
+     "home": "Arkansas",
+     "date": "Sat, Nov 18",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Arizona",
+     "home": "North Dakota State",
+     "date": "Sat, Nov 18",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "Texas",
+     "date": "Sat, Nov 18",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Nebraska",
+     "away_rank": 11,
+     "home_rank": 6,
+     "date": "Sat, Nov 18",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "San Jose State",
+     "home": "Utah",
+     "away_rank": 24,
+     "date": "Sat, Nov 18",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "UL Monroe",
+     "date": "Sat, Nov 18",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "NC State",
+     "home": "Hawaii",
+     "home_rank": 13,
+     "date": "Sat, Nov 18",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "North Carolina",
+     "home": "Washington State",
+     "home_rank": 19,
+     "date": "Sat, Nov 18",
+     "time": "11:00 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 13",
+   "games": [
+    {
+     "away": "Mississippi State",
+     "home": "Ole Miss",
+     "date": "Thu, Nov 23",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Oklahoma",
+     "home": "Cincinnati",
+     "away_rank": 12,
+     "date": "Thu, Nov 23",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Central Michigan",
+     "home": "Eastern Michigan",
+     "date": "Fri, Nov 24",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "lowa",
+     "home": "Nebraska",
+     "home_rank": 6,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Virginia Tech",
+     "home": "Virginia",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Middle Tennessee",
+     "home": "Liberty",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Michigan",
+     "home": "Ohio State",
+     "away_rank": 23,
+     "home_rank": 8,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Marshall",
+     "home": "James Madison",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Georgia Tech",
+     "home": "Georgia",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Illinois",
+     "home": "Northwestern",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Stanford",
+     "home": "San Jose State",
+     "home_rank": 24,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Fresno State",
+     "home": "Syracuse",
+     "away_rank": 22,
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "Louisiana",
+     "home": "Boston College",
+     "date": "Sat, Nov 25",
+     "time": "12:00 PM"
+    },
+    {
+     "away": "TCU",
+     "home": "Texas Tech",
+     "home_rank": 17,
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "BYU",
+     "home": "Texas State",
+     "away_rank": 7,
+     "home_rank": 15,
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Kennesaw State",
+     "home": "Jacksonville State",
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Tennessee",
+     "home": "Vanderbilt",
+     "away_rank": 1,
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "West Virginia",
+     "home": "UAB",
+     "date": "Sat, Nov 25",
+     "time": "12:30 PM"
+    },
+    {
+     "away": "Florida International",
+     "home": "Delaware",
+     "date": "Sat, Nov 25",
+     "time": "1:00 PM"
+    },
+    {
+     "away": "Arkansas",
+     "home": "Missouri",
+     "home_rank": 21,
+     "date": "Sat, Nov 25",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Appalachian State",
+     "home": "Georgia Southern",
+     "date": "Sat, Nov 25",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Kentucky",
+     "home": "Louisville",
+     "date": "Sat, Nov 25",
+     "time": "1:30 PM"
+    },
+    {
+     "away": "Ball State",
+     "home": "Southern Mississippi",
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Kansas State",
+     "home": "Oklahoma State",
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Hawaii",
+     "home": "Miami",
+     "away_rank": 13,
+     "home_rank": 9,
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "UTSA",
+     "home": "Western Michigan",
+     "date": "Sat, Nov 25",
+     "time": "2:00 PM"
+    },
+    {
+     "away": "Rice",
+     "home": "Maryland",
+     "date": "Sat, Nov 25",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Miami University",
+     "home": "Bowling Green",
+     "date": "Sat, Nov 25",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "North Texas",
+     "home": "Troy",
+     "date": "Sat, Nov 25",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "UL Monroe",
+     "home": "South Alabama",
+     "date": "Sat, Nov 25",
+     "time": "2:15 PM"
+    },
+    {
+     "away": "Navy",
+     "home": "Memphis",
+     "date": "Sat, Nov 25",
+     "time": "3:00 PM"
+    },
+    {
+     "away": "Charlotte",
+     "home": "Army",
+     "date": "Sat, Nov 25",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Utah",
+     "home": "California",
+     "date": "Sat, Nov 25",
+     "time": "3:15 PM"
+    },
+    {
+     "away": "Louisiana Tech",
+     "home": "Oregon",
+     "away_rank": 11,
+     "home_rank": 5,
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Nevada",
+     "home": "UNLV",
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Minnesota",
+     "home": "Wisconsin",
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Ohio",
+     "home": "Kansas",
+     "date": "Sat, Nov 25",
+     "time": "3:30 PM"
+    },
+    {
+     "away": "Michigan State",
+     "home": "Penn State",
+     "home_rank": 25,
+     "date": "Sat, Nov 25",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "SMU",
+     "home": "Tulane",
+     "date": "Sat, Nov 25",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Duke",
+     "home": "North Carolina",
+     "date": "Sat, Nov 25",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Wake Forest",
+     "home": "Colorado",
+     "date": "Sat, Nov 25",
+     "time": "4:00 PM"
+    },
+    {
+     "away": "Texas",
+     "home": "Oregon State",
+     "date": "Sat, Nov 25",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "UMass",
+     "home": "New Mexico",
+     "date": "Sat, Nov 25",
+     "time": "5:00 PM"
+    },
+    {
+     "away": "UCLA",
+     "home": "UCF",
+     "date": "Sat, Nov 25",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "New Mexico State",
+     "home": "Sam Houston",
+     "date": "Sat, Nov 25",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "Boise State",
+     "home": "Air Force",
+     "date": "Sat, Nov 25",
+     "time": "5:45 PM"
+    },
+    {
+     "away": "LSU",
+     "home": "Toledo",
+     "away_rank": 2,
+     "date": "Sat, Nov 25",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "NC State",
+     "home": "Kent State",
+     "date": "Sat, Nov 25",
+     "time": "6:00 PM"
+    },
+    {
+     "away": "North Dakota State",
+     "home": "Arkansas State",
+     "date": "Sat, Nov 25",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "South Carolina",
+     "home": "Clemson",
+     "away_rank": 16,
+     "date": "Sat, Nov 25",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Florida",
+     "home": "Florida State",
+     "home_rank": 10,
+     "date": "Sat, Nov 25",
+     "time": "7:00 PM"
+    },
+    {
+     "away": "Temple",
+     "home": "Northern Illinois",
+     "date": "Sat, Nov 25",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Notre Dame",
+     "home": "USC",
+     "away_rank": 18,
+     "date": "Sat, Nov 25",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "East Carolina",
+     "home": "Akron",
+     "away_rank": 3,
+     "date": "Sat, Nov 25",
+     "time": "7:30 PM"
+    },
+    {
+     "away": "Auburn",
+     "home": "Alabama",
+     "home_rank": 4,
+     "date": "Sat, Nov 25",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Coastal Carolina",
+     "home": "Georgia State",
+     "date": "Sat, Nov 25",
+     "time": "8:00 PM"
+    },
+    {
+     "away": "Purdue",
+     "home": "Indiana",
+     "date": "Sat, Nov 25",
+     "time": "8:30 PM"
+    },
+    {
+     "away": "lowa State",
+     "home": "Texas ASM",
+     "date": "Sat, Nov 25",
+     "time": "9:00 PM"
+    },
+    {
+     "away": "UConn",
+     "home": "Sacramento State",
+     "date": "Sat, Nov 25",
+     "time": "9:15 PM"
+    },
+    {
+     "away": "Western Kentucky",
+     "home": "Colorado State",
+     "date": "Sat, Nov 25",
+     "time": "10:00 PM"
+    },
+    {
+     "away": "Arizona State",
+     "home": "Arizona",
+     "date": "Sat, Nov 25",
+     "time": "10:30 PM"
+    }
+   ]
+  },
+  {
+   "week": "WEEK 14",
+   "games": [
+    {
+     "away": "Army",
+     "home": "Navy",
+     "date": "Sat, Dec 2",
+     "time": "3:00 PM"
+    }
+   ]
+  }
+ ]
+}

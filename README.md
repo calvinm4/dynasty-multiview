@@ -19,7 +19,32 @@ Twitch embeds need an http(s) address. Opening `index.html` as a file does not w
 - One stream has audio at a time. Click the speaker on a tile.
 - **Copy link** puts the roster in the URL, so one link gives the whole league the same view.
 
-Keys: `1`–`9` pick a game, `←` `→` step, `M` mute, `G` grid, `F` focus, `W` whip-around, `C` chat, `R` roster.
+Keys: `1`–`9` pick a game, `←` `→` step, `M` mute, `G` grid, `F` focus, `W` whip-around, `C` chat, `R` roster, `S` schedule.
+
+## Schedule
+
+**Schedule** (key `S`) lists the user games for each week: user vs user first, then user vs CPU, then byes. A team with a known channel has a button that puts that stream on screen. The page reads `schedule.json`; without that file the button stays hidden.
+
+The game has no API for dynasty data. `schedule.json` is read from the game's own **Scores / Schedules** screen over PS5 Remote Play. The text is read on the Mac with Apple's Vision framework. No model calls, no cost.
+
+Refresh it (macOS, PS5 on the same network, the dynasty loaded):
+
+```sh
+python3 -m venv .venv-rp && .venv-rp/bin/pip install -r schedule/requirements.txt
+.venv-rp/bin/pyremoteplay PS5_ADDRESS --register     # once: pairs with the console
+.venv-rp/bin/python schedule/rp_server.py PS5_ADDRESS &
+# On the console: dynasty hub > EA SPORTS Network > Scores / Schedules, filter NATIONAL.
+cd schedule
+../.venv-rp/bin/python week.py --out week.json                      # the week on screen, about 30 s
+../.venv-rp/bin/python build.py --season season.json --update week.json --teams teams.json --out ../schedule.json --year 2028
+```
+
+A new season needs the full read: start on the first week and run `week.py --season --out season.json` (about 10 minutes), then `build.py` without `--update`.
+
+- `schedule/teams.json` names the user teams and their Twitch channels.
+- `week.py` presses only D-pad up and down and L2 (next week). It checks the screen before every press and stops if the Scores / Schedules screen is not showing. Nothing on that screen changes the league.
+- `rp_server.py` listens on localhost only and needs a token header, so no web page can press buttons. It disconnects after 30 minutes.
+- `build.py` fixes misread team names and reports any team that shows up twice in one week.
 
 ## How live detection works
 
