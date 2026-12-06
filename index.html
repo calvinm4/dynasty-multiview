@@ -356,10 +356,12 @@ let pollN = 0;
 // Twitch serves a preview image for a live channel and redirects to a placeholder
 // for an offline one. The CDN caches that answer for 15 minutes per image size, so
 // the size rotates through 15 values: each poll then reads a fresh answer.
+// Twitch's CDN keeps an "offline" answer for 15 minutes per image address. This address
+// changes every 30 s and repeats only after 30 min, so no viewer reads a stale answer.
+function liveProbe(login) { return `${PREVIEW}${login}-${80 + 2 * (Math.floor(Date.now() / 30000) % 60)}x46.jpg`; }
 async function checkLive(login) {
-  const w = 80 + 2 * (pollN % 15);
   try {
-    const res = await fetch(`${PREVIEW}${login}-${w}x45.jpg`, { cache: 'no-store' });
+    const res = await fetch(liveProbe(login), { cache: 'no-store' });
     return res.ok && !res.url.includes('404_preview');
   } catch { return null; }
 }
