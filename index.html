@@ -164,7 +164,7 @@ body.has-feed .feedctl { display: contents; }
 .log .msg { margin: 0 0 5px; }
 .log time { margin-right: 6px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .log b { margin-right: 6px; font-weight: 600; }
-.log .empty { color: var(--muted); font-size: 13px; }
+.log .quiet { margin: 0; color: var(--muted); font-size: 13px; }
 .chatnote { flex: none; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .say { flex: none; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
 .say.code { grid-template-columns: minmax(0, 1fr) auto; }
@@ -941,7 +941,7 @@ function msgHtml(m) {
 function renderLog(stick) {
   const log = $('#chatLog');
   const atEnd = stick || log.scrollHeight - log.scrollTop - log.clientHeight < 60;
-  log.innerHTML = room.msgs.length ? room.msgs.map(msgHtml).join('') : '<p class="empty">No messages yet. Say something to the league.</p>';
+  log.innerHTML = room.msgs.length ? room.msgs.map(msgHtml).join('') : '<p class="quiet">No messages yet. Say something to the league.</p>';
   if (atEnd) log.scrollTop = log.scrollHeight;
 }
 function renderRoom() {
@@ -1393,7 +1393,7 @@ $('#shareBtn').addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') { closeDrawer(); return; }
+  if (e.key === 'Escape') { if (e.target.closest && e.target.closest('#chatForm')) e.target.blur(); closeDrawer(); return; }
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const k = e.key.toLowerCase();
   if (k >= '1' && k <= '9') { const l = state.onScreen[+k - 1]; if (l) pick(l); }
@@ -1418,6 +1418,13 @@ window.addEventListener('blur', () => {
     const a = document.activeElement;
     if (a && a.tagName === 'IFRAME' && a.id !== 'chatFrame') { a.blur(); window.focus(); }
   }, 150);
+});
+
+// A click outside the chat form hands the keyboard back to the shortcuts.
+// (Safari keeps focus in a text box when a button is clicked.)
+document.addEventListener('pointerdown', (e) => {
+  const a = document.activeElement;
+  if (a && a.closest('#chatForm') && !e.target.closest('#chatForm')) a.blur();
 });
 
 new ResizeObserver(place).observe(stage);
