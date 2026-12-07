@@ -24,15 +24,25 @@ from streamlink.exceptions import StreamlinkError
 # Lowest quality that keeps the score bug readable. Names vary per channel.
 QUALITIES = ("720p60", "720p", "720p30", "936p60", "1080p60", "1080p", "best")
 
-_session = Streamlink()
-_session.set_option("stream-timeout", 20)
+# One session per site. The Twitch plugin leaves its own Referer and Origin headers
+# on a session, and YouTube refuses requests that carry them.
+_sessions: dict[str, Streamlink] = {}
+
+
+def _session(site: str) -> Streamlink:
+    if site not in _sessions:
+        _sessions[site] = Streamlink()
+        _sessions[site].set_option("stream-timeout", 20)
+    return _sessions[site]
 
 
 def stream_url(login: str) -> str | None:
     """HLS playlist URL for a live channel, or None when offline."""
     try:
-        page = f"https://www.youtube.com/channel/{login[3:]}/live" if login.startswith("yt.") else f"https://www.twitch.tv/{login}"
-        streams = _session.streams(page)
+        if login.startswith("yt."):
+            streams = _session("youtube").streams(f"https://www.youtube.com/channel/{login[3:]}/live")
+        else:
+            streams = _session("twitch").streams(f"https://www.twitch.tv/{login}")
     except StreamlinkError:
         return None
     for q in QUALITIES:
