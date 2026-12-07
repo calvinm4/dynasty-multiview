@@ -1,13 +1,21 @@
 {
-  // Holds the latest score feed so every viewer's page can read it.
+  // Holds the latest score feed and the league chat room for the viewer page.
   "name": "dynasty-feed",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "vars": {
+    // Pages that may open the chat, comma-separated. A page on localhost is always allowed.
+    "ALLOWED_ORIGINS": "https://calvinm4.github.io"
+  },
   "durable_objects": {
-    "bindings": [{ "name": "FEED", "class_name": "Feed" }]
+    "bindings": [
+      { "name": "FEED", "class_name": "Feed" },
+      { "name": "CHAT", "class_name": "Chat" }
+    ]
   },
   "exports": {
-    "Feed": { "type": "durable-object", "storage": "sqlite" }
+    "Feed": { "type": "durable-object", "storage": "sqlite" },
+    "Chat": { "type": "durable-object", "storage": "sqlite" }
   }
 }

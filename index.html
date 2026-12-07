@@ -156,6 +156,21 @@ body.has-feed .feedctl { display: contents; }
 .chat header { flex: none; padding: 8px 12px; font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
 .chat header b { color: var(--text); }
 .chat iframe { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: var(--field); }
+.chat header { display: flex; align-items: center; gap: 8px; padding: 8px; }
+.chat header .seg button { padding: 4px 10px; font-size: 13px; }
+.chat .here { margin-left: auto; padding-right: 4px; font: 500 12px/1 var(--body); letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.log { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.log .msg { margin: 0 0 5px; }
+.log time { margin-right: 6px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.log b { margin-right: 6px; font-weight: 600; }
+.log .empty { color: var(--muted); font-size: 13px; }
+.chatnote { flex: none; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.say { flex: none; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
+.say.code { grid-template-columns: minmax(0, 1fr) auto; }
+.say input { min-width: 0; padding: 7px 9px; background: var(--field); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font-size: 14px; }
+.say input:focus { outline: none; border-color: var(--flag); }
+#chatBtn.unread::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--flag); vertical-align: 1px; }
 
 /* ---------- bench ---------- */
 .bench {
@@ -277,7 +292,7 @@ body.has-feed .feedctl { display: contents; }
     <button type="button" class="btn" id="muteBtn" title="Mute every stream (M)">Mute all</button>
     <button type="button" class="btn" id="schedBtn" hidden title="User games by week (S)">Schedule</button>
     <button type="button" class="btn" id="pollBtn" hidden title="Top 25 with user teams marked (T)">Top 25</button>
-    <button type="button" class="btn" id="chatBtn" title="Show chat for the stream with audio (C)">Chat</button>
+    <button type="button" class="btn" id="chatBtn" title="League chat, and the chat of the stream with audio (C)">Chat</button>
     <button type="button" class="btn" id="rosterBtn" title="Edit the league's channels (R)">Roster</button>
     <button type="button" class="btn" id="shareBtn" title="Copy a link that opens this roster">Copy link</button>
     <button type="button" class="btn" id="fsBtn" title="Full screen">Full screen</button>
@@ -290,8 +305,23 @@ body.has-feed .feedctl { display: contents; }
     <div class="empty" id="empty"></div>
   </section>
   <aside class="chat" id="chat" hidden>
-    <header>Chat <b id="chatWho"></b></header>
-    <iframe id="chatFrame" title="Twitch chat" src="about:blank"></iframe>
+    <header>
+      <div class="seg" role="group" aria-label="Which chat">
+        <button type="button" id="chatTabLeague" title="One room for everyone watching on this page">League</button>
+        <button type="button" id="chatTabStream" title="The chat of the stream with audio">Stream</button>
+      </div>
+      <span class="here" id="chatHere"></span>
+    </header>
+    <section class="room" id="leaguePane" aria-label="League chat">
+      <div class="log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="chatnote" id="chatNote" hidden></div>
+      <form class="say" id="chatForm" autocomplete="off">
+        <input id="chatName" maxlength="20" placeholder="Name" aria-label="Your name">
+        <input id="chatText" maxlength="300" placeholder="Message the league" aria-label="Message">
+        <button type="submit" class="btn" id="chatSend">Send</button>
+      </form>
+    </section>
+    <iframe id="chatFrame" title="Stream chat" src="about:blank"></iframe>
   </aside>
 </main>
 
@@ -384,6 +414,7 @@ const state = {
   whip: false,
   whipSec: store.get('whipSec', 45),
   chat: store.get('chat', false),
+  chatTab: store.get('chatTab', 'league'),   // league: the shared room. stream: the chat of one stream
   polled: false,
   auto: store.get('auto', false),       // the score feed picks the big tile
 };
@@ -862,7 +893,14 @@ function render() {
 let chatLogin = null;
 function renderChat() {
   $('#chat').hidden = !state.chat;
-  const target = state.chat ? (state.audio || (state.layout === 'focus' ? state.featured : null) || state.onScreen[0] || null) : null;
+  const league = !!CHAT_URL && state.chatTab === 'league';
+  $('#chatTabLeague').hidden = !CHAT_URL;
+  $('#chatTabLeague').setAttribute('aria-pressed', league);
+  $('#chatTabStream').setAttribute('aria-pressed', !league);
+  $('#leaguePane').hidden = !league;
+  $('#chatFrame').hidden = league;
+  // The stream chat loads only while its tab is showing.
+  const target = state.chat && !league ? (state.audio || (state.layout === 'focus' ? state.featured : null) || state.onScreen[0] || null) : null;
   if (target !== chatLogin) {
     chatLogin = target;
     const host = encodeURIComponent(HOST);
@@ -870,8 +908,123 @@ function renderChat() {
       : !isYt(target) ? `https://www.twitch.tv/embed/${target}/chat?parent=${host}&darkpopout`
       : yt.video.get(target) ? `https://www.youtube.com/live_chat?v=${yt.video.get(target)}&embed_domain=${host}&dark_theme=1` : 'about:blank';
   }
-  $('#chatWho').textContent = target ? nameOf(target) : '';
+  $('#chatHere').textContent = league ? (room.open ? `${room.online} here` : 'connecting…') : (target ? nameOf(target) : '');
+  if (state.chat && league && !document.hidden) room.unread = 0;
+  $('#chatBtn').classList.toggle('unread', room.unread > 0);
 }
+
+/* ---------- league chat ---------- */
+// One room for everyone on this page. A small server (feed-worker/) relays the
+// messages and keeps the last ones. Names are whatever people type: no accounts.
+const PUBLIC_CHAT = 'wss://dynasty-feed.calvinm4.workers.dev/chat';   // the league's shared room
+const CHAT_URL = (() => {
+  // A page on this computer may point at a test room: ?chat=ws://127.0.0.1:8788/chat
+  const o = isLocalUrl(location.href) ? new URLSearchParams(location.search).get('chat') : null;
+  return o && /^wss?:\/\//.test(o) ? o : PUBLIC_CHAT;
+})();
+const CHAT_MAX_SHOWN = 300;
+const room = { ws: null, open: false, online: 0, msgs: [], unread: 0, retry: 0, timer: null, ping: null, needCode: false, note: '', noteTimer: null };
+
+function nameColor(name) {
+  let h = 0;
+  for (const c of name.toLowerCase()) h = (h * 31 + c.codePointAt(0)) % 360;
+  return `hsl(${h} 70% 70%)`;
+}
+function chatTime(ts) {
+  const d = new Date(ts);
+  const t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return Date.now() - ts > 20 * 3600 * 1000 ? d.toLocaleDateString([], { weekday: 'short' }) + ' ' + t : t;
+}
+function msgHtml(m) {
+  return `<p class="msg"><time>${esc(chatTime(m.ts))}</time><b style="color:${nameColor(m.name)}">${esc(m.name)}</b>${esc(m.text)}</p>`;
+}
+function renderLog(stick) {
+  const log = $('#chatLog');
+  const atEnd = stick || log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+  log.innerHTML = room.msgs.length ? room.msgs.map(msgHtml).join('') : '<p class="empty">No messages yet. Say something to the league.</p>';
+  if (atEnd) log.scrollTop = log.scrollHeight;
+}
+function renderRoom() {
+  const form = $('#chatForm');
+  form.classList.toggle('code', room.needCode);
+  $('#chatName').hidden = room.needCode;
+  $('#chatText').placeholder = room.needCode ? 'League code' : 'Message the league';
+  $('#chatSend').textContent = room.needCode ? 'Join' : 'Send';
+  const note = room.needCode ? 'This room needs the league code. Ask in the group chat.' : room.note;
+  $('#chatNote').textContent = note; $('#chatNote').hidden = !note;
+  renderChat();
+}
+function chatNote(text, ms = 4000) {
+  room.note = text; clearTimeout(room.noteTimer);
+  room.noteTimer = setTimeout(() => { room.note = ''; renderRoom(); }, ms);
+  renderRoom();
+}
+function chatConnect() {
+  clearTimeout(room.timer);
+  if (!CHAT_URL || room.ws) return;
+  const key = store.get('chatKey', '');
+  let ws;
+  try { ws = new WebSocket(CHAT_URL + (key ? '?k=' + encodeURIComponent(key) : '')); } catch { return; }
+  room.ws = ws;
+  ws.onopen = () => {
+    room.open = true; room.retry = 0;
+    room.ping = setInterval(() => { try { ws.send('ping'); } catch { /* closing */ } }, 30000);   // keeps the line open
+    renderRoom();
+  };
+  ws.onmessage = (e) => {
+    if (e.data === 'pong') return;
+    let m;
+    try { m = JSON.parse(e.data); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+    const ok = (x) => x && Number.isFinite(x.ts) && typeof x.name === 'string' && typeof x.text === 'string';
+    if (m.t === 'init' && Array.isArray(m.msgs)) {
+      room.msgs = m.msgs.filter(ok).slice(-CHAT_MAX_SHOWN); room.online = +m.online || 0; room.needCode = false;
+      renderLog(true); renderRoom();
+    } else if (m.t === 'msg' && ok(m)) {
+      room.msgs.push(m);
+      if (room.msgs.length > CHAT_MAX_SHOWN) room.msgs.splice(0, room.msgs.length - CHAT_MAX_SHOWN);
+      const mine = m.name === store.get('name', '');
+      const showing = state.chat && state.chatTab === 'league' && !document.hidden;
+      if (!showing && !mine) room.unread++;
+      renderLog(mine); renderChat();
+    } else if (m.t === 'online') { room.online = +m.n || 0; renderChat(); }
+    else if (m.t === 'err' && m.why === 'slow') chatNote('Slow down a little.');
+    else if (m.t === 'err' && m.why === 'full') chatNote('The room is full. Trying again soon.', 15000);
+    else if (m.t === 'err' && m.why === 'code') { store.set('chatKey', ''); room.needCode = true; chatDrop(); renderRoom(); }   // wrong or missing code: wait for one
+  };
+  ws.onclose = (e) => {
+    clearInterval(room.ping);
+    room.ws = null; room.open = false; room.online = 0;
+    if (e.code === 4001 || room.needCode) { room.needCode = true; renderRoom(); return; }
+    room.retry = Math.min(room.retry + 1, 6);
+    room.timer = setTimeout(chatConnect, 1000 * 2 ** room.retry + Math.random() * 1000);
+    renderRoom();
+  };
+}
+// Let go of the current connection without the automatic retry.
+function chatDrop() {
+  const ws = room.ws;
+  clearInterval(room.ping); clearTimeout(room.timer);
+  room.ws = null; room.open = false; room.online = 0;
+  if (ws) { ws.onclose = ws.onmessage = ws.onopen = null; try { ws.close(); } catch { /* already closed */ } }
+}
+function chatSubmit(e) {
+  e.preventDefault();
+  const text = $('#chatText').value.trim();
+  if (room.needCode) {
+    if (!text) return;
+    store.set('chatKey', text); $('#chatText').value = ''; room.needCode = false; room.retry = 0;
+    chatDrop(); renderRoom(); chatConnect();
+    return;
+  }
+  const name = $('#chatName').value.trim().slice(0, 20);
+  if (!name) { $('#chatName').focus(); chatNote('Type your name first.'); return; }
+  store.set('name', name);
+  if (!text) return;
+  if (!room.open) { chatNote('Not connected. Trying again…'); chatConnect(); return; }
+  try { room.ws.send(JSON.stringify({ t: 'msg', name, text })); $('#chatText').value = ''; room.note = ''; renderRoom(); } catch { chatNote('Not sent. Try again.'); }
+}
+function setChatTab(tab) { state.chatTab = tab; store.set('chatTab', tab); renderChat(); if (tab === 'league') renderLog(true); }
 
 let sayTimer = null;
 function say(text) {
@@ -1178,7 +1331,7 @@ function toggleSched(tab) {
 function setSchedTab(tab) { sched.tab = tab; renderSched(); }
 
 /* ---------- wiring ---------- */
-function toggleChat() { state.chat = !state.chat; store.set('chat', state.chat); render(); }
+function toggleChat() { state.chat = !state.chat; store.set('chat', state.chat); render(); if (state.chat) renderLog(true); }
 
 stage.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]');
@@ -1207,6 +1360,10 @@ $('#whipBtn').addEventListener('click', toggleWhip);
 $('#autoBtn').addEventListener('click', toggleAuto);
 $('#muteBtn').addEventListener('click', () => setAudio(null));
 $('#chatBtn').addEventListener('click', toggleChat);
+$('#chatTabLeague').addEventListener('click', () => setChatTab('league'));
+$('#chatTabStream').addEventListener('click', () => setChatTab('stream'));
+$('#chatForm').addEventListener('submit', chatSubmit);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderChat(); });
 $('#rosterBtn').addEventListener('click', openDrawer);
 $('#schedBtn').addEventListener('click', () => toggleSched('games'));
 $('#pollBtn').addEventListener('click', () => toggleSched('poll'));
@@ -1282,6 +1439,10 @@ feed.url = (fromLink && fromLink.feed) || (savedFeed !== null ? cleanFeed(savedF
 if (fromLink && fromLink.feed) store.set('feed', feed.url === defaultFeed() ? null : feed.url);
 feedLoop();
 setInterval(refreshView, 1000);
+$('#chatName').value = store.get('name', '');
+renderLog(true);
+renderRoom();
+chatConnect();
 
 if (fromLink) setRoster(fromLink.league, withDefaults(fromLink.league, fromLink.roster));
 else {

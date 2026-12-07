@@ -17,6 +17,7 @@ Twitch embeds need an http(s) address. Opening `index.html` as a file does not w
 - **Grid** shows equal tiles. **Focus** shows one big tile with the rest beside it.
 - **Whip-around** rotates the big tile through every live game.
 - One stream has audio at a time. Click the speaker on a tile.
+- **Chat** opens a rail with two tabs: **League**, one room for everyone on the page, and **Stream**, the chat of the stream with audio.
 - **Copy link** puts the roster in the URL, so one link gives the whole league the same view.
 
 Keys: `1`–`9` pick a game, `←` `→` step, `M` mute, `G` grid, `F` focus, `W` whip-around, `C` chat, `R` roster, `S` schedule, `T` top 25. With a score feed: `A` auto focus.
@@ -122,3 +123,21 @@ publishes on its own. The key is never stored in this repo.
 
 A viewer can point the page at another feed in **Roster → Score feed address**. A page opened
 from this folder reads the reader on the same computer.
+
+## League chat
+
+The **League** tab of the chat rail is one room for everyone who has the page open. Type a name
+and a message. There are no accounts: a name is whatever someone types. The Chat button shows a
+dot when a message arrives while the rail is closed.
+
+The room runs in the same Cloudflare Worker as the score feed (`feed-worker/`, path `/chat`,
+a WebSocket). What it does and keeps:
+
+- Relays each message to everyone connected and keeps the last 200, so a newcomer sees recent talk.
+- Plain text only, 300 characters a message, 5 messages in 10 seconds per person.
+- Only pages listed in `ALLOWED_ORIGINS` (`wrangler.jsonc`) and pages on localhost may connect.
+- Anyone who opens the page can read and write. To make the room private, set a league code:
+  `npx wrangler secret put CHAT_KEY`. The page then asks each person for the code once.
+- Wipe the history: `curl -X DELETE -H "Authorization: Bearer <PUBLISH_KEY>" https://…/chat`.
+
+The room address is `PUBLIC_CHAT` in `index.html`.
