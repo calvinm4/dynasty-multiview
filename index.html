@@ -889,7 +889,7 @@ function say(text) {
 const FEED_MS = 2000, FEED_REMOTE_MS = 3000, FEED_RETRY_MS = 20000, FEED_IDLE_MS = 5000;
 const FEED_STALE_MS = 75000, AUTO_DWELL_MS = 20000, KEY_DWELL_MS = 6000, MANUAL_HOLD_MS = 60000;
 const LOCAL_FEED = 'http://127.0.0.1:8770/feed.json';
-const PUBLIC_FEED = '';                 // the league's shared feed, when there is one
+const PUBLIC_FEED = 'https://dynasty-feed.calvinm4.workers.dev/feed.json';   // the league's shared feed
 const feed = { url: '', ok: false, games: {}, gamesKey: '', lastSwitch: 0, holdUntil: 0 };
 
 function isLocalUrl(u) { try { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(u).hostname); } catch { return false; } }
