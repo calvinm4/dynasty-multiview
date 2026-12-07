@@ -121,6 +121,15 @@ main { display: flex; min-height: 0; min-width: 0; }
 .who { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .who strong { font: 600 16px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; }
 .who span { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.score {
+  flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 600 14px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+}
+.score b { color: var(--text); font-weight: 700; }
+.feedctl { display: none; }
+body.has-feed .feedctl { display: contents; }
+.score .sit { margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: var(--flag); color: #14100a; font: 700 10px/1.4 var(--body); letter-spacing: .06em; white-space: nowrap; }
+.tile.key { box-shadow: 0 0 0 2px var(--flag); }
 .tag { flex: none; font: 600 12px/1 var(--display); letter-spacing: .08em; color: var(--muted); }
 .ico {
   flex: none; width: 26px; height: 24px; padding: 0; display: grid; place-items: center;
@@ -262,6 +271,9 @@ main { display: flex; min-height: 0; min-width: 0; }
     <select id="whipSec" title="Seconds on each game" aria-label="Seconds on each game">
       <option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option><option value="120">2 min</option>
     </select>
+    <span class="feedctl">
+      <button type="button" class="btn" id="autoBtn" title="Auto focus: the big tile follows red-zone trips, key downs and close finishes (A)">Auto</button>
+    </span>
     <button type="button" class="btn" id="muteBtn" title="Mute every stream (M)">Mute all</button>
     <button type="button" class="btn" id="schedBtn" hidden title="User games by week (S)">Schedule</button>
     <button type="button" class="btn" id="pollBtn" hidden title="Top 25 with user teams marked (T)">Top 25</button>
@@ -288,7 +300,7 @@ main { display: flex; min-height: 0; min-width: 0; }
   <div class="chips" id="benchLive"></div>
   <h3 id="offH" hidden>Off air</h3>
   <div class="chips" id="benchOff"></div>
-  <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> pick a game · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>M</kbd> mute · <kbd>G</kbd> grid · <kbd>F</kbd> focus · <kbd>W</kbd> whip-around · <kbd>C</kbd> chat · <kbd>R</kbd> roster<span id="schedKey" hidden> · <kbd>S</kbd> schedule</span><span id="pollKey" hidden> · <kbd>T</kbd> top 25</span></div>
+  <div class="keys"><kbd>1</kbd>–<kbd>9</kbd> pick a game · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>M</kbd> mute · <kbd>G</kbd> grid · <kbd>F</kbd> focus · <kbd>W</kbd> whip-around · <kbd>C</kbd> chat · <kbd>R</kbd> roster<span id="schedKey" hidden> · <kbd>S</kbd> schedule</span><span id="pollKey" hidden> · <kbd>T</kbd> top 25</span><span class="feedctl"> · <kbd>A</kbd> auto focus</span></div>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -300,6 +312,9 @@ main { display: flex; min-height: 0; min-width: 0; }
   <label for="rosterIn">Twitch channels, one per line. Add a comma and a label to show a name or team.</label>
   <textarea id="rosterIn" spellcheck="false" placeholder="coach_calvin, Calvin · Michigan&#10;twitch.tv/big_mike, Mike · Texas&#10;someguy42"></textarea>
   <p class="hint">Channels higher in the list get a tile first when more games are live than fit on screen. Live status is checked every minute.</p>
+  <label for="feedIn">Score feed address for Auto focus (optional)
+    <input id="feedIn" type="url" placeholder="https://…/feed.json" autocomplete="off" spellcheck="false">
+  </label>
   <p class="err" id="rosterErr" hidden></p>
   <div class="row">
     <button type="button" class="btn primary" id="saveBtn">Save roster</button>
@@ -370,6 +385,7 @@ const state = {
   whipSec: store.get('whipSec', 45),
   chat: store.get('chat', false),
   polled: false,
+  auto: store.get('auto', false),       // the score feed picks the big tile
 };
 const tiles = new Map();                // login -> {el, player, offTimer}
 const stage = $('#stage');
@@ -419,13 +435,14 @@ function readHash() {
     const login = cleanLogin(l);
     if (login && !seen.has(login)) { seen.add(login); roster.push({ login, label: cleanLabel(rest.join(' ')) }); }
   });
-  return roster.length ? { league: cleanLabel(p.get('n')), roster } : null;
+  return roster.length ? { league: cleanLabel(p.get('n')), roster, feed: cleanFeed(p.get('f')) } : null;
 }
 function writeHash() {
   if (!state.roster.length) { history.replaceState(null, '', location.pathname); return; }
   const p = new URLSearchParams();
   if (state.league) p.set('n', state.league);
   p.set('c', state.roster.map((r) => (r.label ? r.login + '~' + r.label : r.login)).join(','));
+  if (feed.url && !isLocalUrl(feed.url) && feed.url !== PUBLIC_FEED) p.set('f', feed.url);   // a feed on this computer is no use to others
   history.replaceState(null, '', '#' + p.toString());
 }
 function setRoster(league, roster) {
@@ -686,6 +703,7 @@ function setFeatured(login) {
   restartWhip();
 }
 function pick(login) {                          // number keys: the big slot and the audio together
+  feed.holdUntil = Date.now() + MANUAL_HOLD_MS;
   state.featured = login; state.audio = login;
   tiles.forEach(applyAudio);
   render();
@@ -703,6 +721,7 @@ function step(d) {
 function setLayout(v) {
   state.layout = v; store.set('layout', v);
   if (v !== 'focus' && state.whip) { state.whip = false; restartWhip(); }
+  if (v !== 'focus' && state.auto) { state.auto = false; store.set('auto', false); }
   render();
 }
 function place() {
@@ -787,6 +806,8 @@ function render() {
   $('#layFocus').setAttribute('aria-pressed', state.layout === 'focus');
   $('#whipBtn').setAttribute('aria-pressed', state.whip);
   $('#chatBtn').setAttribute('aria-pressed', state.chat);
+  $('#autoBtn').setAttribute('aria-pressed', state.auto);
+  document.body.classList.toggle('has-feed', feed.ok);
   $('#muteBtn').disabled = !state.audio;
 
   state.onScreen.forEach((login, i) => {
@@ -796,9 +817,11 @@ function render() {
     const hasAudio = state.audio === login;
     const isBig = state.layout === 'focus' && state.featured === login && n > 1;
     t.el.classList.toggle('is-audio', hasAudio);
+    t.el.classList.toggle('key', feed.ok && !!keyMoment(feed.games[login]));
     t.el.querySelector('.cap').innerHTML =
       `<span class="num">${i + 1}</span>` +
       `<span class="who"><strong>${esc(shown(r))}</strong>${r.label ? `<span>${isYt(login) ? 'YouTube' : esc(login)}</span>` : ''}</span>` +
+      scoreChip(login) +
       (isLive(login) ? '' : '<span class="tag">OFF AIR</span>') +
       `<button type="button" class="ico" data-act="audio" aria-pressed="${hasAudio}" title="${hasAudio ? 'Mute' : 'Listen to this game'}" aria-label="${hasAudio ? 'Mute' : 'Listen to'} ${esc(shown(r))}">${hasAudio ? ICON.on : ICON.off}</button>` +
       (isBig ? '' : `<button type="button" class="ico" data-act="big" title="Make this the big tile" aria-label="Make ${esc(shown(r))} the big tile">${ICON.big}</button>`) +
@@ -859,6 +882,94 @@ function say(text) {
   sayTimer = setTimeout(() => el.classList.remove('show'), 8000);
 }
 
+/* ---------- score feed ---------- */
+// A page cannot read the pixels of an embedded stream. A small reader process
+// (producer/) reads each game's score bug and publishes the game states as JSON.
+// The page shows the scores and lets the feed choose the big tile.
+const FEED_MS = 2000, FEED_REMOTE_MS = 3000, FEED_RETRY_MS = 20000, FEED_IDLE_MS = 5000;
+const FEED_STALE_MS = 75000, AUTO_DWELL_MS = 20000, KEY_DWELL_MS = 6000, MANUAL_HOLD_MS = 60000;
+const LOCAL_FEED = 'http://127.0.0.1:8770/feed.json';
+const PUBLIC_FEED = '';                 // the league's shared feed, when there is one
+const feed = { url: '', ok: false, games: {}, gamesKey: '', lastSwitch: 0, holdUntil: 0 };
+
+function isLocalUrl(u) { try { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(u).hostname); } catch { return false; } }
+function cleanFeed(u) {
+  try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+}
+function defaultFeed() { return isLocalUrl(location.href) ? LOCAL_FEED : PUBLIC_FEED; }
+function setFeed(url) {
+  if (url === feed.url) return;
+  feed.url = url;
+  store.set('feed', url === defaultFeed() ? null : url);   // only a choice is saved, so the default can change
+  writeHash();
+  pollFeed();
+}
+// The label of a key moment in a game: "RED ZONE", "4TH & 1", "3RD & 12". Empty when there is none.
+function keyMoment(g) {
+  if (!g || g.stale) return '';
+  return typeof g.situation === 'string' ? g.situation.slice(0, 16) : (g.red_zone ? 'RED ZONE' : '');
+}
+function scoreChip(login) {
+  const g = feed.ok ? feed.games[login] : null;
+  if (!g || g.stale) return '';
+  const when = [g.quarter, g.clock].filter(Boolean).join(' ');
+  return `<span class="score">${esc(g.away)} <b>${Number(g.away_score)}</b> · ${esc(g.home)} <b>${Number(g.home_score)}</b>` +
+    (when ? ` · ${esc(when)}` : '') + (keyMoment(g) ? `<span class="sit">${esc(keyMoment(g))}</span>` : '') + '</span>';
+}
+async function pollFeed() {
+  let data = null;
+  if (feed.url) {
+    try {
+      const res = await fetch(feed.url, { cache: 'no-store' });
+      if (res.ok) data = await res.json();
+    } catch { /* reader not running */ }
+  }
+  const ok = !!data && data.v === 1 && Math.abs(Date.now() - data.updated) < FEED_STALE_MS;
+  const games = ok && data.games && typeof data.games === 'object' ? data.games : {};
+  const key = JSON.stringify(games);
+  const changed = ok !== feed.ok || key !== feed.gamesKey;
+  feed.ok = ok; feed.games = games; feed.gamesKey = key;
+  if (changed) render();
+  autoPick();
+}
+// Ask only when it can matter: the tab is visible and a league channel is live.
+// A feed that does not answer is tried again at a slower pace.
+async function feedLoop() {
+  let wait = FEED_IDLE_MS;
+  if (feed.url && !document.hidden && state.roster.some((r) => isLive(r.login))) {
+    await pollFeed();
+    wait = !feed.ok ? FEED_RETRY_MS : isLocalUrl(feed.url) ? FEED_MS : FEED_REMOTE_MS;
+  } else if (feed.ok && !document.hidden) { feed.ok = false; render(); }
+  setTimeout(feedLoop, wait);
+}
+
+/* Auto: the big tile goes to the game the feed rates highest. */
+function autoPick() {
+  if (!state.auto || !feed.ok) return;
+  const now = Date.now();
+  const rate = (l) => { const g = feed.games[l]; return g && !g.stale && Number.isFinite(g.excitement) ? g.excitement : -1; };
+  const best = state.onScreen.filter((l) => isLive(l) && rate(l) >= 0).reduce((a, b) => (a === null || rate(b) > rate(a) ? b : a), null);
+  if (best === null || best === state.featured) return;
+  const cur = rate(state.featured);
+  // Stay put unless the other game is clearly better, and never flip faster than the dwell time.
+  // A key moment (red zone, 4th and short, 3rd and long) gets the tile sooner: the play is about to run.
+  const urgent = keyMoment(feed.games[best]) && !keyMoment(feed.games[state.featured]);
+  const dwell = urgent ? KEY_DWELL_MS : AUTO_DWELL_MS;
+  if (cur >= 0 && (rate(best) < cur + 10 || now - feed.lastSwitch < dwell || now < feed.holdUntil)) return;
+  feed.lastSwitch = now;
+  setFeatured(best);
+}
+function toggleAuto() {
+  state.auto = !state.auto; store.set('auto', state.auto);
+  if (state.auto) {
+    if (state.whip) { state.whip = false; restartWhip(); }
+    if (state.layout !== 'focus') { state.layout = 'focus'; store.set('layout', 'focus'); }
+    feed.holdUntil = 0; feed.lastSwitch = 0;
+    autoPick();
+  }
+  render();
+}
+
 /* ---------- whip-around ---------- */
 let whipTimer = null;
 function restartWhip() {
@@ -873,6 +984,7 @@ function restartWhip() {
 }
 function toggleWhip() {
   state.whip = !state.whip;
+  if (state.whip && state.auto) { state.auto = false; store.set('auto', false); }
   if (state.whip && state.layout !== 'focus') { state.layout = 'focus'; store.set('layout', 'focus'); }
   render();
   restartWhip();
@@ -882,6 +994,7 @@ function toggleWhip() {
 function openDrawer() {
   $('#leagueIn').value = state.league;
   $('#rosterIn').value = state.roster.map(rosterLine).join('\n');
+  $('#feedIn').value = feed.url;
   $('#rosterErr').hidden = true;
   $('#drawer').hidden = false; $('#scrim').hidden = false;
   $('#rosterIn').focus();
@@ -895,7 +1008,15 @@ function saveDrawer() {
     err.hidden = false;
     return;
   }
+  const feedText = $('#feedIn').value.trim();
+  if (feedText && !cleanFeed(feedText)) {
+    const err = $('#rosterErr');
+    err.textContent = 'The feed address must start with http:// or https://.';
+    err.hidden = false;
+    return;
+  }
   closeDrawer();
+  setFeed(cleanFeed(feedText));
   store.set('custom', true);
   setRoster(cleanLabel($('#leagueIn').value), roster);
 }
@@ -1006,6 +1127,7 @@ stage.addEventListener('click', (e) => {
   if (b.dataset.act === 'audio') setAudio(state.audio === login ? null : login);
   else if (b.dataset.act === 'bench') takeOffScreen(login);
   else if (b.dataset.act === 'big') {
+    feed.holdUntil = Date.now() + MANUAL_HOLD_MS;
     if (state.layout !== 'focus') { state.layout = 'focus'; store.set('layout', 'focus'); }
     setFeatured(login);
   }
@@ -1021,6 +1143,7 @@ $('#maxTiles').addEventListener('change', (e) => { state.max = +e.target.value; 
 $('#whipSec').value = String(state.whipSec);
 $('#whipSec').addEventListener('change', (e) => { state.whipSec = +e.target.value; store.set('whipSec', state.whipSec); restartWhip(); });
 $('#whipBtn').addEventListener('click', toggleWhip);
+$('#autoBtn').addEventListener('click', toggleAuto);
 $('#muteBtn').addEventListener('click', () => setAudio(null));
 $('#chatBtn').addEventListener('click', toggleChat);
 $('#rosterBtn').addEventListener('click', openDrawer);
@@ -1061,11 +1184,12 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'f') setLayout('focus');
   else if (k === 'w') toggleWhip();
   else if (k === 'c') toggleChat();
+  else if (k === 'a' && feed.ok) toggleAuto();
   else if (k === 'r') openDrawer();
   else if (k === 's') toggleSched('games');
   else if (k === 't') toggleSched('poll');
-  else if (k === 'arrowright') { if (schedOpen()) stepWeek(1); else step(1); }
-  else if (k === 'arrowleft') { if (schedOpen()) stepWeek(-1); else step(-1); }
+  else if (k === 'arrowright') { if (schedOpen()) stepWeek(1); else { feed.holdUntil = Date.now() + MANUAL_HOLD_MS; step(1); } }
+  else if (k === 'arrowleft') { if (schedOpen()) stepWeek(-1); else { feed.holdUntil = Date.now() + MANUAL_HOLD_MS; step(-1); } }
   else return;
   e.preventDefault();
 });
@@ -1079,7 +1203,7 @@ window.addEventListener('blur', () => {
 });
 
 new ResizeObserver(place).observe(stage);
-window.addEventListener('hashchange', () => { const h = readHash(); if (h) setRoster(h.league, withDefaults(h.league, h.roster)); });
+window.addEventListener('hashchange', () => { const h = readHash(); if (h) { if (h.feed) setFeed(h.feed); setRoster(h.league, withDefaults(h.league, h.roster)); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 setInterval(poll, POLL_MS);
 
@@ -1090,6 +1214,13 @@ function withDefaults(league, roster) {
   return roster.concat(ADDED_LATER.filter((r) => !roster.some((x) => x.login === r.login)));
 }
 const fromLink = readHash();
+// Feed address: a shared link wins, then the viewer's saved choice, then the default
+// (the reader on this computer for a local page, the league's shared feed otherwise).
+const savedFeed = store.get('feed', null);
+feed.url = (fromLink && fromLink.feed) || (savedFeed !== null ? cleanFeed(savedFeed) : defaultFeed());
+if (fromLink && fromLink.feed) store.set('feed', feed.url === defaultFeed() ? null : feed.url);
+feedLoop();
+
 if (fromLink) setRoster(fromLink.league, withDefaults(fromLink.league, fromLink.roster));
 else {
   const merged = withDefaults(state.league, state.roster);

@@ -19,7 +19,7 @@ Twitch embeds need an http(s) address. Opening `index.html` as a file does not w
 - One stream has audio at a time. Click the speaker on a tile.
 - **Copy link** puts the roster in the URL, so one link gives the whole league the same view.
 
-Keys: `1`–`9` pick a game, `←` `→` step, `M` mute, `G` grid, `F` focus, `W` whip-around, `C` chat, `R` roster, `S` schedule, `T` top 25.
+Keys: `1`–`9` pick a game, `←` `→` step, `M` mute, `G` grid, `F` focus, `W` whip-around, `C` chat, `R` roster, `S` schedule, `T` top 25. With a score feed: `A` auto focus.
 
 ## Schedule
 
@@ -66,3 +66,53 @@ hidden tab, so the check waits until the tab is visible.
 
 Any static HTTPS host works (GitHub Pages, Netlify, Cloudflare Pages). The page reads its
 own hostname for Twitch's `parent` check, so it needs no change.
+
+## Auto focus (optional)
+
+A browser page cannot read the pixels of an embedded stream. So a small reader process reads
+each live game's score bug and publishes a JSON feed, and the page follows the feed. With a feed,
+each tile shows its game's score, and **Auto** (`A`) moves the big tile on its own:
+
+| Key moment | Tag on the tile |
+|---|---|
+| 4th down with 3 yards or less to go, or 4th and goal | `4TH & 1`, `4TH & GOAL` |
+| Goal to go | `GOAL TO GO` |
+| Offense inside the opponent's 20 | `RED ZONE` |
+| 3rd down with 8 yards or more to go | `3RD & 12` |
+
+A game in a key moment takes the big tile within a few seconds. Close and late games rate higher;
+a late blowout rates lower. When you pick a game by hand, Auto leaves it alone for one minute.
+Without a feed the page works as before and the Auto button is hidden.
+
+```sh
+./autofocus.command        # macOS. Free: reads the screen with the system text reader, no account
+```
+
+How it works, one pass every 3 seconds (`producer/`):
+
+1. `capture.py` grabs one frame per live channel, Twitch or YouTube (streamlink + ffmpeg).
+2. `reader_ocr.py` reads the score bug with Apple's Vision text reader, about 0.2 s a frame: teams,
+   score, quarter, clock, down and distance, ball position, possession.
+3. `events.py` compares reads, ignores one-off misreads, names the key moment and rates the game.
+4. `producer.py` serves the feed at `http://127.0.0.1:8770/feed.json`.
+
+Tests: `.venv/bin/python -m unittest producer/test_events.py`
+
+### One reader for the whole league
+
+One person runs the reader; everyone's page reads the same feed. `feed-worker/` is a small
+Cloudflare Worker (free plan) that holds the latest feed: the reader sends it with a key, any page
+can read it.
+
+```sh
+cd feed-worker
+npx wrangler deploy                      # prints https://dynasty-feed.<account>.workers.dev
+npx wrangler secret put PUBLISH_KEY      # a long random string
+```
+
+Put the address in `PUBLIC_FEED` in `index.html` (`https://…/feed.json`). Put the same key in
+`~/.config/dynasty-multiview/publish.key` on the reader's computer. `./autofocus.command` then
+publishes on its own. The key is never stored in this repo.
+
+A viewer can point the page at another feed in **Roster → Score feed address**. A page opened
+from this folder reads the reader on the same computer.
