@@ -12,7 +12,7 @@ Twitch embeds need an http(s) address. Opening `index.html` as a file does not w
 
 ## Use
 
-- **Roster**: starts with the CFB 27 Dynasty channels (`DEFAULT_ROSTER` in `index.html`). To change it, paste Twitch channel names, one per line. `name, Label` adds a display name.
+- **Roster**: starts with the CFB 27 Dynasty channels (`DEFAULT_ROSTER` in `index.html`). To change it, paste Twitch channel names, one per line. `name, Label` adds a display name. For a YouTube channel use the address with the channel ID: `youtube.com/channel/UC…, Label`.
 - Live games go on screen on their own. Offline channels wait in the bottom strip.
 - **Grid** shows equal tiles. **Focus** shows one big tile with the rest beside it.
 - **Whip-around** rotates the big tile through every live game.
@@ -45,7 +45,7 @@ cd schedule
 
 A new season needs the full read: start on the first week and run `week.py --season --out season.json` (about 10 minutes), then `build.py` without `--update`.
 
-- `schedule/teams.json` names the user teams and their Twitch channels.
+- `schedule/teams.json` names the user teams and their channels (a Twitch name, or `yt.` + YouTube channel ID).
 - `week.py` presses only D-pad up and down and L2 (next week); `top25.py` presses only D-pad up and down. It checks the screen before every press and stops if the expected screen is not showing. Nothing on those screens changes the league.
 - `rp_server.py` listens on localhost only and needs a token header, so no web page can press buttons. It disconnects after 30 minutes.
 - `build.py` fixes misread team names and reports any team that shows up twice in one week.
@@ -55,6 +55,12 @@ A new season needs the full read: start on the first week and run `week.py --sea
 Twitch serves a preview image for a live channel and redirects to a placeholder for an
 offline one. The page fetches a 2 KB preview per channel each minute. The player's own
 online/offline events correct the tiles already on screen.
+
+YouTube has no such address, and a page cannot read YouTube's own pages. So each minute the
+page starts a muted, off-screen YouTube player on the channel's live-streams playlist
+(`UULV` + channel ID, newest first) and asks it whether the first video is live. That takes a
+few seconds and does not hold up the Twitch answers. A browser does not start a player in a
+hidden tab, so the check waits until the tab is visible.
 
 ## Host it for the league
 

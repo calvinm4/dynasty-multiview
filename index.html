@@ -139,6 +139,9 @@ main { display: flex; min-height: 0; min-width: 0; }
 .empty p { margin: 0; color: var(--muted); max-width: 52ch; }
 .empty code { background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font-size: 13px; }
 
+.ytprobe { position: fixed; left: -400px; top: 0; width: 200px; height: 112px; opacity: 0; pointer-events: none; }
+.offyt { margin: 0; height: 100%; display: grid; place-content: center; color: var(--muted); background: #000; }
+
 /* ---------- chat rail ---------- */
 .chat { flex: none; width: 340px; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--panel); }
 .chat header { flex: none; padding: 8px 12px; font: 600 15px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -345,6 +348,11 @@ const DEFAULT_ROSTER = [
   'uncookedink', 'bige0', '541wyatt', 'calmitch4', 'wp3rry', 'erob_x', 'lordgrease_fmmg',
   'realrinser1', 'wazianmax13', 'colemc134',
 ].map((login) => ({ login, label: '' }));
+// Added after the first published roster. Saved rosters and old links get these too.
+const ADDED_LATER = [
+  { login: 'yt.UC7fnfmRToKW-Dl_-q8oL0lw', label: 'cNogz3' },        // streams on YouTube
+];
+DEFAULT_ROSTER.push(...ADDED_LATER);
 
 const state = {
   league: store.get('league', DEFAULT_LEAGUE),
@@ -367,15 +375,22 @@ const tiles = new Map();                // login -> {el, player, offTimer}
 const stage = $('#stage');
 
 /* ---------- roster text, share link ---------- */
+// A channel key is a Twitch login, or "yt." plus a YouTube channel ID.
+const isYt = (l) => l.startsWith('yt.');
 function cleanLogin(s) {
-  s = String(s || '').trim().toLowerCase()
+  s = String(s || '').trim();
+  const yt = s.match(/^(?:yt\.|(?:https?:\/\/)?(?:www\.|m\.)?youtube\.com\/channel\/)(UC[A-Za-z0-9_-]{22})(?:[/?#].*)?$/);
+  if (yt) return 'yt.' + yt[1];
+  s = s.toLowerCase()
     .replace(/^https?:\/\//, '').replace(/^(www\.|m\.)?twitch\.tv\//, '').replace(/^@/, '')
     .split(/[/?#]/)[0];
   return /^[a-z0-9_]{2,25}$/.test(s) ? s : '';
 }
 function cleanLabel(s) { return String(s || '').replace(/[,~]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function nameOf(login) { const r = state.roster.find((x) => x.login === login); return (r && r.label) || login; }
+function shown(r) { return r.label || (isYt(r.login) ? 'YouTube channel' : r.login); }
+function nameOf(login) { const r = state.roster.find((x) => x.login === login); return r ? shown(r) : login; }
+function rosterLine(r) { const c = isYt(r.login) ? 'youtube.com/channel/' + r.login.slice(3) : r.login; return r.label ? `${c}, ${r.label}` : c; }
 
 function parseRoster(text) {
   const roster = [], bad = [], seen = new Set();
@@ -383,7 +398,11 @@ function parseRoster(text) {
     if (!line.trim()) return;
     const cut = line.search(/[,|\t]/);
     const login = cleanLogin(cut < 0 ? line : line.slice(0, cut));
-    if (!login) { bad.push(`Line ${i + 1}: "${line.trim().slice(0, 40)}" is not a Twitch channel name.`); return; }
+    if (!login) {
+      bad.push(/youtu/i.test(line) ? `Line ${i + 1}: YouTube needs the address with the channel ID: youtube.com/channel/UC…`
+        : `Line ${i + 1}: "${line.trim().slice(0, 40)}" is not a Twitch channel name.`);
+      return;
+    }
     if (seen.has(login)) return;
     seen.add(login);
     roster.push({ login, label: cut < 0 ? '' : cleanLabel(line.slice(cut + 1)) });
@@ -430,32 +449,114 @@ let pollN = 0;
 // Twitch's CDN keeps an "offline" answer for 15 minutes per image address. This address
 // changes every 30 s and repeats only after 30 min, so no viewer reads a stale answer.
 function liveProbe(login) { return `${PREVIEW}${login}-${80 + 2 * (Math.floor(Date.now() / 30000) % 60)}x46.jpg`; }
+function thumb(login) {
+  return isYt(login) ? `https://i.ytimg.com/vi/${yt.video.get(login) || ''}/mqdefault_live.jpg?p=${pollN}` : `${PREVIEW}${login}-160x90.jpg?p=${pollN}`;
+}
+
+/* YouTube has no address a page can read to see if a channel is live. The player can tell:
+   it is given the channel's live-streams playlist (newest first), muted and off screen,
+   and reports whether the first video is live once it starts to play. */
+const yt = { api: null, busy: false, video: new Map() };   // video: channel key -> video ID of the live stream
+function ytApi() {
+  if (!yt.api) {
+    yt.api = new Promise((resolve) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(window.YT); };
+      const el = document.createElement('script');
+      el.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(el);
+    });
+  }
+  return yt.api;
+}
+// true = live, false = not live, null = could not tell (keep the last answer).
+async function ytLive(login) {
+  const t = tiles.get(login);
+  if (t && t.player && t.playing) return true;        // the tile's own player is the better source
+  if (document.hidden) return null;                   // browsers do not start a player in a hidden tab
+  const YT = await ytApi();
+  return new Promise((resolve) => {
+    const box = document.createElement('div');
+    box.className = 'ytprobe';
+    box.appendChild(document.createElement('div'));
+    document.body.appendChild(box);
+    let p = null, done = false;
+    const finish = (answer) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { p.destroy(); } catch { /* not built yet */ }
+      box.remove();
+      resolve(answer);
+    };
+    const timer = setTimeout(() => finish(null), 15000);
+    p = new YT.Player(box.firstChild, {
+      width: 200, height: 112,
+      playerVars: { listType: 'playlist', list: 'UULV' + login.slice(5), autoplay: 1, mute: 1, playsinline: 1 },
+      events: {
+        onStateChange: (e) => {
+          if (e.data !== YT.PlayerState.PLAYING) return;
+          const d = p.getVideoData() || {};
+          if (d.isLive && d.video_id) yt.video.set(login, d.video_id); else yt.video.delete(login);
+          finish(!!d.isLive);
+        },
+        onError: () => finish(false),                 // no streams on the channel, or not embeddable
+      },
+    });
+  });
+}
 async function checkLive(login) {
+  if (isYt(login)) return ytLive(login).catch(() => null);
   try {
     const res = await fetch(liveProbe(login), { cache: 'no-store' });
     return res.ok && !res.url.includes('404_preview');
   } catch { return null; }
 }
-async function poll() {
-  const logins = state.roster.map((r) => r.login);
-  if (!logins.length) { state.polled = true; render(); return; }
-  const results = await Promise.all(logins.map(checkLive));
-  pollN++;
+// Takes the answers for some channels: true = live, false = off, null = unknown.
+function applyStatus(logins, results) {
   const now = Date.now(), wentLive = [];
   logins.forEach((l, i) => {
     if (results[i] === null || (state.hold.get(l) || 0) > now) return;
     const next = results[i] ? 'live' : 'off';
-    if (state.status.get(l) === next) return;
+    const t = tiles.get(l);
+    if (state.status.get(l) === next) {
+      // Still live, but under a new video ID: the tile must load the new stream.
+      if (isYt(l) && next === 'live' && t && t.video !== yt.video.get(l)) { clearTimeout(t.offTimer); t.el.remove(); tiles.delete(l); }
+      return;
+    }
     state.status.set(l, next);
+    if (isYt(l) && t) { clearTimeout(t.offTimer); t.el.remove(); tiles.delete(l); }      // rebuilt with or without a player
     if (next === 'live') { state.benched.delete(l); state.forced.delete(l); if (state.polled) wentLive.push(l); }
   });
-  state.polled = true;
-  reconcile();
+  return wentLive;
+}
+function announce(wentLive) {
   wentLive.forEach((l) => {
     say(`Kickoff · ${nameOf(l)} is live`);
     const t = tiles.get(l);
     if (t) { t.el.classList.remove('kick'); void t.el.offsetWidth; t.el.classList.add('kick'); }
   });
+}
+async function poll() {
+  const logins = state.roster.map((r) => r.login);
+  if (!logins.length) { state.polled = true; render(); return; }
+  const tw = logins.filter((l) => !isYt(l)), tube = logins.filter(isYt);
+  const results = await Promise.all(tw.map(checkLive));
+  pollN++;
+  const wentLive = applyStatus(tw, results);
+  const first = !state.polled;
+  state.polled = true;
+  reconcile();
+  announce(wentLive);
+  // YouTube answers take a few seconds, so they do not hold up the rest.
+  if (!tube.length || yt.busy) return;
+  yt.busy = true;
+  try {
+    const answers = await Promise.all(tube.map(checkLive));
+    const live = applyStatus(tube, answers);
+    reconcile();
+    announce(first ? [] : live);
+  } finally { yt.busy = false; }
 }
 
 /* ---------- what is on screen ---------- */
@@ -510,6 +611,7 @@ function makeTile(login) {
   stage.appendChild(el);
   const t = { el, login, player: null, offTimer: null };
   tiles.set(login, t);
+  if (isYt(login)) { makeYtPlayer(t); return; }
   if (!window.Twitch || !Twitch.Player || !HOST) return;
   const p = new Twitch.Player('v-' + login, { channel: login, parent: [HOST], width: '100%', height: '100%', muted: true, autoplay: true });
   t.player = p;
@@ -531,9 +633,44 @@ function makeTile(login) {
     }, 20000);
   });
 }
+function makeYtPlayer(t) {
+  const login = t.login, video = yt.video.get(login);
+  const holder = t.el.querySelector('.video');
+  if (!video) { holder.innerHTML = '<p class="offyt">Not live on YouTube right now</p>'; return; }
+  t.video = video;
+  holder.appendChild(document.createElement('div'));
+  ytApi().then((YT) => {
+    if (tiles.get(login) !== t) return;               // the tile was removed while the player code loaded
+    t.player = new YT.Player(holder.firstChild, {
+      width: '100%', height: '100%', videoId: video,
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => applyAudio(t),
+        onStateChange: (e) => {
+          t.playing = e.data === YT.PlayerState.PLAYING;
+          if (t.playing) {
+            clearTimeout(t.offTimer); t.offTimer = null;
+            state.hold.set(login, Date.now() + 3 * 60000);
+            applyAudio(t);
+          } else if (e.data === YT.PlayerState.ENDED && !t.offTimer) {
+            t.offTimer = setTimeout(() => {
+              yt.video.delete(login);
+              state.status.set(login, 'off');
+              state.hold.set(login, Date.now() + 2 * 60000);
+              reconcile();
+            }, 20000);
+          }
+        },
+      },
+    });
+  });
+}
 function applyAudio(t) {
   if (!t.player) return;
-  try { t.player.setMuted(state.audio !== t.login); } catch { /* player not ready */ }
+  try {
+    if (!isYt(t.login)) t.player.setMuted(state.audio !== t.login);
+    else if (state.audio === t.login) t.player.unMute(); else t.player.mute();
+  } catch { /* player not ready */ }
 }
 function setAudio(login) {
   state.audio = login;
@@ -661,11 +798,11 @@ function render() {
     t.el.classList.toggle('is-audio', hasAudio);
     t.el.querySelector('.cap').innerHTML =
       `<span class="num">${i + 1}</span>` +
-      `<span class="who"><strong>${esc(r.label || login)}</strong>${r.label ? `<span>${esc(login)}</span>` : ''}</span>` +
+      `<span class="who"><strong>${esc(shown(r))}</strong>${r.label ? `<span>${isYt(login) ? 'YouTube' : esc(login)}</span>` : ''}</span>` +
       (isLive(login) ? '' : '<span class="tag">OFF AIR</span>') +
-      `<button type="button" class="ico" data-act="audio" aria-pressed="${hasAudio}" title="${hasAudio ? 'Mute' : 'Listen to this game'}" aria-label="${hasAudio ? 'Mute' : 'Listen to'} ${esc(r.label || login)}">${hasAudio ? ICON.on : ICON.off}</button>` +
-      (isBig ? '' : `<button type="button" class="ico" data-act="big" title="Make this the big tile" aria-label="Make ${esc(r.label || login)} the big tile">${ICON.big}</button>`) +
-      `<button type="button" class="ico" data-act="bench" title="Take off screen" aria-label="Take ${esc(r.label || login)} off screen">${ICON.x}</button>`;
+      `<button type="button" class="ico" data-act="audio" aria-pressed="${hasAudio}" title="${hasAudio ? 'Mute' : 'Listen to this game'}" aria-label="${hasAudio ? 'Mute' : 'Listen to'} ${esc(shown(r))}">${hasAudio ? ICON.on : ICON.off}</button>` +
+      (isBig ? '' : `<button type="button" class="ico" data-act="big" title="Make this the big tile" aria-label="Make ${esc(shown(r))} the big tile">${ICON.big}</button>`) +
+      `<button type="button" class="ico" data-act="bench" title="Take off screen" aria-label="Take ${esc(shown(r))} off screen">${ICON.x}</button>`;
   });
 
   const empty = $('#empty');
@@ -691,9 +828,9 @@ function render() {
   $('#benchH').hidden = !benchLive.length;
   $('#offH').hidden = !benchOff.length;
   $('#benchLive').innerHTML = benchLive.map((r) =>
-    `<button type="button" class="chip" data-login="${r.login}" title="Put on screen"><img alt="" src="${PREVIEW}${r.login}-160x90.jpg?p=${pollN}"><span class="dot on"></span>${esc(r.label || r.login)}</button>`).join('');
+    `<button type="button" class="chip" data-login="${r.login}" title="Put on screen"><img alt="" src="${thumb(r.login)}"><span class="dot on"></span>${esc(shown(r))}</button>`).join('');
   $('#benchOff').innerHTML = benchOff.map((r) =>
-    `<button type="button" class="chip off" data-login="${r.login}" title="Put on screen anyway. It starts when the stream does.">${esc(r.label || r.login)}</button>`).join('');
+    `<button type="button" class="chip off" data-login="${r.login}" title="Put on screen anyway. It starts when the stream does.">${esc(shown(r))}</button>`).join('');
 
   renderChat();
   place();
@@ -705,7 +842,10 @@ function renderChat() {
   const target = state.chat ? (state.audio || (state.layout === 'focus' ? state.featured : null) || state.onScreen[0] || null) : null;
   if (target !== chatLogin) {
     chatLogin = target;
-    $('#chatFrame').src = target && HOST ? `https://www.twitch.tv/embed/${target}/chat?parent=${encodeURIComponent(HOST)}&darkpopout` : 'about:blank';
+    const host = encodeURIComponent(HOST);
+    $('#chatFrame').src = !target || !HOST ? 'about:blank'
+      : !isYt(target) ? `https://www.twitch.tv/embed/${target}/chat?parent=${host}&darkpopout`
+      : yt.video.get(target) ? `https://www.youtube.com/live_chat?v=${yt.video.get(target)}&embed_domain=${host}&dark_theme=1` : 'about:blank';
   }
   $('#chatWho').textContent = target ? nameOf(target) : '';
 }
@@ -741,7 +881,7 @@ function toggleWhip() {
 /* ---------- roster drawer ---------- */
 function openDrawer() {
   $('#leagueIn').value = state.league;
-  $('#rosterIn').value = state.roster.map((r) => (r.label ? `${r.login}, ${r.label}` : r.login)).join('\n');
+  $('#rosterIn').value = state.roster.map(rosterLine).join('\n');
   $('#rosterErr').hidden = true;
   $('#drawer').hidden = false; $('#scrim').hidden = false;
   $('#rosterIn').focus();
@@ -751,11 +891,12 @@ function saveDrawer() {
   const { roster, bad } = parseRoster($('#rosterIn').value);
   if (bad.length) {
     const err = $('#rosterErr');
-    err.textContent = bad.join('\n') + '\nUse the name from the channel address: twitch.tv/name.';
+    err.textContent = bad.join('\n') + (bad.some((b) => !b.includes('YouTube')) ? '\nUse the name from the channel address: twitch.tv/name.' : '');
     err.hidden = false;
     return;
   }
   closeDrawer();
+  store.set('custom', true);
   setRoster(cleanLabel($('#leagueIn').value), roster);
 }
 
@@ -784,7 +925,7 @@ async function loadSchedule() {
 }
 
 function schedTeam(g, side) {
-  const watch = watchBtn(g[side + '_twitch']);
+  const watch = watchBtn(g[side + '_channel']);
   return `<div class="t${(g.users || []).includes(side) ? ' user' : ''}"><span class="rk">${+g[side + '_rank'] || ''}</span><span class="nm">${side === 'home' ? 'at ' : ''}${esc(g[side])}</span>${watch}</div>`;
 }
 function schedGame(g) {
@@ -795,10 +936,10 @@ function schedGame(g) {
   }
   return `<li class="game">${schedTeam(g, 'away')}<span class="when">${esc(g.date || '')}<br>${esc(g.time || '')}</span>${schedTeam(g, 'home')}</li>`;
 }
-function watchBtn(twitch) {
-  const login = cleanLogin(twitch);
+function watchBtn(channel) {
+  const login = cleanLogin(channel);
   return login && state.roster.some((r) => r.login === login)
-    ? `<button type="button" class="watch" data-login="${login}" title="Put this stream on screen">${isLive(login) ? '<span class="dot on"></span>' : ''}${login}</button>` : '';
+    ? `<button type="button" class="watch" data-login="${login}" title="Put this stream on screen">${isLive(login) ? '<span class="dot on"></span>' : ''}${esc(nameOf(login))}</button>` : '';
 }
 // Change from last week's rank. The game gives no last-week rank in the preseason poll.
 function pollChange(t, hasLast) {
@@ -813,7 +954,7 @@ function renderPoll() {
   const users = p.teams.filter((t) => t.user).length;
   const rows = p.teams.map((t) =>
     `<li class="${t.user ? 'user' : ''}"><span class="rank">${+t.rank}</span>${pollChange(t, hasLast)}` +
-    `<span class="who"><span class="nm">${esc(t.team)}</span>${t.user ? '<span class="tag">USER</span>' + watchBtn(t.twitch) : ''}</span>` +
+    `<span class="who"><span class="nm">${esc(t.team)}</span>${t.user ? '<span class="tag">USER</span>' + watchBtn(t.channel) : ''}</span>` +
     `<span class="rec">${esc(t.record || '')}</span><span class="pts">${t.pts != null ? (+t.pts).toLocaleString() : ''}</span></li>`).join('');
   const dropped = (p.dropped || []).length ? `<h3>Dropped out · ${p.dropped.length}</h3><p class="hint">${esc(p.dropped.join(', '))}</p>` : '';
   $('#schedBody').innerHTML =
@@ -938,13 +1079,23 @@ window.addEventListener('blur', () => {
 });
 
 new ResizeObserver(place).observe(stage);
-window.addEventListener('hashchange', () => { const h = readHash(); if (h) setRoster(h.league, h.roster); });
+window.addEventListener('hashchange', () => { const h = readHash(); if (h) setRoster(h.league, withDefaults(h.league, h.roster)); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 setInterval(poll, POLL_MS);
 
+// A saved roster or an old link does not know channels added to the default roster later.
+// Viewers of the default league get them, unless they edited the roster themselves.
+function withDefaults(league, roster) {
+  if (league !== DEFAULT_LEAGUE || store.get('custom', false)) return roster;
+  return roster.concat(ADDED_LATER.filter((r) => !roster.some((x) => x.login === r.login)));
+}
 const fromLink = readHash();
-if (fromLink) setRoster(fromLink.league, fromLink.roster);
-else { writeHash(); reconcile(); poll(); }
+if (fromLink) setRoster(fromLink.league, withDefaults(fromLink.league, fromLink.roster));
+else {
+  const merged = withDefaults(state.league, state.roster);
+  if (merged.length !== state.roster.length) setRoster(state.league, merged);
+  else { writeHash(); reconcile(); poll(); }
+}
 loadSchedule();
 })();
 </script>

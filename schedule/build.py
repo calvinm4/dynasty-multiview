@@ -69,8 +69,8 @@ def build_poll(raw: dict, known: list[str], user: dict, week: int, old: dict | N
                 row[f] = t[f]
         if u:
             row["user"] = True
-            if u.get("twitch"):
-                row["twitch"] = u["twitch"]
+            if u.get("channel"):
+                row["channel"] = u["channel"]
         teams.append(row)
     poll = {"poll": raw.get("poll", "").title(), "week": week, "captured": raw["captured"], "teams": teams}
     # Teams that left the poll: in last week's poll, not in this one.
@@ -90,7 +90,7 @@ def main() -> None:
     ap.add_argument("--season", required=True, help="output of week.py --season")
     ap.add_argument("--update", nargs="*", default=[],
                     help="newer week.py outputs; their weeks replace the same weeks in --season, which is rewritten")
-    ap.add_argument("--teams", required=True, help="JSON list of user teams: team, aliases, twitch")
+    ap.add_argument("--teams", required=True, help="JSON list of user teams: team, aliases, channel")
     ap.add_argument("--top25", help="output of top25.py; kept from the old --out file when not given")
     ap.add_argument("--out", required=True)
     ap.add_argument("--year", type=int)
@@ -136,8 +136,8 @@ def main() -> None:
                     out[f] = g[f]
             out["users"] = [s for s, u in (("away", ua), ("home", uh)) if u]
             for s, u in (("away", ua), ("home", uh)):
-                if u and u.get("twitch"):
-                    out[s + "_twitch"] = u["twitch"]
+                if u and u.get("channel"):
+                    out[s + "_channel"] = u["channel"]
             games.append(out)
         playing = Counter(t for g in games for t in (g["away"], g["home"]) if key(t) in user)
         problems += [f"{w['week']}: {t} appears in {c} games" for t, c in all_playing.items() if c > 1]
@@ -149,7 +149,7 @@ def main() -> None:
     current = next((w["week"] for w in weeks_out if any("final" not in g for g in w["games"])), weeks_out[-1]["week"])
     weeks_out = [w for w in weeks_out if w["games"]]
     out = {"v": 1, "captured": raw["captured"], "year": args.year, "current": current, "weeks": weeks_out,
-           "teams": [{"team": t["team"], **({"twitch": t["twitch"]} if t.get("twitch") else {})} for t in teams]}
+           "teams": [{"team": t["team"], **({"channel": t["channel"]} if t.get("channel") else {})} for t in teams]}
     old_poll = None
     if Path(args.out).exists():
         old_poll = json.loads(Path(args.out).read_text()).get("top25")

@@ -32,7 +32,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Missouri",
@@ -43,7 +43,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "Boise State",
@@ -53,7 +53,8 @@
      "time": "3:30 PM",
      "users": [
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Texas State",
@@ -90,7 +91,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     },
     {
      "away": "Kansas",
@@ -137,7 +138,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "uncookedink"
+     "home_channel": "uncookedink"
     },
     {
      "away": "Arizona",
@@ -150,7 +151,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "Cincinnati",
@@ -160,7 +161,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "backflipranch"
+     "home_channel": "backflipranch"
     },
     {
      "away": "Florida",
@@ -174,7 +175,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "calmitch4"
+     "home_channel": "calmitch4"
     },
     {
      "away": "Wake Forest",
@@ -187,7 +188,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "bige0"
+     "home_channel": "bige0"
     },
     {
      "away": "Colorado",
@@ -201,7 +202,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     }
    ],
    "byes": [
@@ -221,7 +222,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "uncookedink"
+     "away_channel": "uncookedink"
     },
     {
      "away": "North Texas",
@@ -232,7 +233,7 @@
       "away",
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "Tulsa",
@@ -245,7 +246,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     },
     {
      "away": "Purdue",
@@ -256,8 +257,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "backflipranch",
-     "home_twitch": "lordgrease_fmmg"
+     "away_channel": "backflipranch",
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "San Jose State",
@@ -282,8 +283,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "heavycactus",
-     "home_twitch": "calmitch4"
+     "away_channel": "heavycactus",
+     "home_channel": "calmitch4"
     },
     {
      "away": "East Carolina",
@@ -294,8 +295,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "fmccabe",
-     "home_twitch": "bige0"
+     "away_channel": "fmccabe",
+     "home_channel": "bige0"
     },
     {
      "away": "Kansas",
@@ -314,7 +315,8 @@
      "time": "4:00 PM",
      "users": [
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "North Dakota State",
@@ -351,7 +353,8 @@
      "users": [
       "away",
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Purdue",
@@ -362,7 +365,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "Texas State",
@@ -375,7 +378,7 @@
       "away",
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "East Carolina",
@@ -387,8 +390,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "fmccabe",
-     "home_twitch": "heavycactus"
+     "away_channel": "fmccabe",
+     "home_channel": "heavycactus"
     },
     {
      "away": "Baylor",
@@ -416,7 +419,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "lordgrease_fmmg"
+     "away_channel": "lordgrease_fmmg"
     },
     {
      "away": "UTSA",
@@ -427,7 +430,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "bige0"
+     "away_channel": "bige0"
     },
     {
      "away": "California",
@@ -460,7 +463,8 @@
      "users": [
       "away",
       "home"
-     ]
+     ],
+     "away_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Northern Illinois",
@@ -471,7 +475,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "uncookedink"
+     "away_channel": "uncookedink"
     },
     {
      "away": "USF",
@@ -483,7 +487,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "Hawaii",
@@ -508,7 +512,7 @@
       "away",
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "Penn State",
@@ -519,7 +523,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Florida International",
@@ -529,7 +533,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "New Mexico",
@@ -548,7 +552,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "Washington",
@@ -559,7 +563,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     }
    ],
    "byes": [
@@ -581,7 +585,7 @@
       "away",
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Hawaii",
@@ -593,7 +597,8 @@
      "users": [
       "away",
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Washington State",
@@ -606,7 +611,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "heavycactus"
+     "away_channel": "heavycactus"
     },
     {
      "away": "UTSA",
@@ -617,7 +622,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "bige0"
+     "away_channel": "bige0"
     },
     {
      "away": "Northern Illinois",
@@ -628,8 +633,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "uncookedink",
-     "home_twitch": "lordgrease_fmmg"
+     "away_channel": "uncookedink",
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "Florida Atlantic",
@@ -640,8 +645,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "wazianmax13",
-     "home_twitch": "backflipranch"
+     "away_channel": "wazianmax13",
+     "home_channel": "backflipranch"
     },
     {
      "away": "Baylor",
@@ -690,7 +695,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "Akron",
@@ -701,7 +706,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "calmitch4"
+     "home_channel": "calmitch4"
     }
    ],
    "byes": []
@@ -718,8 +723,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "bige0",
-     "home_twitch": "wazianmax13"
+     "away_channel": "bige0",
+     "home_channel": "wazianmax13"
     },
     {
      "away": "USF",
@@ -732,7 +737,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "Hawaii",
@@ -781,7 +786,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "Fresno State",
@@ -792,7 +797,8 @@
      "time": "3:30 PM",
      "users": [
       "away"
-     ]
+     ],
+     "away_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "North Texas",
@@ -814,7 +820,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     },
     {
      "away": "TCU",
@@ -834,7 +840,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "uncookedink"
+     "home_channel": "uncookedink"
     }
    ],
    "byes": [
@@ -864,7 +870,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "East Carolina",
@@ -875,7 +881,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "fmccabe"
+     "away_channel": "fmccabe"
     },
     {
      "away": "Oklahoma",
@@ -905,7 +911,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "wazianmax13"
+     "away_channel": "wazianmax13"
     },
     {
      "away": "Florida",
@@ -924,7 +930,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "USF",
@@ -935,7 +941,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "Tulsa",
@@ -946,7 +952,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     },
     {
      "away": "LSU",
@@ -967,7 +973,8 @@
      "time": "1:00 PM",
      "users": [
       "away"
-     ]
+     ],
+     "away_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "NC State",
@@ -978,7 +985,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     }
    ],
    "byes": [
@@ -999,7 +1006,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "uncookedink"
+     "away_channel": "uncookedink"
     },
     {
      "away": "Louisiana Tech",
@@ -1019,7 +1026,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Texas A&M",
@@ -1029,7 +1036,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "Ohio",
@@ -1039,7 +1046,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "lordgrease_fmmg"
+     "away_channel": "lordgrease_fmmg"
     },
     {
      "away": "Air Force",
@@ -1060,7 +1067,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "San Jose State",
@@ -1081,7 +1088,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     },
     {
      "away": "Rutgers",
@@ -1109,7 +1116,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "bige0"
+     "away_channel": "bige0"
     },
     {
      "away": "Baylor",
@@ -1139,7 +1146,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "heavycactus"
+     "away_channel": "heavycactus"
     }
    ],
    "byes": [
@@ -1160,8 +1167,8 @@
       "away",
       "home"
      ],
-     "away_twitch": "bige0",
-     "home_twitch": "uncookedink"
+     "away_channel": "bige0",
+     "home_channel": "uncookedink"
     },
     {
      "away": "Western Kentucky",
@@ -1171,7 +1178,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "backflipranch"
+     "home_channel": "backflipranch"
     },
     {
      "away": "East Carolina",
@@ -1182,7 +1189,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "fmccabe"
+     "away_channel": "fmccabe"
     },
     {
      "away": "UCF",
@@ -1211,7 +1218,8 @@
      "time": "6:45 PM",
      "users": [
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Louisville",
@@ -1231,7 +1239,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "wazianmax13"
+     "away_channel": "wazianmax13"
     },
     {
      "away": "Washington",
@@ -1251,7 +1259,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "North Texas",
@@ -1271,7 +1279,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "North Dakota State",
@@ -1291,7 +1299,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "calmitch4"
+     "home_channel": "calmitch4"
     },
     {
      "away": "Virginia",
@@ -1302,7 +1310,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     },
     {
      "away": "Kansas",
@@ -1331,7 +1339,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "Ohio",
@@ -1341,7 +1349,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "lordgrease_fmmg"
+     "away_channel": "lordgrease_fmmg"
     },
     {
      "away": "Kentucky",
@@ -1351,7 +1359,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Oklahoma State",
@@ -1361,7 +1369,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "Buffalo",
@@ -1400,7 +1408,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "uncookedink"
+     "home_channel": "uncookedink"
     },
     {
      "away": "New Mexico State",
@@ -1410,7 +1418,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "backflipranch"
+     "home_channel": "backflipranch"
     },
     {
      "away": "Fresno State",
@@ -1420,7 +1428,8 @@
      "time": "8:00 PM",
      "users": [
       "away"
-     ]
+     ],
+     "away_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Michigan",
@@ -1432,7 +1441,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "North Dakota State",
@@ -1451,7 +1460,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "bige0"
+     "home_channel": "bige0"
     },
     {
      "away": "Pittsburgh",
@@ -1462,7 +1471,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     },
     {
      "away": "Hawaii",
@@ -1502,7 +1511,8 @@
      "time": "10:15 PM",
      "users": [
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "Texas State",
@@ -1523,7 +1533,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "heavycactus"
+     "away_channel": "heavycactus"
     },
     {
      "away": "Florida Atlantic",
@@ -1533,7 +1543,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "wazianmax13"
+     "away_channel": "wazianmax13"
     },
     {
      "away": "East Carolina",
@@ -1544,7 +1554,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "fmccabe"
+     "away_channel": "fmccabe"
     },
     {
      "away": "Wisconsin",
@@ -1573,7 +1583,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "Northern Illinois",
@@ -1583,7 +1593,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "uncookedink"
+     "away_channel": "uncookedink"
     },
     {
      "away": "Purdue",
@@ -1593,7 +1603,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "Ohio State",
@@ -1604,7 +1614,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "xzocutioner69"
+     "home_channel": "xzocutioner69"
     },
     {
      "away": "Baylor",
@@ -1634,7 +1644,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "calmitch4"
+     "home_channel": "calmitch4"
     },
     {
      "away": "Boston College",
@@ -1644,7 +1654,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "bige0"
+     "home_channel": "bige0"
     }
    ],
    "byes": [
@@ -1673,7 +1683,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "heavycactus"
+     "away_channel": "heavycactus"
     },
     {
      "away": "Texas Tech",
@@ -1684,7 +1694,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "wazianmax13"
+     "home_channel": "wazianmax13"
     },
     {
      "away": "Florida State",
@@ -1717,7 +1727,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "calmitch4"
+     "away_channel": "calmitch4"
     },
     {
      "away": "Southern Mississippi",
@@ -1736,7 +1746,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "uncookedink"
+     "home_channel": "uncookedink"
     },
     {
      "away": "UTSA",
@@ -1747,7 +1757,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "bige0"
+     "away_channel": "bige0"
     },
     {
      "away": "Army",
@@ -1757,7 +1767,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "lordgrease_fmmg"
+     "home_channel": "lordgrease_fmmg"
     },
     {
      "away": "Rutgers",
@@ -1767,7 +1777,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "backflipranch"
+     "home_channel": "backflipranch"
     },
     {
      "away": "San Diego State",
@@ -1826,7 +1836,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "South Carolina",
@@ -1837,7 +1847,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "fmccabe"
+     "home_channel": "fmccabe"
     },
     {
      "away": "Arizona State",
@@ -1847,7 +1857,8 @@
      "time": "2:00 PM",
      "users": [
       "home"
-     ]
+     ],
+     "home_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "NC State",
@@ -1876,7 +1887,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "uncookedink"
+     "away_channel": "uncookedink"
     },
     {
      "away": "Louisiana Tech",
@@ -1906,7 +1917,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "wazianmax13"
+     "away_channel": "wazianmax13"
     },
     {
      "away": "UAB",
@@ -1927,7 +1938,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "calmitch4"
+     "home_channel": "calmitch4"
     },
     {
      "away": "Tulane",
@@ -1937,7 +1948,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "bige0"
+     "home_channel": "bige0"
     },
     {
      "away": "San Jose State",
@@ -1958,7 +1969,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "heavycactus"
+     "home_channel": "heavycactus"
     },
     {
      "away": "North Texas",
@@ -1979,7 +1990,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "xzocutioner69"
+     "away_channel": "xzocutioner69"
     }
    ],
    "byes": [
@@ -1998,7 +2009,7 @@
       "away",
       "home"
      ],
-     "away_twitch": "lordgrease_fmmg"
+     "away_channel": "lordgrease_fmmg"
     },
     {
      "away": "East Carolina",
@@ -2009,7 +2020,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "fmccabe"
+     "away_channel": "fmccabe"
     },
     {
      "away": "North Dakota State",
@@ -2028,7 +2039,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "backflipranch"
+     "away_channel": "backflipranch"
     },
     {
      "away": "Hawaii",
@@ -2049,7 +2060,7 @@
      "users": [
       "home"
      ],
-     "home_twitch": "uncookedink"
+     "home_channel": "uncookedink"
     },
     {
      "away": "Louisiana Tech",
@@ -2080,7 +2091,8 @@
      "time": "12:00 PM",
      "users": [
       "away"
-     ]
+     ],
+     "away_channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
     },
     {
      "away": "BYU",
@@ -2110,7 +2122,7 @@
      "users": [
       "away"
      ],
-     "away_twitch": "bige0"
+     "away_channel": "bige0"
     }
    ],
    "byes": [
@@ -2128,11 +2140,11 @@
   },
   {
    "team": "East Carolina",
-   "twitch": "fmccabe"
+   "channel": "fmccabe"
   },
   {
    "team": "UTSA",
-   "twitch": "bige0"
+   "channel": "bige0"
   },
   {
    "team": "Baylor"
@@ -2141,18 +2153,19 @@
    "team": "North Dakota State"
   },
   {
-   "team": "Fresno State"
+   "team": "Fresno State",
+   "channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
   },
   {
    "team": "Tulsa",
-   "twitch": "xzocutioner69"
+   "channel": "xzocutioner69"
   },
   {
    "team": "Kansas"
   },
   {
    "team": "Ohio",
-   "twitch": "lordgrease_fmmg"
+   "channel": "lordgrease_fmmg"
   },
   {
    "team": "Texas State"
@@ -2168,23 +2181,23 @@
   },
   {
    "team": "Purdue",
-   "twitch": "backflipranch"
+   "channel": "backflipranch"
   },
   {
    "team": "Washington State",
-   "twitch": "heavycactus"
+   "channel": "heavycactus"
   },
   {
    "team": "Northern Illinois",
-   "twitch": "uncookedink"
+   "channel": "uncookedink"
   },
   {
    "team": "USF",
-   "twitch": "calmitch4"
+   "channel": "calmitch4"
   },
   {
    "team": "Florida Atlantic",
-   "twitch": "wazianmax13"
+   "channel": "wazianmax13"
   }
  ],
  "top25": {
@@ -2212,7 +2225,7 @@
     "record": "1-0",
     "pts": 1406,
     "user": true,
-    "twitch": "fmccabe"
+    "channel": "fmccabe"
    },
    {
     "rank": 4,
@@ -2282,7 +2295,7 @@
     "record": "1-0",
     "pts": 647,
     "user": true,
-    "twitch": "xzocutioner69"
+    "channel": "xzocutioner69"
    },
    {
     "rank": 15,
@@ -2315,7 +2328,7 @@
     "record": "1-0",
     "pts": 437,
     "user": true,
-    "twitch": "heavycactus"
+    "channel": "heavycactus"
    },
    {
     "rank": 20,
@@ -2323,7 +2336,7 @@
     "record": "1-0",
     "pts": 309,
     "user": true,
-    "twitch": "calmitch4"
+    "channel": "calmitch4"
    },
    {
     "rank": 21,
@@ -2336,7 +2349,8 @@
     "team": "Fresno State",
     "record": "0-0",
     "pts": 297,
-    "user": true
+    "user": true,
+    "channel": "yt.UC7fnfmRToKW-Dl_-q8oL0lw"
    },
    {
     "rank": 23,
