@@ -74,6 +74,8 @@ class Producer:
         self.publish_ok: bool | None = None
         self.trackers = {login: Tracker(login) for login in logins}
         self.urls: dict[str, str] = {}
+        self.errors: dict[str, str] = {}
+        self.frame_at: dict[str, float | None] = {}    # broadcast time of each channel's newest frame
         self.live: list[str] = []
         self.live_checked = 0.0
         self.feed = json.dumps({"v": 1, "updated": 0, "games": {}})
@@ -82,28 +84,27 @@ class Producer:
         self.http = requests.Session()
 
     # ---- frames and reads ------------------------------------------------------
-    def _grab(self, login: str) -> Path | None:
+    def _grab(self, login: str) -> tuple[Path | None, float | None]:
+        """One frame and its broadcast time (None when the stream does not say)."""
         out = FRAMES / f"{re.sub(r'[^A-Za-z0-9_.-]', '_', login)}.jpg"
-        url = self.urls.get(login) or capture.stream_url(login)
-        if url and capture.grab_frame(login, out, url=url):
-            self.urls[login] = url
-            return out
-        # The cached playlist may have expired: resolve once more.
-        self.urls.pop(login, None)
-        url = capture.stream_url(login)
-        if url and capture.grab_frame(login, out, url=url):
-            self.urls[login] = url
-            return out
-        return None
+        for attempt in (0, 1):
+            url = self.urls.get(login) or capture.stream_url(login)
+            if url:
+                ok, at = capture.grab_frame(login, out, url=url)
+                if ok:
+                    self.urls[login] = url
+                    return out, at
+            self.urls.pop(login, None)      # the cached playlist may have expired: resolve once more
+        return None, None
 
-    def _read(self, login: str) -> tuple[str, dict | None, str | None]:
-        frame = self._grab(login)
+    def _read(self, login: str) -> tuple[str, dict | None, str | None, float | None]:
+        frame, at = self._grab(login)
         if not frame:
-            return login, None, "no frame"
+            return login, None, "no frame", None
         try:
-            return login, read_ocr(frame), None
+            return login, read_ocr(frame), None, at
         except Exception as e:  # one bad read must not stop the loop
-            return login, None, f"read failed: {str(e)[:120]}"
+            return login, None, f"read failed: {str(e)[:120]}", None
 
     # ---- one pass over the league ---------------------------------------------
     def cycle(self) -> None:
@@ -112,10 +113,14 @@ class Producer:
             self.live = [l for l, ok in zip(self.logins, self.pool.map(is_live, self.logins)) if ok]
             self.live_checked = now
         live = self.live
-        for login, state, err in self.pool.map(self._read, live):
+        for login, state, err, at in self.pool.map(self._read, live):
             if err:
-                print(f"  {login}: {err}", flush=True)
+                if self.errors.get(login) != err:       # say it once, not every cycle
+                    print(f"  {login}: {err}", flush=True)
+                self.errors[login] = err
                 continue
+            self.errors.pop(login, None)
+            self.frame_at[login] = at
             for ev in self.trackers[login].update(state, now):
                 print(f"  {login}: {ev['type']} | {ev['away']} {ev['away_score']}-{ev['home_score']} {ev['home']}", flush=True)
 
@@ -137,6 +142,8 @@ class Producer:
                 "situation": situation(s)[0],
                 "excitement": t.excitement(),
                 "stale": now - t.last_seen > STALE_AFTER,
+                # When this was on air (ms). The page waits until the viewer's player gets there.
+                "at": int(self.frame_at[login] * 1000) if self.frame_at.get(login) else None,
             }
         feed = json.dumps({"v": 1, "updated": int(now * 1000), "games": games})
         with self.lock:
@@ -188,7 +195,9 @@ def serve(producer: Producer, host: str, port: int) -> None:
             if self.path.split("?")[0] != "/feed.json":
                 return self._send(404, b"not found")
             with producer.lock:
-                body = producer.feed.encode()
+                body = producer.feed
+            # "now" lets the page correct for a wrong clock on the viewer's computer.
+            body = ('{"now": %d, ' % int(time.time() * 1000) + body[1:]).encode()
             self._send(200, body, "application/json")
 
         def log_message(self, *args):  # keep the console for the game log

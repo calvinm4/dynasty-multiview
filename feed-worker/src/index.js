@@ -48,7 +48,8 @@ export default {
 
     if (request.method === "GET") {
       if (Date.now() - cached.at > 2000) cached = { at: Date.now(), body: (await feed.read()) || EMPTY };
-      return reply(200, cached.body);
+      // "now" lets the page correct for a wrong clock on the viewer's computer.
+      return reply(200, `{"now":${Date.now()},` + cached.body.slice(1));
     }
 
     if (request.method === "PUT") {

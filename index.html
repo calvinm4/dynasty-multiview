@@ -817,7 +817,7 @@ function render() {
     const hasAudio = state.audio === login;
     const isBig = state.layout === 'focus' && state.featured === login && n > 1;
     t.el.classList.toggle('is-audio', hasAudio);
-    t.el.classList.toggle('key', feed.ok && !!keyMoment(feed.games[login]));
+    t.el.classList.toggle('key', feed.ok && !!keyMoment(feed.view[login]));
     t.el.querySelector('.cap').innerHTML =
       `<span class="num">${i + 1}</span>` +
       `<span class="who"><strong>${esc(shown(r))}</strong>${r.label ? `<span>${isYt(login) ? 'YouTube' : esc(login)}</span>` : ''}</span>` +
@@ -886,11 +886,23 @@ function say(text) {
 // A page cannot read the pixels of an embedded stream. A small reader process
 // (producer/) reads each game's score bug and publishes the game states as JSON.
 // The page shows the scores and lets the feed choose the big tile.
+//
+// The reader sees a stream some seconds before a viewer's player shows it, and
+// that gap differs per viewer. So every read carries its broadcast time ("at"),
+// and the page holds a read back until this viewer's player has reached it.
+// Nothing on a tile is ahead of its video.
 const FEED_MS = 2000, FEED_REMOTE_MS = 3000, FEED_RETRY_MS = 20000, FEED_IDLE_MS = 5000;
 const FEED_STALE_MS = 75000, AUTO_DWELL_MS = 20000, KEY_DWELL_MS = 6000, MANUAL_HOLD_MS = 60000;
 const LOCAL_FEED = 'http://127.0.0.1:8770/feed.json';
 const PUBLIC_FEED = 'https://dynasty-feed.calvinm4.workers.dev/feed.json';   // the league's shared feed
-const feed = { url: '', ok: false, games: {}, gamesKey: '', lastSwitch: 0, holdUntil: 0 };
+// How far a player is behind the broadcast when it cannot be measured, and a safety margin.
+const LAG_UNKNOWN_MS = { twitch: 20000, youtube: 40000 }, LAG_MARGIN_MS = 2500, HIST_MAX = 150;
+const feed = {
+  url: '', ok: false, lastSwitch: 0, holdUntil: 0,
+  hist: new Map(),        // login -> reads, oldest first: { at, g }
+  clock: 0,               // the feed server's time minus this computer's time
+  view: {}, viewKey: '',  // per login: the newest read this viewer's player has already shown
+};
 
 function isLocalUrl(u) { try { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(u).hostname); } catch { return false; } }
 function cleanFeed(u) {
@@ -910,7 +922,7 @@ function keyMoment(g) {
   return typeof g.situation === 'string' ? g.situation.slice(0, 16) : (g.red_zone ? 'RED ZONE' : '');
 }
 function scoreChip(login) {
-  const g = feed.ok ? feed.games[login] : null;
+  const g = feed.ok ? feed.view[login] : null;
   if (!g || g.stale) return '';
   const when = [g.quarter, g.clock].filter(Boolean).join(' ');
   return `<span class="score">${esc(g.away)} <b>${Number(g.away_score)}</b> · ${esc(g.home)} <b>${Number(g.home_score)}</b>` +
@@ -924,11 +936,60 @@ async function pollFeed() {
       if (res.ok) data = await res.json();
     } catch { /* reader not running */ }
   }
-  const ok = !!data && data.v === 1 && Math.abs(Date.now() - data.updated) < FEED_STALE_MS;
+  if (data && Number.isFinite(data.now)) feed.clock = data.now - Date.now();
+  const ok = !!data && data.v === 1 && Math.abs(Date.now() + feed.clock - data.updated) < FEED_STALE_MS;
   const games = ok && data.games && typeof data.games === 'object' ? data.games : {};
-  const key = JSON.stringify(games);
-  const changed = ok !== feed.ok || key !== feed.gamesKey;
-  feed.ok = ok; feed.games = games; feed.gamesKey = key;
+  for (const [login, g] of Object.entries(games)) {
+    if (!g || typeof g !== 'object') continue;
+    const at = Number.isFinite(g.at) ? g.at : data.updated;   // no broadcast time: the publish time is later, so safe
+    const h = feed.hist.get(login) || [];
+    const last = h[h.length - 1];
+    if (!last || at > last.at) h.push({ at, g }); else if (at === last.at) last.g = g;
+    if (h.length > HIST_MAX) h.splice(0, h.length - HIST_MAX);
+    feed.hist.set(login, h);
+  }
+  for (const login of [...feed.hist.keys()]) if (!(login in games)) feed.hist.delete(login);
+  const flipped = ok !== feed.ok;
+  feed.ok = ok;
+  if (flipped) render();
+  refreshView();
+}
+// How far this viewer's player for a channel is behind the broadcast, in ms.
+function lagOf(login) {
+  const t = tiles.get(login);
+  if (t && t.player && !isYt(login)) {
+    try {
+      const v = t.player.getPlaybackStats().hlsLatencyBroadcaster;
+      if (Number.isFinite(v) && v > 0) t.lags = [...(t.lags || []), v * 1000].slice(-5);
+    } catch { /* player not ready */ }
+    if (t.lags && t.lags.length) return Math.max(...t.lags);     // the largest recent value: never early
+  }
+  return isYt(login) ? LAG_UNKNOWN_MS.youtube : LAG_UNKNOWN_MS.twitch;
+}
+function isPaused(t) {
+  try { return isYt(t.login) ? t.player.getPlayerState() === 2 : t.player.isPaused(); } catch { return false; }
+}
+// Once a second: which read has each player reached? Redraw and re-pick when that changes.
+function refreshView() {
+  const view = {};
+  if (feed.ok) {
+    for (const login of state.onScreen) {
+      const h = feed.hist.get(login);
+      if (!h) continue;
+      const lag = lagOf(login);
+      const t = tiles.get(login);
+      if (t) t.el.dataset.lag = Math.round(lag / 100) / 10;      // seconds, for a look in the inspector
+      if (t && isPaused(t)) {                                    // a frozen picture: keep what it showed
+        if (feed.view[login]) view[login] = feed.view[login];
+        continue;
+      }
+      const seen = Date.now() + feed.clock - lag - LAG_MARGIN_MS;
+      for (let i = h.length - 1; i >= 0; i--) if (h[i].at <= seen) { view[login] = h[i].g; break; }
+    }
+  }
+  const key = JSON.stringify(view);
+  const changed = key !== feed.viewKey;
+  feed.view = view; feed.viewKey = key;
   if (changed) render();
   autoPick();
 }
@@ -947,13 +1008,13 @@ async function feedLoop() {
 function autoPick() {
   if (!state.auto || !feed.ok) return;
   const now = Date.now();
-  const rate = (l) => { const g = feed.games[l]; return g && !g.stale && Number.isFinite(g.excitement) ? g.excitement : -1; };
+  const rate = (l) => { const g = feed.view[l]; return g && !g.stale && Number.isFinite(g.excitement) ? g.excitement : -1; };
   const best = state.onScreen.filter((l) => isLive(l) && rate(l) >= 0).reduce((a, b) => (a === null || rate(b) > rate(a) ? b : a), null);
   if (best === null || best === state.featured) return;
   const cur = rate(state.featured);
   // Stay put unless the other game is clearly better, and never flip faster than the dwell time.
   // A key moment (red zone, 4th and short, 3rd and long) gets the tile sooner: the play is about to run.
-  const urgent = keyMoment(feed.games[best]) && !keyMoment(feed.games[state.featured]);
+  const urgent = keyMoment(feed.view[best]) && !keyMoment(feed.view[state.featured]);
   const dwell = urgent ? KEY_DWELL_MS : AUTO_DWELL_MS;
   if (cur >= 0 && (rate(best) < cur + 10 || now - feed.lastSwitch < dwell || now < feed.holdUntil)) return;
   feed.lastSwitch = now;
@@ -1220,6 +1281,7 @@ const savedFeed = store.get('feed', null);
 feed.url = (fromLink && fromLink.feed) || (savedFeed !== null ? cleanFeed(savedFeed) : defaultFeed());
 if (fromLink && fromLink.feed) store.set('feed', feed.url === defaultFeed() ? null : feed.url);
 feedLoop();
+setInterval(refreshView, 1000);
 
 if (fromLink) setRoster(fromLink.league, withDefaults(fromLink.league, fromLink.roster));
 else {

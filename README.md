@@ -84,6 +84,12 @@ A game in a key moment takes the big tile within a few seconds. Close and late g
 a late blowout rates lower. When you pick a game by hand, Auto leaves it alone for one minute.
 Without a feed the page works as before and the Auto button is hidden.
 
+**No spoilers.** The reader sees a stream a few seconds before a viewer's player shows it, and that
+gap differs per viewer. Every read carries the broadcast time of its video frame, taken from the
+stream playlist. The page asks each player how far it is behind the broadcast and holds a read back
+until that player has reached it. A tile never shows a score, clock or tag ahead of its video.
+YouTube players do not report their delay, so the page assumes 40 seconds for them.
+
 ```sh
 ./autofocus.command        # macOS. Free: reads the screen with the system text reader, no account
 ```
